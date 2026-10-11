@@ -11,5 +11,5 @@ RUN go build -trimpath -ldflags="-s -w" -o /out/mc .
 
 FROM alpine:3.22
 RUN apk add --no-cache ca-certificates
-COPY --from=build /out/mc /usr/local/bin/mc
+COPY --from=build /out/mc /usr/bin/mc
 ENTRYPOINT ["mc"]
