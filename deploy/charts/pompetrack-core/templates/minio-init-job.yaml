@@ -13,9 +13,12 @@ spec:
     spec:
       restartPolicy: OnFailure
       serviceAccountName: minio-init
+      imagePullSecrets:
+        - name: gitlab-regcred
       containers:
         - name: mc
-          image: minio/mc:RELEASE.2025-08-13T08-35-41Z-cpuv1
+          image: registry.phylcero.fr/garth/pompetrack/minio-mc:latest
+          imagePullPolicy: Always
           env:
             - name: MINIO_ENDPOINT
               value: "http://pompetrack-core-minio:9000"

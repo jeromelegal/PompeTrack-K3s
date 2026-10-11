@@ -97,6 +97,15 @@ build_pg_pompetrack:
     - changes:
         - apps/pgsql-pompetrack-core/**
 
+build_minio_mc:
+  extends: .build_app
+  variables:
+    APP_NAME: minio-mc
+    APP_PATH: apps/minio-mc
+  rules:
+    - changes:
+        - apps/minio-mc/**
+
 build_agent_backend:
   extends: .build_app
   variables:
