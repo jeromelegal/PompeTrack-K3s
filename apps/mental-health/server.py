@@ -53,13 +53,14 @@ def clean_questions(value):
             if not isinstance(related, list):
                 related = []
             clean_needs.append({
-                "carte": bounded_text(need.get("title"), 200),
-                "mots associés": [bounded_text(word, 100) for word in related[:12]],
-                "intensité choisie": bounded_text(need.get("level"), 40),
-                "pourquoi cette carte me parle": bounded_text(need.get("reason"), 4000),
+                "title": bounded_text(need.get("title"), 200),
+                "related": [bounded_text(word, 100) for word in related[:12]],
+                "level": bounded_text(need.get("level"), 40),
+                "reason": bounded_text(need.get("reason"), 4000),
             })
         if question and (answer.strip() or clean_needs):
-            cleaned.append({"question": question, "réponse": answer, "cartes choisies": clean_needs})
+            # Keep the API field names expected by agent-backend's Pydantic schema.
+            cleaned.append({"question": question, "answer": answer, "needs": clean_needs})
 
     if not cleaned:
         raise ValueError("Ajoute une réponse ou une carte avant de lancer l’analyse.")
