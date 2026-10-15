@@ -323,7 +323,8 @@ function downloadSummary() {
         const card = getCard(item.cardId);
         return { title: card?.title || "", related: card?.related || [], level: Number(item.level), levelLabel: ["", "Un peu", "Moyen", "Beaucoup"][Number(item.level)], reason: item.note };
       })
-    }))
+    })),
+    ...(aiAnalysis.result.trim() ? { analysis: aiAnalysis.result.trim() } : {})
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
