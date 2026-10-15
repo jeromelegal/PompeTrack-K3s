@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 import os
 
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://ollama.lan:11434")
-DEFAULT_CHAT_MODEL = os.environ.get("DEFAULT_CHAT_MODEL", "medgemma:27b")
+DEFAULT_CHAT_MODEL = os.environ.get("DEFAULT_CHAT_MODEL", "medgemma1.5:4b")
 BACKEND_API_KEY = os.environ.get("BACKEND_API_KEY")
 QDRANT_URL = os.environ.get("QDRANT_URL", "http://llm-agent-qdrant:6333")
 SEARXNG_BASE_URL = os.environ.get("SEARXNG_BASE_URL", "http://searxng:8080")
