@@ -60,8 +60,9 @@ class OllamaService:
         model_name: str,
         system_prompt: str,
         user_prompt: str,
+        temperature: float | None = None,
     ) -> str:
-        model = self.build_chat_model(model_name)
+        model = self.build_chat_model(model_name, temperature=temperature)
         result = await model.ainvoke(
             [
                 SystemMessage(content=system_prompt),

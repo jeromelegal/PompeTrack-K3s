@@ -230,8 +230,8 @@ function renderAiAnalysis() {
   const loading = aiAnalysis.status === "loading";
   const buttonLabel = loading ? "Analyse en cours…" : aiAnalysis.result ? "Relancer l’analyse" : "Lancer l’analyse";
   return `<section class="ai-analysis" data-ai-analysis aria-labelledby="ai-analysis-title">
-    <div class="ai-analysis-heading"><div><p class="eyebrow">Sur cet appareil</p><h2 id="ai-analysis-title">Une lecture par IA</h2><p>Une mise en perspective bienveillante de tes réponses et des besoins choisis.</p></div><button class="text-button primary" type="button" data-action="analyze" ${!hasContent || loading ? "disabled" : ""}>${buttonLabel}</button></div>
-    <p class="ai-analysis-privacy">Ton carnet est transmis à Ollama installé sur cet ordinateur pour produire cette lecture. L’IA peut se tromper et ne pose pas de diagnostic. Le résultat reste dans cette page et n’est pas enregistré dans le carnet.</p>
+    <div class="ai-analysis-heading"><div><p class="eyebrow">Dans ton environnement local</p><h2 id="ai-analysis-title">Une lecture par IA</h2><p>Une mise en perspective bienveillante de tes réponses et des besoins choisis.</p></div><button class="text-button primary" type="button" data-action="analyze" ${!hasContent || loading ? "disabled" : ""}>${buttonLabel}</button></div>
+    <p class="ai-analysis-privacy">Ton carnet est transmis au service local d’analyse et au modèle Ollama pour produire cette lecture. L’IA peut se tromper et ne pose pas de diagnostic. Le résultat reste dans cette page et n’est pas enregistré dans le carnet.</p>
     ${!hasContent ? '<p class="ai-analysis-message">Réponds à une question ou choisis une carte pour lancer l’analyse.</p>' : ""}
     ${loading ? '<p class="ai-analysis-message" role="status">L’analyse peut prendre un peu de temps, surtout au premier lancement du modèle.</p>' : ""}
     ${aiAnalysis.error ? `<p class="ai-analysis-error" role="alert">${escapeHtml(aiAnalysis.error)}</p>` : ""}

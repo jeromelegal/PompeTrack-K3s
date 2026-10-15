@@ -27,6 +27,13 @@ spec:
               name: http
 
           env:
+            - name: AGENT_BACKEND_URL
+              value: "http://agent-backend.llm-agent.svc.cluster.local:8000"
+            - name: AGENT_BACKEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mental-health-agent-backend
+                  key: secret_key
             # config JWT
             - name: CLIENT_ID_FILE
               value: /var/run/secrets/MEDPLUM_CLIENT_ID

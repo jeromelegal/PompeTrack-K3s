@@ -23,7 +23,7 @@ L’accès réseau utilise HTTP sans chiffrement ni mot de passe. Les appareils 
 - Pour chaque carte, choisir « Un peu », « Moyen » ou « Beaucoup », puis décrire son choix.
 - Consulter la synthèse, l’imprimer ou télécharger une copie JSON.
 
-Les réponses sont enregistrées automatiquement dans le stockage local du navigateur. Pour demander une analyse, ouvrir la synthèse et choisir « Lancer l’analyse ». Les réponses et cartes sélectionnées sont alors transmises au modèle Ollama local ; le texte généré n’est conservé que dans la page ouverte et n’est pas enregistré dans le carnet. Les données du carnet ne sont pas chiffrées : utiliser un profil d’ordinateur personnel et télécharger une copie si nécessaire. « Effacer mes réponses » supprime le carnet enregistré par l’application dans ce navigateur.
+Les réponses sont enregistrées automatiquement dans le stockage local du navigateur. Pour demander une analyse, ouvrir la synthèse et choisir « Lancer l’analyse ». Les réponses et cartes sélectionnées sont transmises au service `agent-backend` du cluster, qui les envoie au modèle Ollama local ; le texte généré n’est conservé que dans la page ouverte et n’est pas enregistré dans le carnet. Les données du carnet ne sont pas chiffrées : utiliser un profil d’ordinateur personnel et télécharger une copie si nécessaire. « Effacer mes réponses » supprime le carnet enregistré par l’application dans ce navigateur.
 
 ## Cartes et données
 
