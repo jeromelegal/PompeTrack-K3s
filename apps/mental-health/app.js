@@ -38,6 +38,16 @@ const QUESTIONS = [
     title: "Quel petit soutien ou changement pourrait rendre les prochaines 24 heures un peu plus faciles ?",
     label: "Un prochain petit pas",
     hint: "Il n’est pas nécessaire d’avoir un grand plan. Une aide concrète ou un pas minuscule suffit."
+  },
+  {
+    title: "Qu’est-ce qui occupe le plus tes pensées en ce moment ?",
+    label: "Pensées du moment",
+    hint: "Une préoccupation, une question, quelque chose que tu anticipes ou une pensée qui revient souvent… Tu peux simplement poser les mots qui te viennent, sans chercher à tout démêler."
+  },
+  {
+    title: "De quoi aurais-tu le plus besoin aujourd’hui ?",
+    label: "Besoins aujourd'hui",
+    hint: "Cela peut être quelque chose de concret, comme du repos ou de l’aide, ou quelque chose de plus intérieur, comme de la sécurité, de la douceur ou de la clarté. Essaie de partir de ce qui te ferait du bien, là, aujourd’hui."
   }
 ];
 
