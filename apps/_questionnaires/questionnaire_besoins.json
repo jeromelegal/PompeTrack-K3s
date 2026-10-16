@@ -1,0 +1,4801 @@
+{
+  "resourceType": "Questionnaire",
+  "url": "http://mental-health.lan/",
+  "identifier": [
+    {
+      "system": "type",
+      "value": "mental-health"
+    }
+  ],
+  "version": "1",
+  "name": "besoins",
+  "title": "Explorer ce dont tu as besoin.",
+  "date": "2026-10-16T06:37:59.000Z",
+  "publisher": "garth",
+  "description": "Faire le point sur son ressenti et ses besoins.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "FR",
+          "display": "France"
+        }
+      ]
+    }
+  ],
+  "code": [
+    {
+      "code": "LP32903-4",
+      "display": "LP32903-4"
+    }
+  ],
+  "item": [
+    {
+      "linkId": "humeur",
+      "text": "01 - Depuis quelques jours, comment décrirais-tu ton humeur ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "humeur-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "humeur-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "humeur-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "humeur-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "energie",
+      "text": "02 - Qu’est-ce qui te demande le plus d’énergie au quotidien en ce moment ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "energie-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "energie-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "energie-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "energie-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "repos",
+      "text": "03 - Comment se passent ton sommeil et tes temps de repos ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "repos-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "repos-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "repos-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "repos-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "fait-du-bien",
+      "text": "04 - Y a-t-il des moments ou des activités qui t’apportent encore un peu d’intérêt ou de soulagement ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "fait-du-bien-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "fait-du-bien-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "fait-du-bien-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "fait-du-bien-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "liens",
+      "text": "05 - Comment te sens-tu dans tes relations et dans ton lien aux autres ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "liens-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "liens-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "liens-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "liens-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "toi-meme",
+      "text": "06 - Quelles pensées sur toi-même reviennent souvent ces jours-ci ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "toi-meme-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "toi-meme-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "toi-meme-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "toi-meme-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "manque",
+      "text": "07 - Qu’est-ce qui te manque le plus ou te semble le plus difficile à satisfaire en ce moment ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "manque-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "manque-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "manque-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "manque-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "prochain-pas",
+      "text": "08 - Quel petit soutien ou changement pourrait rendre les prochaines 24 heures un peu plus faciles ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "prochain-pas-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "prochain-pas-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "prochain-pas-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "prochain-pas-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+      {
+      "linkId": "pensees",
+      "text": "09 - Qu’est-ce qui occupe le plus tes pensées en ce moment ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "pensees-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "pensees-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "prochain-pas-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "pensees-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+      {
+      "linkId": "aujourdhui",
+      "text": "10 - De quoi aurais-tu le plus besoin aujourd’hui ?",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "aujourdhui-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "type": "text"
+        },
+        {
+          "linkId": "aujourdhui-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "type": "group",
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "tendresse",
+                    "display": "Besoin de tendresse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "oser",
+                    "display": "Besoin d'oser'"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "integration",
+                    "display": "Besoin d'intégration"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "enthousiasme",
+                    "display": "Besoin d'enthousiasme"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ancrage",
+                    "display": "Besoin d'ancrage"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "créer",
+                    "display": "Besoin de créer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "bienveillance",
+                    "display": "Besoin de bienveillance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "cadre",
+                    "display": "Besoin de cadre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "célébrer",
+                    "display": "Besoin de célébrer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "renaitre",
+                    "display": "Besoin de renaître"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "echanges",
+                    "display": "Besoin d'échanges"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "comprendre",
+                    "display": "Besoin de comprendre"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "piloter",
+                    "display": "Besoin de piloter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "confrontation",
+                    "display": "Besoin de confrontation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "accompagnement",
+                    "display": "Besoin d'accompagnement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "consolation",
+                    "display": "Besoin de consolation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defoulement",
+                    "display": "Besoin de défoulement"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "defi",
+                    "display": "Besoin de défi"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respirer",
+                    "display": "Besoin de respirer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "parler",
+                    "display": "Besoin de parler"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "discerner",
+                    "display": "Besoin de discerner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "donner",
+                    "display": "Besoin de donner"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "deuil",
+                    "display": "Besoin de faire son deuil"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconstruction",
+                    "display": "Besoin de reconstruction"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rire",
+                    "display": "Besoin de rire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "justice",
+                    "display": "Besoin de justice"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lacher-prise",
+                    "display": "Besoin de lâcher-prise"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "liberté",
+                    "display": "Besoin de liberté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconciliation",
+                    "display": "Besoin de réconciliation"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "jouer",
+                    "display": "Besoin de jouer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "propreté",
+                    "display": "Besoin de propreté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reconnaissance",
+                    "display": "Besoin de reconnaissance"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ranger",
+                    "display": "Besoin de ranger"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "reflechir",
+                    "display": "Besoin de réfléchir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "repos",
+                    "display": "Besoin de repos"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "respect",
+                    "display": "Besoin de respect"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "rever",
+                    "display": "Besoin de rêver"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "securite",
+                    "display": "Besoin de sécurité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "sens",
+                    "display": "Besoin de sens"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "serenite",
+                    "display": "Besoin de sérénité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "soins",
+                    "display": "Besoin de soins"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "partir",
+                    "display": "Besoin de partir"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "souplesse",
+                    "display": "Besoin de souplesse"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "aide",
+                    "display": "Besoin d'aide"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "spiritualite",
+                    "display": "Besoin de spiritualité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "stabilite",
+                    "display": "Besoin de stabilité"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "victoire",
+                    "display": "Besoin de victoire"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "ecoute",
+                    "display": "Besoin d'écoute"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "honnetete",
+                    "display": "Besoin d’honnêteté"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "nourriture",
+                    "display": "Besoin de nourriture"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "prochain-pas-niveau",
+              "text": "Ce besoin est présent",
+              "type": "choice",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "aujourdhui-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "active",
+  "id": "7b283dbf-e67d-489c-b431-65765ff6e5e7",
+  "meta": {
+    "project": "d30ef773-7a2b-47dd-b1bc-78337c2305c4",
+    "compartment": [
+      {
+        "reference": "Project/d30ef773-7a2b-47dd-b1bc-78337c2305c4"
+      }
+    ],
+    "versionId": "98a39581-1084-4f77-a7c8-23438ff689b0",
+    "lastUpdated": "2026-10-16T07:00:18.508Z",
+    "author": {
+      "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+      "display": "Garth Crow"
+    }
+  }
+}
