@@ -252,6 +252,7 @@ function renderAiAnalysis() {
 function buildAnalysisPayload() {
   return {
     questions: QUESTIONS.map((question, index) => ({
+      tag: String(index + 1).padStart(2, "0"),
       question: question.title,
       answer: state.answers[index].trim(),
       needs: state.needs[index].map(item => {
@@ -327,6 +328,7 @@ function downloadSummary() {
     version: 1,
     exportedAt: new Date().toISOString(),
     questions: QUESTIONS.map((question, index) => ({
+      tag: String(index + 1).padStart(2, "0"),
       question: question.title,
       answer: state.answers[index],
       needs: state.needs[index].map(item => {

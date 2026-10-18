@@ -51,7 +51,6 @@
               "linkId": "humeur-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -466,13 +465,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "humeur-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -493,6 +505,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]
@@ -523,10 +549,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "energie-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -941,13 +966,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "energie-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -968,6 +1006,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]
@@ -998,10 +1050,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "repos-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -1416,13 +1467,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "repos-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -1443,6 +1507,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]
@@ -1473,10 +1551,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "fait-du-bien-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -1891,13 +1968,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "fait-du-bien-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -1918,6 +2008,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]
@@ -1948,10 +2052,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "liens-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -2366,13 +2469,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "liens-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -2393,6 +2509,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]
@@ -2423,10 +2553,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "toi-meme-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -2841,13 +2970,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "toi-meme-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -2868,6 +3010,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]
@@ -2898,10 +3054,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "manque-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -3316,13 +3471,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "manque-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -3343,6 +3511,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]
@@ -3373,10 +3555,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "prochain-pas-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -3791,13 +3972,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
               "linkId": "prochain-pas-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -3820,6 +4014,20 @@
                     "display": "Beaucoup"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
@@ -3831,7 +4039,7 @@
         }
       ]
     },
-      {
+    {
       "linkId": "pensees",
       "text": "09 - Qu’est-ce qui occupe le plus tes pensées en ce moment ?",
       "type": "group",
@@ -3848,10 +4056,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "pensees-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -4266,13 +4473,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
-              "linkId": "prochain-pas-niveau",
+              "linkId": "pensees-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -4295,6 +4515,20 @@
                     "display": "Beaucoup"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
@@ -4306,7 +4540,7 @@
         }
       ]
     },
-      {
+    {
       "linkId": "aujourdhui",
       "text": "10 - De quoi aurais-tu le plus besoin aujourd’hui ?",
       "type": "group",
@@ -4323,10 +4557,9 @@
           "repeats": true,
           "item": [
             {
-              "linkId": "humeur-carte",
+              "linkId": "aujourdhui-carte",
               "text": "Nom de la carte",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -4741,13 +4974,26 @@
                     "display": "Besoin de nourriture"
                   }
                 }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
+                  }
+                }
               ]
             },
             {
-              "linkId": "prochain-pas-niveau",
+              "linkId": "aujourdhui-niveau",
               "text": "Ce besoin est présent",
               "type": "choice",
-              "required": true,
               "answerOption": [
                 {
                   "valueCoding": {
@@ -4768,6 +5014,20 @@
                     "system": "https://mental-health.lan/CodeSystem/need-level",
                     "code": "beaucoup",
                     "display": "Beaucoup"
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "drop-down",
+                        "display": "Drop down"
+                      }
+                    ]
                   }
                 }
               ]

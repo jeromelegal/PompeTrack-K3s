@@ -1,0 +1,737 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "http://mental-health.lan/",
+  "item": [
+    {
+      "id": "id-1",
+      "linkId": "humeur",
+      "text": "01 - Depuis quelques jours, comment décrirais-tu ton humeur ?",
+      "item": [
+        {
+          "id": "id-2",
+          "linkId": "humeur-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "dd"
+            }
+          ]
+        },
+        {
+          "id": "id-3",
+          "linkId": "humeur-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-4",
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "espoir",
+                    "display": "Besoin d'espoir"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-5",
+              "linkId": "humeur-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-6",
+              "linkId": "humeur-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "bhfgnb"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "id-61",
+          "linkId": "humeur-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-62",
+              "linkId": "humeur-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "coherence",
+                    "display": "Besoin de cohérence"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-63",
+              "linkId": "humeur-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-64",
+              "linkId": "humeur-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": ",hk"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-7",
+      "linkId": "energie",
+      "text": "02 - Qu’est-ce qui te demande le plus d’énergie au quotidien en ce moment ?",
+      "item": [
+        {
+          "id": "id-8",
+          "linkId": "energie-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "ntfhjc"
+            }
+          ]
+        },
+        {
+          "id": "id-9",
+          "linkId": "energie-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-10",
+              "linkId": "energie-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "lutter",
+                    "display": "Besoin de lutter"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-11",
+              "linkId": "energie-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-12",
+              "linkId": "energie-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "ljhlkj"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-13",
+      "linkId": "repos",
+      "text": "03 - Comment se passent ton sommeil et tes temps de repos ?",
+      "item": [
+        {
+          "id": "id-14",
+          "linkId": "repos-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "jhflkjh"
+            }
+          ]
+        },
+        {
+          "id": "id-15",
+          "linkId": "repos-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-16",
+              "linkId": "repos-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-17",
+              "linkId": "repos-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-18",
+              "linkId": "repos-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "mlpùmihf"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-19",
+      "linkId": "fait-du-bien",
+      "text": "04 - Y a-t-il des moments ou des activités qui t’apportent encore un peu d’intérêt ou de soulagement ?",
+      "item": [
+        {
+          "id": "id-20",
+          "linkId": "fait-du-bien-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "whdth"
+            }
+          ]
+        },
+        {
+          "id": "id-21",
+          "linkId": "fait-du-bien-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-22",
+              "linkId": "fait-du-bien-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "harmonie",
+                    "display": "Besoin d'harmonie"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-23",
+              "linkId": "fait-du-bien-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-24",
+              "linkId": "fait-du-bien-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "jcgu,;k"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-25",
+      "linkId": "liens",
+      "text": "05 - Comment te sens-tu dans tes relations et dans ton lien aux autres ?",
+      "item": [
+        {
+          "id": "id-26",
+          "linkId": "liens-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "kudgwdt"
+            }
+          ]
+        },
+        {
+          "id": "id-27",
+          "linkId": "liens-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-28",
+              "linkId": "liens-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "complicite",
+                    "display": "Besoin de complicité"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-29",
+              "linkId": "liens-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-30",
+              "linkId": "liens-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "k:kjgml"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-31",
+      "linkId": "toi-meme",
+      "text": "06 - Quelles pensées sur toi-même reviennent souvent ces jours-ci ?",
+      "item": [
+        {
+          "id": "id-32",
+          "linkId": "toi-meme-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "edfwsrg"
+            }
+          ]
+        },
+        {
+          "id": "id-33",
+          "linkId": "toi-meme-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-34",
+              "linkId": "toi-meme-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "choisir",
+                    "display": "Besoin de choisir"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-35",
+              "linkId": "toi-meme-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-36",
+              "linkId": "toi-meme-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": ";kjhg:"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-37",
+      "linkId": "manque",
+      "text": "07 - Qu’est-ce qui te manque le plus ou te semble le plus difficile à satisfaire en ce moment ?",
+      "item": [
+        {
+          "id": "id-38",
+          "linkId": "manque-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "ytkif"
+            }
+          ]
+        },
+        {
+          "id": "id-39",
+          "linkId": "manque-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-40",
+              "linkId": "manque-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "explorer",
+                    "display": "Besoin d'explorer"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-41",
+              "linkId": "manque-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "peu",
+                    "display": "Un peu"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-42",
+              "linkId": "manque-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "yugkfigh"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-43",
+      "linkId": "prochain-pas",
+      "text": "08 - Quel petit soutien ou changement pourrait rendre les prochaines 24 heures un peu plus faciles ?",
+      "item": [
+        {
+          "id": "id-44",
+          "linkId": "prochain-pas-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "ukviiom"
+            }
+          ]
+        },
+        {
+          "id": "id-45",
+          "linkId": "prochain-pas-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-46",
+              "linkId": "prochain-pas-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-47",
+              "linkId": "prochain-pas-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "beaucoup",
+                    "display": "Beaucoup"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-48",
+              "linkId": "prochain-pas-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "ùpklopj^ù"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-49",
+      "linkId": "pensees",
+      "text": "09 - Qu’est-ce qui occupe le plus tes pensées en ce moment ?",
+      "item": [
+        {
+          "id": "id-50",
+          "linkId": "pensees-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "luylvhil"
+            }
+          ]
+        },
+        {
+          "id": "id-51",
+          "linkId": "pensees-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-52",
+              "linkId": "pensees-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-53",
+              "linkId": "pensees-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-54",
+              "linkId": "pensees-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "kjhvlk"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "id-65",
+          "linkId": "pensees-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-66",
+              "linkId": "pensees-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "chaleur",
+                    "display": "Besoin de chaleur"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-67",
+              "linkId": "pensees-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-68",
+              "linkId": "pensees-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "ljigmpkhù"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id-55",
+      "linkId": "aujourdhui",
+      "text": "10 - De quoi aurais-tu le plus besoin aujourd’hui ?",
+      "item": [
+        {
+          "id": "id-56",
+          "linkId": "aujourdhui-reponse-principale",
+          "text": "Ce que j’aimerais noter",
+          "answer": [
+            {
+              "valueString": "mkbjmguo"
+            }
+          ]
+        },
+        {
+          "id": "id-57",
+          "linkId": "aujourdhui-besoins-selectionnes",
+          "text": "Les besoins qui me parlent",
+          "item": [
+            {
+              "id": "id-58",
+              "linkId": "aujourdhui-carte",
+              "text": "Nom de la carte",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                    "code": "resister",
+                    "display": "Besoin de résister"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-59",
+              "linkId": "aujourdhui-niveau",
+              "text": "Ce besoin est présent",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://mental-health.lan/CodeSystem/need-level",
+                    "code": "moyen",
+                    "display": "Moyen"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "id-60",
+              "linkId": "aujourdhui-explication",
+              "text": "Pourquoi ai-je choisi ce besoin ?",
+              "answer": [
+                {
+                  "valueString": "mlojmùphk"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "completed",
+  "source": {
+    "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+    "display": "Garth Crow"
+  },
+  "authored": "2026-10-16T08:55:26.524Z",
+  "id": "917579ae-b97e-4eb9-addd-5b5515ae1a9b",
+  "meta": {
+    "versionId": "df4de802-ff0f-40ec-8ea1-8f6565960538",
+    "lastUpdated": "2026-10-16T08:55:27.812Z",
+    "author": {
+      "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+      "display": "Garth Crow"
+    },
+    "project": "d30ef773-7a2b-47dd-b1bc-78337c2305c4",
+    "compartment": [
+      {
+        "reference": "Project/d30ef773-7a2b-47dd-b1bc-78337c2305c4"
+      }
+    ]
+  }
+}
