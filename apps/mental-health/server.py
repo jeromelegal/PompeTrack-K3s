@@ -72,7 +72,7 @@ class AppHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def do_POST(self):
-        if self.path != "/api/analyze":
+        if self.path not in {"/api/analyze", "/api/upload-mental-health"}:
             send_json(self, 404, {"error": "Cette route n’existe pas."})
             return
 
@@ -97,6 +97,46 @@ class AppHandler(SimpleHTTPRequestHandler):
             return
         if size > MAX_REQUEST_BYTES:
             send_json(self, 413, {"error": "Le carnet est trop volumineux pour être analysé en une fois."})
+            return
+
+        if self.path == "/api/upload-mental-health":
+            try:
+                payload = json.loads(self.rfile.read(size))
+                if not isinstance(payload, dict) or not isinstance(payload.get("questions"), list):
+                    raise ValueError("Le JSON doit contenir une liste de questions.")
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                send_json(self, 400, {"error": "Le contenu reçu n’est pas un JSON valide."})
+                return
+            except ValueError as error:
+                send_json(self, 400, {"error": str(error)})
+                return
+
+            try:
+                import requests
+                from libs.get_medplum_token import TokenError
+                from libs.minio_requests import upload_mental_health_json
+
+                response = upload_mental_health_json(payload)
+                try:
+                    result = response.json()
+                except ValueError:
+                    result = {"message": response.text[:1000]}
+                send_json(self, 200, {"ok": True, "result": result})
+            except requests.RequestException as error:
+                response = getattr(error, "response", None)
+                detail = ""
+                if response is not None:
+                    try:
+                        body = response.json()
+                        detail = body.get("detail") or body.get("error") or ""
+                    except ValueError:
+                        detail = response.text[:500]
+                message = detail or ("Erreur réseau lors de l’envoi à l’ingestion." if response is None else f"L’ingestion a répondu HTTP {response.status_code}.")
+                send_json(self, 502, {"error": str(message)})
+            except (TokenError, ValueError) as error:
+                send_json(self, 502, {"error": str(error)})
+            except Exception:
+                send_json(self, 502, {"error": "L’envoi à l’ingestion a échoué. Vérifie la configuration du service et réessaie."})
             return
 
         try:

@@ -62,6 +62,7 @@ let searchTerm = "";
 let saveTimer = null;
 let aiAnalysis = { status: "idle", result: "", error: "" };
 let aiAnalysisRequest = 0;
+let uploadStatus = { status: "idle", message: "" };
 
 function freshState() {
   return {
@@ -217,7 +218,8 @@ function renderLibrary() {
 function renderSummary() {
   const selectedTotal = state.needs.reduce((total, list) => total + list.length, 0);
   return `${renderTopbar()}<main class="summary-page">
-    <div class="summary-toolbar"><button class="text-button" type="button" data-action="back-to-questions">${icon("arrow-left")} Retour aux questions</button><div><button class="text-button" type="button" data-action="export">${icon("download")} Télécharger</button><button class="text-button" type="button" data-action="print">${icon("print")} Imprimer</button></div></div>
+    <div class="summary-toolbar"><button class="text-button" type="button" data-action="back-to-questions">${icon("arrow-left")} Retour aux questions</button><div><button class="text-button" type="button" data-action="export">${icon("download")} Télécharger</button><button class="text-button" type="button" data-action="upload" ${uploadStatus.status === "loading" ? "disabled" : ""}>${uploadStatus.status === "loading" ? "Envoi…" : "Envoyer à l’ingestion"}</button><button class="text-button" type="button" data-action="print">${icon("print")} Imprimer</button></div></div>
+    ${uploadStatus.message ? `<p class="upload-message ${uploadStatus.status === "error" ? "is-error" : "is-success"}" role="status">${escapeHtml(uploadStatus.message)}</p>` : ""}
     <section class="summary-card"><p class="eyebrow">Ton carnet · ${selectedTotal} besoin${selectedTotal > 1 ? "s" : ""} choisi${selectedTotal > 1 ? "s" : ""}</p><h1>Ma synthèse</h1><p class="summary-intro">Un aperçu de ce que tu as noté. Tu peux le modifier à tout moment en revenant aux questions.</p>
       ${QUESTIONS.map((question, index) => {
         const needs = state.needs[index];
@@ -322,8 +324,8 @@ function addNeed(cardId) {
   render();
 }
 
-function downloadSummary() {
-  const payload = {
+function buildSummaryPayload() {
+  return {
     application: "Repères — carnet de besoins",
     version: 1,
     exportedAt: new Date().toISOString(),
@@ -338,6 +340,10 @@ function downloadSummary() {
     })),
     ...(aiAnalysis.result.trim() ? { analysis: aiAnalysis.result.trim() } : {})
   };
+}
+
+function downloadSummary() {
+  const payload = buildSummaryPayload();
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -345,6 +351,25 @@ function downloadSummary() {
   link.download = `mon-carnet-besoins-${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+async function uploadSummary() {
+  if (uploadStatus.status === "loading") return;
+  uploadStatus = { status: "loading", message: "" };
+  render();
+  try {
+    const response = await fetch("/api/upload-mental-health", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildSummaryPayload())
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `Erreur HTTP ${response.status}`);
+    uploadStatus = { status: "success", message: "La synthèse a été envoyée à l’ingestion." };
+  } catch (error) {
+    uploadStatus = { status: "error", message: `Échec de l’envoi : ${error.message || "erreur réseau"}` };
+  }
+  render();
 }
 
 root.addEventListener("click", event => {
@@ -365,6 +390,7 @@ root.addEventListener("click", event => {
     case "summary": view = "summary"; libraryOpen = false; render(); window.scrollTo(0, 0); break;
     case "back-to-questions": view = "journey"; render(); window.scrollTo(0, 0); break;
     case "export": downloadSummary(); break;
+    case "upload": uploadSummary(); break;
     case "print": window.print(); break;
     case "analyze": analyzeJournal(); break;
     case "reset": if (window.confirm("Effacer toutes tes réponses et les cartes choisies dans ce navigateur ?")) { state = freshState(); activeQuestion = 0; invalidateAiAnalysis(); saveState(); render(); } break;
