@@ -52,6 +52,7 @@ const QUESTIONS = [
 ];
 
 const STORAGE_KEY = "reperes-carnet-besoins-v1";
+const QUESTIONNAIRE_ID_KEY = "reperes-carnet-besoins-id-v1";
 const root = document.getElementById("app");
 let cards = [];
 let state = freshState();
@@ -64,28 +65,52 @@ let aiAnalysis = { status: "idle", result: "", error: "" };
 let aiAnalysisRequest = 0;
 let uploadStatus = { status: "idle", message: "" };
 
-function freshState() {
+function freshState(id = 1) {
   return {
     version: 1,
+    id,
+    createdAt: null,
+    lastUpdated: null,
+    status: "in-progress",
     answers: QUESTIONS.map(() => ""),
     needs: QUESTIONS.map(() => []),
-    updatedAt: new Date().toISOString()
   };
 }
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return freshState();
+    if (!raw) return freshState(getNextQuestionnaireId());
     const saved = JSON.parse(raw);
-    if (!saved || !Array.isArray(saved.answers) || !Array.isArray(saved.needs)) return freshState();
-    const next = freshState();
+    if (!saved || !Array.isArray(saved.answers) || !Array.isArray(saved.needs)) return freshState(getNextQuestionnaireId());
+    const id = Number.isInteger(saved.id) && saved.id > 0 ? saved.id : getNextQuestionnaireId();
+    rememberQuestionnaireId(id);
+    const next = freshState(id);
     next.answers = QUESTIONS.map((_, index) => typeof saved.answers[index] === "string" ? saved.answers[index] : "");
     next.needs = QUESTIONS.map((_, index) => Array.isArray(saved.needs[index]) ? saved.needs[index].filter(isValidNeed) : []);
-    next.updatedAt = saved.updatedAt || next.updatedAt;
+    next.createdAt = saved.createdAt || saved.updatedAt || null;
+    next.lastUpdated = saved.lastUpdated || saved.updatedAt || next.createdAt;
+    next.status = saved.status === "completed" ? "completed" : "in-progress";
     return next;
   } catch {
-    return freshState();
+    return freshState(getNextQuestionnaireId());
+  }
+}
+
+function rememberQuestionnaireId(id) {
+  try {
+    const current = Number(localStorage.getItem(QUESTIONNAIRE_ID_KEY)) || 0;
+    if (id > current) localStorage.setItem(QUESTIONNAIRE_ID_KEY, String(id));
+  } catch { /* La session reste utilisable si le stockage est indisponible. */ }
+}
+
+function getNextQuestionnaireId() {
+  try {
+    const next = (Number(localStorage.getItem(QUESTIONNAIRE_ID_KEY)) || 0) + 1;
+    localStorage.setItem(QUESTIONNAIRE_ID_KEY, String(next));
+    return next;
+  } catch {
+    return (state?.id || 0) + 1;
   }
 }
 
@@ -130,6 +155,8 @@ function renderTopbar() {
     </a>
     <div class="topbar-actions">
       <span class="save-state">Enregistré sur cet appareil</span>
+      <button class="text-button" type="button" data-action="new-questionnaire">${icon("plus")} Nouveau questionnaire</button>
+      <button class="text-button" type="button" data-action="complete" ${uploadStatus.status === "loading" || state.status === "completed" ? "disabled" : ""}>${uploadStatus.status === "loading" ? "Envoi…" : "Terminé"}</button>
       <button class="text-button" type="button" data-action="summary">${icon("book")} Voir la synthèse</button>
     </div>
   </header>`;
@@ -233,7 +260,7 @@ function renderSummary() {
       ${renderAiAnalysis()}
       <p class="summary-disclaimer">Cet outil accompagne une réflexion personnelle et ne pose pas de diagnostic. Si ce que tu traverses pèse sur ton quotidien, tu peux en parler à un·e professionnel·le de santé ou à une personne de confiance.</p>
     </section>
-    <div class="summary-actions"><button class="text-button primary" type="button" data-action="back-to-questions">${icon("arrow-left")} Reprendre mon carnet</button><button class="text-button" type="button" data-action="reset">${icon("trash")} Effacer mes réponses</button></div>
+    <div class="summary-actions"><button class="text-button primary" type="button" data-action="back-to-questions">${icon("arrow-left")} Reprendre mon carnet</button><button class="text-button" type="button" data-action="new-questionnaire">${icon("plus")} Nouveau questionnaire</button></div>
   </main>`;
 }
 
@@ -307,8 +334,19 @@ function invalidateAiAnalysis() {
 }
 
 function saveState() {
-  state.updatedAt = new Date().toISOString();
+  touchState();
+  persistState();
+}
+
+function persistState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* Le carnet reste utilisable en mémoire si le stockage est indisponible. */ }
+}
+
+function touchState() {
+  const now = new Date().toISOString();
+  if (!state.createdAt) state.createdAt = now;
+  state.lastUpdated = now;
+  if (state.status === "completed") state.status = "in-progress";
 }
 
 function scheduleSave() {
@@ -328,7 +366,10 @@ function buildSummaryPayload() {
   return {
     application: "Repères — carnet de besoins",
     version: 1,
-    exportedAt: new Date().toISOString(),
+    id: state.id,
+    createdAt: state.createdAt,
+    lastupdated: state.lastUpdated || state.createdAt,
+    status: state.status,
     questions: QUESTIONS.map((question, index) => ({
       tag: String(index + 1).padStart(2, "0"),
       question: question.title,
@@ -372,6 +413,37 @@ async function uploadSummary() {
   render();
 }
 
+async function completeQuestionnaire() {
+  if (uploadStatus.status === "loading" || state.status === "completed") return;
+  clearTimeout(saveTimer);
+  if (!state.createdAt) state.createdAt = new Date().toISOString();
+  if (!state.lastUpdated) state.lastUpdated = state.createdAt;
+  state.status = "completed";
+  persistState();
+  await uploadSummary();
+}
+
+async function startNewQuestionnaire() {
+  if (state.status !== "completed" && window.confirm("Terminer le questionnaire en cours et l’envoyer à l’ingestion avant d’en commencer un nouveau ?")) {
+    await completeQuestionnaire();
+    if (uploadStatus.status !== "success") return;
+  } else if (state.status !== "completed") {
+    return;
+  } else if (uploadStatus.status !== "success") {
+    await uploadSummary();
+    if (uploadStatus.status !== "success") return;
+  }
+  clearTimeout(saveTimer);
+  state = freshState(getNextQuestionnaireId());
+  activeQuestion = 0;
+  view = "journey";
+  uploadStatus = { status: "idle", message: "" };
+  invalidateAiAnalysis();
+  persistState();
+  render();
+  window.scrollTo(0, 0);
+}
+
 root.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
@@ -391,9 +463,10 @@ root.addEventListener("click", event => {
     case "back-to-questions": view = "journey"; render(); window.scrollTo(0, 0); break;
     case "export": downloadSummary(); break;
     case "upload": uploadSummary(); break;
+    case "complete": completeQuestionnaire(); break;
+    case "new-questionnaire": startNewQuestionnaire(); break;
     case "print": window.print(); break;
     case "analyze": analyzeJournal(); break;
-    case "reset": if (window.confirm("Effacer toutes tes réponses et les cartes choisies dans ce navigateur ?")) { state = freshState(); activeQuestion = 0; invalidateAiAnalysis(); saveState(); render(); } break;
   }
 });
 
