@@ -623,8 +623,8 @@ def fetch_questionnaire_list() -> list:
         "Authorization": f"Bearer {token}",
         "Accept": "application/fhir+json",
     }
-    
-    response = requests.get(FHIR_BASE, headers=headers, timeout=30)
+    url = f"{FHIR_BASE}Questionnaire"
+    response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()
 
     bundle = response.json()
