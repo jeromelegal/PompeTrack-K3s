@@ -1,0 +1,10 @@
+{
+  "date": "createdAt",
+  "patient_id": "patient_id",
+  "content_data": "analysis",
+  "related_reference": "reference",
+  "lastUpdated": "lastupdated",
+
+  "tag_system": "tag_system",
+  "tag_code": "tag_code"
+}
