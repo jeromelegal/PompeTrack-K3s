@@ -1,5 +1,6 @@
 {
   "authored": "createdAt",
+  "questionnaire": "questionnaire_url",
   "patient_id": "patient_id",
   "status": "status",
   "lastUpdated": "lastupdated",
@@ -9,32 +10,6 @@
       "needs": [
         {
           "needs[0]": {
-            "need_code": "title",
-            "need_level": "level",
-            "need_answer": "reason"
-          }
-        },
-        {
-          "needs[1]": {
-            "need_code": "title",
-            "need_level": "level",
-            "need_answer": "reason"
-          }
-        }
-      ]
-    },
-    {
-      "answer[1]": "answer[1]",
-      "needs": [
-        {
-          "needs[0]": {
-            "need_code": "title",
-            "need_level": "level",
-            "need_answer": "reason"
-          }
-        },
-        {
-          "needs[1]": {
             "need_code": "title",
             "need_level": "level",
             "need_answer": "reason"

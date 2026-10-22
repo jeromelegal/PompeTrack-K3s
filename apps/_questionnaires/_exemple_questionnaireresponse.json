@@ -1,6 +1,6 @@
 {
   "resourceType": "QuestionnaireResponse",
-  "questionnaire": "http://mental-health.lan/",
+  "questionnaire": "http://mental-health.lan/Questionnaire/mental-health",
   "item": [
     {
       "id": "id-1",

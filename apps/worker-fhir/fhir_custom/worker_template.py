@@ -6,6 +6,8 @@ from dateutil import parser
 import logging
 import re, unicodedata
 from pathlib import Path
+import base64
+import uuid
 from fhir_codes.severity_levels_code import SEVERITY_LEVELS
 from fhir_codes.symptoms_code import SYMPTOMS_CODE
 
@@ -558,6 +560,302 @@ class CreatePreFHIR_medicationadministration:
         parent_index = 0
         children_indices = []
         return medications, parent_index, children_indices   
+    
+# Class for mental-health
+class CreatePreFHIR_mental_health():
+    """Create a QuestionnaireResponse and its related AI DocumentReference.
+
+    The incoming event may carry a complete FHIR QuestionnaireResponse (as in
+    ``_exemple_questionnaireresponse.json``), or the values used by the
+    questionnaire template. The AI analysis is supplied in ``analysis``.
+    """
+
+    def __init__(self) -> None:
+        self.metadata = CreatePreFHIR._load_metadata("meta_questionnaireresponse.json")
+        self.constants = self.metadata.get("constants", {})
+        self.document_metadata = CreatePreFHIR._load_metadata("meta_documentreference.json")
+        self.document_constants = self.document_metadata.get("constants", {})
+
+    @staticmethod
+    def _first(payload: Mapping[str, Any], *names: str, default: Any = None) -> Any:
+        for name in names:
+            value = payload.get(name)
+            if value is not None:
+                return value
+        return default
+
+    @staticmethod
+    def _normalize_questionnaire_status(value: Any) -> str:
+        """Validate and return a canonical FHIR QuestionnaireResponse status."""
+        status = str(value or "completed").strip()
+        allowed = {"in-progress", "completed", "amended", "entered-in-error", "stopped"}
+        if status not in allowed:
+            raise ValueError(f"Statut QuestionnaireResponse invalide: {value!r}")
+        return status
+
+    @staticmethod
+    def _without_server_metadata(meta: Any) -> Dict[str, Any]:
+        """Keep client metadata while removing server-generated FHIR fields."""
+        if not isinstance(meta, dict):
+            return {}
+        return {k: copy.deepcopy(v) for k, v in meta.items()
+                if k not in {"versionId", "lastUpdated", "author"}}
+
+    @staticmethod
+    def _items_from_questions(questions: Any) -> List[Dict[str, Any]]:
+        """Convert the mental-health app's summary payload into FHIR answer items."""
+        if not isinstance(questions, list):
+            return []
+        link_ids = [
+            "humeur", "energie", "repos", "fait-du-bien", "liens",
+            "toi-meme", "manque", "prochain-pas", "pensees", "aujourdhui",
+        ]
+        levels = {
+            1: ("peu", "Un peu"),
+            2: ("moyen", "Moyen"),
+            3: ("beaucoup", "Beaucoup"),
+        }
+        next_id = 1
+        result: List[Dict[str, Any]] = []
+        for index, question in enumerate(questions):
+            if not isinstance(question, dict):
+                continue
+            link_id = link_ids[index] if index < len(link_ids) else normalize_name(
+                str(question.get("tag", index))
+            )
+            main_item_id = next_id
+            next_id += 1
+            children: List[Dict[str, Any]] = []
+            answer = question.get("answer")
+            if answer not in (None, ""):
+                children.append({
+                    "id": f"id-{next_id}",
+                    "linkId": f"{link_id}-reponse-principale",
+                    "text": "Ce que j’aimerais noter",
+                    "answer": [{"valueString": str(answer)}],
+                })
+                next_id += 1
+
+            needs = question.get("needs")
+            if isinstance(needs, list):
+                for need in needs:
+                    if not isinstance(need, dict):
+                        continue
+                    raw_title = str(need.get("title") or "").strip()
+                    if not raw_title:
+                        continue
+                    title = raw_title[0].upper() + raw_title[1:]
+                    code = normalize_name(raw_title)
+                    for prefix in ("besoin_de_", "besoin_d_", "besoin_"):
+                        if code.startswith(prefix):
+                            code = code[len(prefix):]
+                            break
+                    level_number = need.get("level")
+                    try:
+                        level_number = int(level_number)
+                    except (TypeError, ValueError):
+                        level_number = 0
+                    need_items: List[Dict[str, Any]] = [{
+                        "id": f"id-{next_id}",
+                        "linkId": f"{link_id}-carte",
+                        "text": "Nom de la carte",
+                        "answer": [{"valueCoding": {
+                            "system": "https://mental-health.lan/CodeSystem/mental-needs",
+                            "code": code,
+                            "display": title,
+                        }}],
+                    }]
+                    next_id += 1
+                    if level_number in levels:
+                        level_code, level_display = levels[level_number]
+                        need_items.append({
+                            "id": f"id-{next_id}",
+                            "linkId": f"{link_id}-niveau",
+                            "text": "Ce besoin est présent",
+                            "answer": [{"valueCoding": {
+                                "system": "https://mental-health.lan/CodeSystem/need-level",
+                                "code": level_code,
+                                "display": level_display,
+                            }}],
+                        })
+                        next_id += 1
+                    reason = need.get("reason")
+                    if reason not in (None, ""):
+                        need_items.append({
+                            "id": f"id-{next_id}",
+                            "linkId": f"{link_id}-explication",
+                            "text": "Pourquoi ai-je choisi ce besoin ?",
+                            "answer": [{"valueString": str(reason)}],
+                        })
+                        next_id += 1
+                    children.append({
+                        "id": f"id-{next_id}",
+                        "linkId": f"{link_id}-besoins-selectionnes",
+                        "text": "Les besoins qui me parlent",
+                        "item": need_items,
+                    })
+                    next_id += 1
+
+            result.append({
+                "id": f"id-{main_item_id}",
+                "linkId": link_id,
+                "text": str(question.get("question") or link_id),
+                "item": children,
+            })
+        return result
+
+    def _questionnaire_response(self, payload: Dict[str, Any], response_id: str) -> Dict[str, Any]:
+        constants = self.constants
+        # A full FHIR answer tree is already in the desired shape; retain it
+        # verbatim so repeated need selections are not lost.
+        item = payload.get("item")
+        if not isinstance(item, list):
+            item = self._items_from_questions(payload.get("questions"))
+
+        authored = self._first(payload, "authored", "createdAt")
+        status = self._normalize_questionnaire_status(payload.get("status"))
+        resource: Dict[str, Any] = {
+            "resourceType": "QuestionnaireResponse",
+            "id": response_id,
+            "questionnaire": payload.get("questionnaire", constants.get("questionnaire_url")),
+            "status": status,
+            "item": copy.deepcopy(item),
+        }
+        if authored:
+            resource["authored"] = authored
+        subject = payload.get("subject")
+        patient_id = self._first(payload, "patient_id", "patientId", default=MEDPLUM_PATIENT_ID)
+        if isinstance(subject, dict):
+            resource["subject"] = copy.deepcopy(subject)
+        elif patient_id:
+            resource["subject"] = {"reference": f"Patient/{patient_id}"}
+        source = payload.get("source")
+        author = {
+            "reference": constants.get("author_reference"),
+            "display": constants.get("author_display"),
+        }
+        resource["source"] = copy.deepcopy(source) if isinstance(source, dict) else author
+
+        meta = self._without_server_metadata(payload.get("meta"))
+        payload_meta = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
+        last_updated = self._first(
+            payload, "lastupdated", "lastUpdated",
+            default=payload_meta.get("lastUpdated"),
+        )
+        if last_updated:
+            meta["lastUpdated"] = last_updated
+        project = constants.get("project")
+        if project:
+            meta.setdefault("project", project)
+            meta.setdefault("compartment", [{"reference": project}])
+        author_reference = constants.get("author_reference")
+        if author_reference:
+            meta.setdefault("author", {
+                "reference": author_reference,
+                "display": constants.get("author_display"),
+            })
+        tag_system = constants.get("tag_system")
+        tag_code = constants.get("tag_code")
+        if tag_system and tag_code:
+            tags = meta.setdefault("tag", [])
+            if not any(tag.get("system") == tag_system and tag.get("code") == tag_code
+                       for tag in tags if isinstance(tag, dict)):
+                tags.append({"system": tag_system, "code": tag_code})
+        if meta:
+            resource["meta"] = meta
+        return resource
+
+    def _document_reference(
+        self, payload: Dict[str, Any], response_id: str, doc_id: str
+    ) -> Dict[str, Any] | None:
+        # L’analyse n’est publiée qu’avec une réponse finalisée. Un payload
+        # intermédiaire peut déjà contenir un brouillon d’analyse IA.
+        if self._normalize_questionnaire_status(payload.get("status")) != "completed":
+            return None
+        analysis = payload.get("analysis")
+        if analysis is None or analysis == "":
+            return None
+        if not isinstance(analysis, str):
+            analysis = json.dumps(analysis, ensure_ascii=False)
+
+        constants = self.document_constants
+        encoded_analysis = base64.b64encode(analysis.encode("utf-8")).decode("ascii")
+        patient_id = self._first(payload, "patient_id", "patientId", default=MEDPLUM_PATIENT_ID)
+        if not patient_id:
+            subject = payload.get("subject", {})
+            reference = subject.get("reference", "") if isinstance(subject, dict) else ""
+            if reference.startswith("Patient/"):
+                patient_id = reference.split("/", 1)[1]
+        date = self._first(payload, "analysisDate", "createdAt", "authored")
+
+        doc: Dict[str, Any] = {
+            "resourceType": "DocumentReference",
+            "id": doc_id,
+            "status": "current",
+            "type": {"coding": [{
+                "system": "https://mental-health.lan/CodeSystem/document-type",
+                "code": "ai-analysis",
+                "display": "Synthèse générée par IA",
+            }]},
+            "description": "Synthèse réflexive générée par IA à partir du questionnaire. Ne constitue pas un diagnostic.",
+            "content": [{"attachment": {
+                "contentType": "text/plain",
+                "title": "Analyse IA",
+                "data": encoded_analysis,
+            }}],
+            "context": {"related": [{"reference": f"QuestionnaireResponse/{response_id}"}]},
+        }
+        if patient_id:
+            doc["subject"] = {"reference": f"Patient/{patient_id}"}
+        if date:
+            doc["date"] = date
+        author_ref = constants.get("author_reference")
+        if author_ref:
+            doc["author"] = [{"reference": author_ref, "display": constants.get("author_display")}]
+        project = constants.get("project")
+        doc_meta: Dict[str, Any] = {}
+        if project:
+            doc_meta["project"] = project
+            doc_meta["compartment"] = [{"reference": project}]
+            if patient_id:
+                doc_meta["compartment"].append({"reference": f"Patient/{patient_id}"})
+        tag_system = constants.get("tag_system")
+        tag_code = constants.get("tag_code")
+        if tag_system and tag_code:
+            doc_meta["tag"] = [{"system": tag_system, "code": tag_code}]
+        if doc_meta:
+            doc["meta"] = doc_meta
+        return doc
+
+    def process(self, payload: Dict[str, Any]):
+        if not isinstance(payload, dict):
+            raise TypeError("payload doit être un dictionnaire")
+        source_id = payload.get("id")
+        if source_id is None:
+            response_id = str(uuid.uuid4())
+        else:
+            source_id = str(source_id)
+            try:
+                uuid.UUID(source_id)
+                response_id = source_id
+            except ValueError:
+                stable_key = "/".join((
+                    str(payload.get("patient_id") or MEDPLUM_PATIENT_ID or "patient"),
+                    source_id,
+                    str(payload.get("createdAt") or ""),
+                ))
+                response_id = str(uuid.uuid5(uuid.NAMESPACE_URL, stable_key))
+        doc_id = str(payload.get("documentreference_id") or uuid.uuid5(
+            uuid.NAMESPACE_URL, f"{FHIR_BASE.rstrip('/')}/QuestionnaireResponse/{response_id}/analysis"
+        ))
+        response = self._questionnaire_response(payload, response_id)
+        resources = [response]
+        children_indices: List[int] = []
+        document_reference = self._document_reference(payload, response_id, doc_id)
+        if document_reference:
+            children_indices.append(len(resources))
+            resources.append(document_reference)
+        return resources, 0, children_indices
     
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO) 

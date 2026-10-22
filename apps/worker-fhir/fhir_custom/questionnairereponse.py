@@ -13,11 +13,10 @@ from fhir.resources.coding import Coding
 from fhir.resources.questionnaireresponse import QuestionnaireResponse
 from pydantic_core import from_json
 
-from utils.medication_correspondence import get_id_medication
 
 logger = logging.getLogger(__name__)
 
-SOURCE_SYSTEM = "iphone" 
+QUESTIONNAIRE_NAME = "besoins"
 
 # Function to extract patient_id
 def _extract_patient_id(

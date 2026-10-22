@@ -617,13 +617,15 @@ def fetch_fhir_medicationadministration(
 def fetch_questionnaire_list() -> list:
     """
     Fetch ID and Name questionnaire 
+    Return dict {"questionnaire_name": "questionnaire_id"}
     """
     token = get_token()
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/fhir+json",
     }
-    url = f"{FHIR_BASE}Questionnaire"
+    questionnaires = {}
+    url = f"{FHIR_BASE}/Questionnaire"
     response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()
 
@@ -631,11 +633,8 @@ def fetch_questionnaire_list() -> list:
 
     for entry in bundle.get("entry", []):
         questionnaire = entry["resource"]
-        print(
-            questionnaire.get("id"),
-            questionnaire.get("title"),
-            questionnaire.get("status"),
-        )
+        questionnaires[questionnaire.get("name")] = questionnaire.get("url")
+    return questionnaires
 
 
 # Function to fetch FHIR questionnaire
