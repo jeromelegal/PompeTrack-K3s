@@ -1,6 +1,8 @@
 import json
 import logging
+import uuid
 from typing import Any
+from urllib.parse import quote
 
 from fhir_custom.bundle import upload_transaction_bundle
 from fhir_custom.worker_template import CreatePreFHIR_mental_health
@@ -17,14 +19,36 @@ def process_mental_health_response(payload: dict[str, Any]) -> bool:
     try:
         resources, _, _ = CreatePreFHIR_mental_health().process(payload)
         entries = []
+        qr_full_url = f"urn:uuid:{uuid.uuid4()}"
         for resource in resources:
             resource_type = resource.get("resourceType")
-            resource_id = resource.get("id")
-            if not resource_type or not resource_id:
-                raise ValueError("Une ressource FHIR doit avoir resourceType et id")
+            identifier = resource.get("identifier")
+            if isinstance(identifier, list):
+                identifier = identifier[0] if identifier else None
+            if not resource_type or not isinstance(identifier, dict):
+                raise ValueError("Chaque ressource FHIR doit avoir un identifier stable")
+            identifier_system = identifier.get("system")
+            identifier_value = identifier.get("value")
+            if not identifier_system or not identifier_value:
+                raise ValueError("L’identifier FHIR doit contenir system et value")
+
+            full_url = qr_full_url if resource_type == "QuestionnaireResponse" else f"urn:uuid:{uuid.uuid4()}"
+            resource.pop("id", None)
+            if resource_type == "DocumentReference":
+                for related in resource.get("context", {}).get("related", []):
+                    if related.get("reference", "").startswith("QuestionnaireResponse/"):
+                        related["reference"] = qr_full_url
+
             entries.append({
+                "fullUrl": full_url,
                 "resource": resource,
-                "request": {"method": "PUT", "url": f"{resource_type}/{resource_id}"},
+                "request": {
+                    "method": "PUT",
+                    "url": (
+                        f"{resource_type}?identifier="
+                        f"{quote(f'{identifier_system}|{identifier_value}', safe='')}"
+                    ),
+                },
             })
         bundle = {"resourceType": "Bundle", "type": "transaction", "entry": entries}
         logger.info("Upload transactionnel mental health: %s ressources", len(entries))

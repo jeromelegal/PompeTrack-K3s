@@ -717,6 +717,10 @@ class CreatePreFHIR_mental_health():
         resource: Dict[str, Any] = {
             "resourceType": "QuestionnaireResponse",
             "id": response_id,
+            "identifier": {
+                "system": "https://phylcero.fr/fhir/identifier/mental-health-questionnaire-response",
+                "value": response_id,
+            },
             "questionnaire": payload.get("questionnaire", constants.get("questionnaire_url")),
             "status": status,
             "item": copy.deepcopy(item),
@@ -791,6 +795,10 @@ class CreatePreFHIR_mental_health():
         doc: Dict[str, Any] = {
             "resourceType": "DocumentReference",
             "id": doc_id,
+            "identifier": [{
+                "system": "https://phylcero.fr/fhir/identifier/mental-health-analysis",
+                "value": doc_id,
+            }],
             "status": "current",
             "type": {"coding": [{
                 "system": "https://mental-health.lan/CodeSystem/document-type",
