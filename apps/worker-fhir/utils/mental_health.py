@@ -10,6 +10,19 @@ from fhir_custom.worker_template import CreatePreFHIR_mental_health
 logger = logging.getLogger(__name__)
 
 
+def _without_null_values(value: Any) -> Any:
+    """Remove JSON nulls, which Medplum rejects in FHIR resource properties."""
+    if isinstance(value, dict):
+        return {
+            key: _without_null_values(item)
+            for key, item in value.items()
+            if item is not None
+        }
+    if isinstance(value, list):
+        return [_without_null_values(item) for item in value if item is not None]
+    return value
+
+
 def process_mental_health_response(payload: dict[str, Any]) -> bool:
     """Create and atomically upload a QuestionnaireResponse and its analysis."""
     if not isinstance(payload, dict):
@@ -21,6 +34,7 @@ def process_mental_health_response(payload: dict[str, Any]) -> bool:
         entries = []
         qr_full_url = f"urn:uuid:{uuid.uuid4()}"
         for resource in resources:
+            resource = _without_null_values(resource)
             resource_type = resource.get("resourceType")
             identifier = resource.get("identifier")
             if isinstance(identifier, list):
