@@ -143,13 +143,69 @@ function completedCount() {
 }
 
 function render() {
+  const page = new URLSearchParams(window.location.search).get("page");
+  if (page === "gad7" || page === "phq9") {
+    root.innerHTML = renderScreening(page);
+    return;
+  }
+  if (page !== "journal") {
+    root.innerHTML = renderHome();
+    return;
+  }
   if (!cards.length) return;
   root.innerHTML = view === "summary" ? renderSummary() : renderJourney();
 }
 
+const SCREENERS = {
+  gad7: {
+    title: "GAD-7", subtitle: "Évaluation de l’anxiété", description: "Au cours des 2 dernières semaines, à quelle fréquence avez-vous été dérangé·e par les problèmes suivants ?",
+    questions: [
+      "Vous sentir nerveux·se, anxieux·se ou sur le qui-vive", "Ne pas être capable d’arrêter ou de contrôler vos inquiétudes", "Trop vous inquiéter à propos de différentes choses", "Avoir de la difficulté à vous détendre", "Être si agité·e qu’il est difficile de rester en place", "Devenir facilement irritable ou agacé·e", "Avoir peur comme si quelque chose d’horrible allait arriver"
+    ], choices: ["Jamais", "Plusieurs jours", "Plus de la moitié du temps", "Presque tous les jours"], max: 21,
+    bands: [[4,"Anxiété minime"],[9,"Anxiété légère"],[14,"Anxiété modérée"],[21,"Anxiété sévère"]], key: "reperes-gad7-v1"
+  },
+  phq9: {
+    title: "PHQ-9", subtitle: "Évaluation de la dépression", description: "Au cours des 2 dernières semaines, à quelle fréquence avez-vous été dérangé·e par les problèmes suivants ?",
+    questions: [
+      "Peu d’intérêt ou de plaisir à faire les choses", "Sentiment de tristesse, de dépression ou de désespoir", "Difficultés à s’endormir ou à rester endormi·e, ou trop dormir", "Fatigue ou manque d’énergie", "Peu d’appétit ou trop manger", "Mauvaise opinion de vous-même, sentiment d’être un échec", "Difficultés à vous concentrer (par exemple : lecture, télévision)", "Bouger ou parler si lentement que cela se remarque, ou être trop agité·e", "Pensées que vous seriez mieux mort·e ou de vous faire du mal"
+    ], choices: ["Pas du tout", "Plusieurs jours", "Plus de la moitié des jours", "Presque tous les jours"], max: 27,
+    bands: [[4,"Symptômes minimes"],[9,"Symptômes légers"],[14,"Symptômes modérés"],[19,"Symptômes modérément sévères"],[27,"Symptômes sévères"]], key: "reperes-phq9-v1"
+  }
+};
+
+function renderHome() {
+  return `${renderTopbarMenu()}<main class="page-shell menu-page"><div class="page-heading"><div><p class="eyebrow">Un espace pour prendre soin de soi</p><h1>Par où souhaites-tu commencer ?</h1><p class="heading-copy">Choisis un repère, à ton rythme. Tes réponses aux questionnaires restent enregistrées sur cet appareil.</p></div></div>
+    <div class="menu-grid">
+      <a class="menu-card" href="?page=journal"><span class="menu-number">01</span><span class="eyebrow">Carnet de besoins</span><h2>Faire le point</h2><p>Explorer ton humeur, tes besoins et les petits pas qui pourraient t’aider.</p><span class="menu-link">Ouvrir le carnet ${icon("arrow-right")}</span></a>
+      <a class="menu-card" href="?page=gad7"><span class="menu-number">02</span><span class="eyebrow">Questionnaire</span><h2>GAD-7</h2><p>Faire le point sur des symptômes d’anxiété au cours des deux dernières semaines.</p><span class="menu-link">Commencer le questionnaire ${icon("arrow-right")}</span></a>
+      <a class="menu-card" href="?page=phq9"><span class="menu-number">03</span><span class="eyebrow">Questionnaire</span><h2>PHQ-9</h2><p>Faire le point sur des symptômes dépressifs au cours des deux dernières semaines.</p><span class="menu-link">Commencer le questionnaire ${icon("arrow-right")}</span></a>
+    </div><p class="question-footnote menu-note"><strong>Des repères, pas des diagnostics.</strong> Ces outils ne remplacent pas l’évaluation d’un·e professionnel·le de santé.</p></main>`;
+}
+
+function renderTopbarMenu() {
+  return `<header class="topbar"><a class="brand" href="/" aria-label="Repères, accueil"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">REPÈRES<small>Carnet de besoins</small></span></a><div class="topbar-actions"><a class="text-button" href="/">Menu principal</a></div></header>`;
+}
+
+function renderScreening(id) {
+  const tool = SCREENERS[id];
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(tool.key) || "[]"); } catch { saved = []; }
+  if (!Array.isArray(saved)) saved = [];
+  const totalAnswered = saved.filter(value => Number.isInteger(value) && value >= 0 && value <= 3).length;
+  const score = totalAnswered === tool.questions.length ? saved.reduce((sum, value) => sum + value, 0) : null;
+  const band = score === null ? "" : tool.bands.find(([limit]) => score <= limit)?.[1] || "";
+  return `${renderTopbarMenu()}<main class="summary-page screening-page"><div class="summary-toolbar"><a class="text-button" href="/">${icon("arrow-left")} Menu principal</a></div>
+    <section class="summary-card"><p class="eyebrow">${tool.title} · ${tool.subtitle}</p><h1>${tool.subtitle}</h1><p class="summary-intro">${tool.description}</p>
+      <form id="screening-form" data-screening="${id}">${tool.questions.map((question, index) => `<fieldset class="screening-question"><legend><span class="screening-index">${String(index + 1).padStart(2,"0")}</span>${escapeHtml(question)} :</legend><div class="screening-options">${tool.choices.map((choice, value) => `<label class="screening-option"><input type="radio" name="q${index}" value="${value}" ${saved[index] === value ? "checked" : ""} /><span>${escapeHtml(choice)}</span></label>`).join("")}</div></fieldset>`).join("")}
+      <div class="screening-actions"><button type="submit" class="text-button primary">Calculer le score</button><button type="button" class="text-button" data-action="screening-reset">Effacer mes réponses</button></div>
+      <div id="screening-result" class="screening-result" aria-live="polite">${score === null ? '<p>Réponds à chaque question puis calcule ton score.</p>' : `<p class="eyebrow">Résultat indicatif</p><h2>${score} / ${tool.max} · ${escapeHtml(band)}</h2><p>Ce score est un repère de dépistage et ne permet pas à lui seul de poser un diagnostic.</p>${id === "phq9" && saved[8] > 0 ? '<p class="screening-support"><strong>Tu as indiqué des pensées de mort ou d’automutilation.</strong> Si tu es en danger immédiat, appelle les urgences de ton pays ou rends-toi aux urgences. En France, tu peux appeler le 3114, numéro national de prévention du suicide, gratuitement, 24 h/24 et 7 j/7.</p>' : ""}`}</div>
+      <p class="summary-disclaimer">Tes réponses sont conservées localement dans ce navigateur. Elles ne sont pas envoyées à un serveur.</p>
+    </form></section></main>`;
+}
+
 function renderTopbar() {
   return `<header class="topbar">
-    <a class="brand" href="#" data-action="home" aria-label="Repères, revenir au carnet">
+    <a class="brand" href="/" aria-label="Repères, revenir au menu principal">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="brand-name">REPÈRES<small>Carnet de besoins</small></span>
     </a>
@@ -467,7 +523,47 @@ root.addEventListener("click", event => {
     case "new-questionnaire": startNewQuestionnaire(); break;
     case "print": window.print(); break;
     case "analyze": analyzeJournal(); break;
+    case "screening-reset": {
+      const page = new URLSearchParams(window.location.search).get("page");
+      const tool = SCREENERS[page];
+      if (tool) { localStorage.removeItem(tool.key); render(); }
+      break;
+    }
   }
+});
+
+root.addEventListener("submit", event => {
+  if (event.target.id !== "screening-form") return;
+  event.preventDefault();
+  const id = event.target.dataset.screening;
+  const tool = SCREENERS[id];
+  const answers = tool.questions.map((_, index) => {
+    const selected = event.target.querySelector(`input[name="q${index}"]:checked`);
+    return selected ? Number(selected.value) : null;
+  });
+  const missing = answers.findIndex(value => value === null);
+  if (missing !== -1) {
+    root.querySelectorAll(".screening-question")[missing]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    root.querySelectorAll(".screening-question")[missing]?.classList.add("needs-answer");
+    return;
+  }
+  localStorage.setItem(tool.key, JSON.stringify(answers));
+  render();
+  root.querySelector("#screening-result")?.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+root.addEventListener("change", event => {
+  if (!event.target.matches('#screening-form input[type="radio"]')) return;
+  const form = event.target.form;
+  const tool = SCREENERS[form.dataset.screening];
+  const answers = tool.questions.map((_, index) => {
+    const selected = form.querySelector(`input[name="q${index}"]:checked`);
+    return selected ? Number(selected.value) : null;
+  });
+  localStorage.setItem(tool.key, JSON.stringify(answers));
+  event.target.closest(".screening-question")?.classList.remove("needs-answer");
+  const result = root.querySelector("#screening-result");
+  if (result) result.innerHTML = "<p>Tes réponses ont changé. Recalcule le score pour actualiser le résultat.</p>";
 });
 
 root.addEventListener("input", event => {

@@ -188,6 +188,55 @@ h1 { margin-bottom: 9px; font-family: "Playfair Display", Georgia, serif; font-s
 .error-panel h1 { font-size: 28px; }
 .error-panel p { color: var(--muted); font-size: 13px; line-height: 1.6; }
 
+/* Menu et questionnaires de dépistage */
+.menu-page { min-height: calc(100vh - 72px); }
+.menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.menu-card { position: relative; min-height: 280px; display: flex; flex-direction: column; padding: 29px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.menu-card:hover { transform: translateY(-3px); border-color: #68816f; background: #252e28; }
+.menu-number { position: absolute; top: 25px; right: 25px; color: #708075; font-size: 12px; letter-spacing: .12em; }
+.menu-card .eyebrow { margin-top: 20px; margin-bottom: 8px; }
+.menu-card h2 { margin: 0 0 12px; font-family: "Playfair Display", Georgia, serif; font-size: 27px; font-weight: 500; }
+.menu-card p { margin: 0 0 28px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.menu-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: #b5d3bd; font-size: 12px; font-weight: 700; }
+.menu-link svg { width: 15px; height: 15px; }
+.menu-note { max-width: 680px; margin: 32px 0 0; }
+.screening-page { width: min(920px, calc(100% - 40px)); }
+.screening-page .summary-card { padding: clamp(25px, 5vw, 50px); }
+.screening-page .summary-intro { margin-bottom: 24px; }
+.screening-question { min-width: 0; margin: 0; padding: 21px 0; border: 0; border-bottom: 1px solid var(--line); }
+.screening-question legend { width: 100%; display: flex; align-items: flex-start; gap: 12px; color: var(--ink); font-family: "Playfair Display", Georgia, serif; font-size: 19px; line-height: 1.4; }
+.screening-index { flex: 0 0 auto; color: var(--green); font: 700 10px "DM Sans", "Segoe UI", sans-serif; letter-spacing: .12em; padding-top: 5px; }
+.screening-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 15px 0 0 30px; }
+.screening-option { min-height: 47px; display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #1a211d; color: var(--muted); font-size: 11px; line-height: 1.4; cursor: pointer; }
+.screening-option:has(input:checked) { border-color: #779980; background: var(--green-soft); color: #d1e3d5; }
+.screening-option input { accent-color: var(--green); flex: 0 0 auto; }
+.screening-question.needs-answer { border-radius: 9px; box-shadow: 0 0 0 1px #c47b6c; }
+.screening-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.screening-result { margin-top: 23px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #252f29; }
+.screening-result:empty { display: none; }
+.screening-result p:last-child { margin-bottom: 0; }
+.screening-result h2 { margin: 0 0 10px; font-family: "Playfair Display", Georgia, serif; font-size: 24px; font-weight: 500; }
+.screening-result .eyebrow { margin-bottom: 7px; }
+.screening-support { margin-top: 16px; padding: 15px; border-left: 3px solid var(--gold); border-radius: 5px; background: #3a3329; color: #e1d5c4; font-size: 12px; line-height: 1.6; }
+.screening-page .summary-disclaimer { margin-top: 20px; }
+@media (max-width: 900px) {
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-card { min-height: 220px; }
+  .screening-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .menu-page { padding-top: 28px; }
+  .menu-grid { gap: 12px; margin-top: 22px; }
+  .menu-card { min-height: 205px; padding: 23px; }
+  .menu-card .eyebrow { margin-top: 13px; }
+  .screening-page { width: calc(100% - 24px); padding-top: 28px; }
+  .screening-page .summary-card { padding: 23px 17px; }
+  .screening-question { padding: 17px 0; }
+  .screening-question legend { font-size: 17px; }
+  .screening-options { gap: 6px; margin-left: 0; }
+  .screening-option { min-height: 44px; padding: 8px; font-size: 10px; }
+}
+
 @media (max-width: 900px) {
   .page-shell { width: min(740px, calc(100% - 32px)); padding-top: 34px; }
   .workspace { grid-template-columns: 1fr; gap: 13px; }
