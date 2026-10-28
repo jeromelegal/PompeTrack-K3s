@@ -64,6 +64,7 @@ let saveTimer = null;
 let aiAnalysis = { status: "idle", result: "", error: "" };
 let aiAnalysisRequest = 0;
 let uploadStatus = { status: "idle", message: "" };
+const screeningUploadStatus = { gad7: { status: "idle", message: "" }, phq9: { status: "idle", message: "" } };
 
 function freshState(id = 1) {
   return {
@@ -183,7 +184,7 @@ function renderHome() {
 }
 
 function renderTopbarMenu() {
-  return `<header class="topbar"><a class="brand" href="/" aria-label="Repères, accueil"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">REPÈRES<small>Carnet de besoins</small></span></a><div class="topbar-actions"><a class="text-button" href="/">Menu principal</a></div></header>`;
+  return `<header class="topbar"><a class="brand" href="/" aria-label="Repères, accueil"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">SANTÉ MENTALE<small>Outils d'aide et de détection</small></span></a><div class="topbar-actions"><a class="text-button" href="/">Menu principal</a></div></header>`;
 }
 
 function renderScreening(id) {
@@ -198,18 +199,72 @@ function renderScreening(id) {
     <section class="summary-card"><p class="eyebrow">${tool.title} · ${tool.subtitle}</p><h1>${tool.subtitle}</h1><p class="summary-intro">${tool.description}</p>
       <form id="screening-form" data-screening="${id}">${tool.questions.map((question, index) => `<fieldset class="screening-question"><legend><span class="screening-index">${String(index + 1).padStart(2,"0")}</span>${escapeHtml(question)} :</legend><div class="screening-options">${tool.choices.map((choice, value) => `<label class="screening-option"><input type="radio" name="q${index}" value="${value}" ${saved[index] === value ? "checked" : ""} /><span>${escapeHtml(choice)}</span></label>`).join("")}</div></fieldset>`).join("")}
       <div class="screening-actions"><button type="submit" class="text-button primary">Calculer le score</button><button type="button" class="text-button" data-action="screening-reset">Effacer mes réponses</button></div>
-      <div id="screening-result" class="screening-result" aria-live="polite">${score === null ? '<p>Réponds à chaque question puis calcule ton score.</p>' : `<p class="eyebrow">Résultat indicatif</p><h2>${score} / ${tool.max} · ${escapeHtml(band)}</h2><p>Ce score est un repère de dépistage et ne permet pas à lui seul de poser un diagnostic.</p>${id === "phq9" && saved[8] > 0 ? '<p class="screening-support"><strong>Tu as indiqué des pensées de mort ou d’automutilation.</strong> Si tu es en danger immédiat, appelle les urgences de ton pays ou rends-toi aux urgences. En France, tu peux appeler le 3114, numéro national de prévention du suicide, gratuitement, 24 h/24 et 7 j/7.</p>' : ""}`}</div>
-      <p class="summary-disclaimer">Tes réponses sont conservées localement dans ce navigateur. Elles ne sont pas envoyées à un serveur.</p>
+      <div id="screening-result" class="screening-result" aria-live="polite">${score === null ? '<p>Réponds à chaque question puis calcule ton score.</p>' : `<p class="eyebrow">Résultat indicatif</p><h2>${score} / ${tool.max} · ${escapeHtml(band)}</h2><p>Ce score est un repère de dépistage et ne permet pas à lui seul de poser un diagnostic.</p>${id === "phq9" && saved[8] > 0 ? '<p class="screening-support"><strong>Tu as indiqué des pensées de mort ou d’automutilation.</strong> Si tu es en danger immédiat, appelle les urgences de ton pays ou rends-toi aux urgences. En France, tu peux appeler le 3114, numéro national de prévention du suicide, gratuitement, 24 h/24 et 7 j/7.</p>' : ""}<div class="screening-actions"><button class="text-button" type="button" data-action="screening-export" data-screening="${id}">${icon("download")} Télécharger le JSON</button><button class="text-button" type="button" data-action="screening-upload" data-screening="${id}" ${screeningUploadStatus[id].status === "loading" ? "disabled" : ""}>${screeningUploadStatus[id].status === "loading" ? "Envoi…" : "Envoyer à l’ingestion"}</button></div>${screeningUploadStatus[id].message ? `<p class="upload-message ${screeningUploadStatus[id].status === "error" ? "is-error" : "is-success"}" role="status">${escapeHtml(screeningUploadStatus[id].message)}</p>` : ""}`}</div>
+      <p class="summary-disclaimer">Tes réponses sont conservées localement dans ce navigateur. Elles sont envoyées à l’ingestion uniquement lorsque tu choisis « Envoyer à l’ingestion ».</p>
     </form></section></main>`;
+}
+
+function buildScreeningPayload(id) {
+  const tool = SCREENERS[id];
+  const answers = JSON.parse(localStorage.getItem(tool.key) || "[]");
+  if (!Array.isArray(answers) || answers.length !== tool.questions.length || answers.some(value => !Number.isInteger(value) || value < 0 || value > 3)) {
+    throw new Error("Réponds à toutes les questions avant d’exporter ou d’envoyer le résultat.");
+  }
+  const score = answers.reduce((sum, value) => sum + value, 0);
+  return {
+    application: `Repères — ${tool.title}`,
+    version: 1,
+    id: `${id}-${Date.now()}`,
+    createdAt: new Date().toISOString(),
+    lastupdated: new Date().toISOString(),
+    status: "completed",
+    score,
+    maxScore: tool.max,
+    result: tool.bands.find(([limit]) => score <= limit)?.[1] || "",
+    questions: tool.questions.map((question, index) => ({ tag: String(index + 1), question, answer: answers[index], answerLabel: tool.choices[answers[index]] }))
+  };
+}
+
+function downloadScreening(id) {
+  const payload = buildScreeningPayload(id);
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `mon-${id}-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+async function uploadScreening(id) {
+  const status = screeningUploadStatus[id];
+  if (status.status === "loading") return;
+  status.status = "loading";
+  status.message = "";
+  render();
+  try {
+    const response = await fetch("/api/upload-mental-health", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(buildScreeningPayload(id))
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `Erreur HTTP ${response.status}`);
+    status.status = "success";
+    status.message = "Le résultat a été envoyé à l’ingestion.";
+  } catch (error) {
+    status.status = "error";
+    status.message = `Échec de l’envoi : ${error.message || "erreur réseau"}`;
+  }
+  render();
 }
 
 function renderTopbar() {
   return `<header class="topbar">
     <a class="brand" href="/" aria-label="Repères, revenir au menu principal">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="brand-name">REPÈRES<small>Carnet de besoins</small></span>
+      <span class="brand-name">SANTÉ MENTALE<small>Outils d'aide et de détection</small></span>
     </a>
     <div class="topbar-actions">
+      <a class="text-button" href="/">Menu principal</a>
       <span class="save-state">Enregistré sur cet appareil</span>
       <button class="text-button" type="button" data-action="new-questionnaire">${icon("plus")} Nouveau questionnaire</button>
       <button class="text-button" type="button" data-action="complete" ${uploadStatus.status === "loading" || state.status === "completed" ? "disabled" : ""}>${uploadStatus.status === "loading" ? "Envoi…" : "Terminé"}</button>
@@ -523,6 +578,11 @@ root.addEventListener("click", event => {
     case "new-questionnaire": startNewQuestionnaire(); break;
     case "print": window.print(); break;
     case "analyze": analyzeJournal(); break;
+    case "screening-export":
+      try { downloadScreening(button.dataset.screening); }
+      catch (error) { window.alert(error.message); }
+      break;
+    case "screening-upload": uploadScreening(button.dataset.screening); break;
     case "screening-reset": {
       const page = new URLSearchParams(window.location.search).get("page");
       const tool = SCREENERS[page];
