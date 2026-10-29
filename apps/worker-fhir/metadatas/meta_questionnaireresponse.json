@@ -3,7 +3,6 @@
     "template": "questionnaireresponse.json",
     "constants": 
       {
-        "questionnaire_url": "http://mental-health.lan/Questionnaire/mental-health",
         "author_reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
         "author_display": "Garth Crow",
         "project": "Project/d30ef773-7a2b-47dd-b1bc-78337c2305c4",

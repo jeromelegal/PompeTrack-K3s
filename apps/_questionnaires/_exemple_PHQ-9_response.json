@@ -1,0 +1,117 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "Questionnaire/4045bd63-a25c-4a1a-941b-b1bd65d83d68",
+  "item": [
+    {
+      "id": "id-1",
+      "linkId": "que-01",
+      "text": "1. Peu d'intérêt ou de plaisir à faire les choses :",
+      "answer": [
+        {
+          "valueString": "Plus de la moitié des jours"
+        }
+      ]
+    },
+    {
+      "id": "id-2",
+      "linkId": "que-02",
+      "text": "2. Sentiment de tristesse, de dépression ou de désespoir :",
+      "answer": [
+        {
+          "valueString": "Plusieurs jours"
+        }
+      ]
+    },
+    {
+      "id": "id-3",
+      "linkId": "que-03",
+      "text": "3. Difficultés à s'endormir ou à rester endormi, ou trop dormir :",
+      "answer": [
+        {
+          "valueString": "Presque tous les jours"
+        }
+      ]
+    },
+    {
+      "id": "id-4",
+      "linkId": "que-04",
+      "text": "4. Fatigue ou manque d'énergie :",
+      "answer": [
+        {
+          "valueString": "Presque tous les jours"
+        }
+      ]
+    },
+    {
+      "id": "id-5",
+      "linkId": "que-05",
+      "text": "5. Peu d'appétit ou trop manger :",
+      "answer": [
+        {
+          "valueString": "Plusieurs jours"
+        }
+      ]
+    },
+    {
+      "id": "id-6",
+      "linkId": "que-06",
+      "text": "6. Mauvaise opinion de vous-même, sentiment d'être un échec :",
+      "answer": [
+        {
+          "valueString": "Presque tous les jours"
+        }
+      ]
+    },
+    {
+      "id": "id-7",
+      "linkId": "que-07",
+      "text": "7. Difficultés à se concentrer (ex: lecture, télévision) :",
+      "answer": [
+        {
+          "valueString": "Plusieurs jours"
+        }
+      ]
+    },
+    {
+      "id": "id-8",
+      "linkId": "que-08",
+      "text": "8. Bouger/parler si lentement que c'est remarqué, ou être trop agité :",
+      "answer": [
+        {
+          "valueString": "Pas du tout"
+        }
+      ]
+    },
+    {
+      "id": "id-9",
+      "linkId": "que-09",
+      "text": "9. Pensées que vous seriez mieux mort ou de vous faire du mal :",
+      "answer": [
+        {
+          "valueString": "Plusieurs jours"
+        }
+      ]
+    }
+  ],
+  "status": "completed",
+  "source": {
+    "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+    "display": "Garth Crow"
+  },
+  "authored": "2026-10-28T07:37:48.353Z",
+  "id": "a87e1c81-cf3f-4892-9377-e89dbe6d932c",
+  "meta": {
+    "versionId": "efbd0de5-0639-4015-91f1-65ef882f61a8",
+    "lastUpdated": "2026-10-28T07:37:49.021Z",
+    "author": {
+      "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+      "display": "Garth Crow"
+    },
+    "project": "d30ef773-7a2b-47dd-b1bc-78337c2305c4",
+    "compartment": [
+      {
+        "reference": "Project/d30ef773-7a2b-47dd-b1bc-78337c2305c4"
+      }
+    ]
+  }
+}

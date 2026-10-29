@@ -170,7 +170,7 @@ const SCREENERS = {
     questions: [
       "Peu d’intérêt ou de plaisir à faire les choses", "Sentiment de tristesse, de dépression ou de désespoir", "Difficultés à s’endormir ou à rester endormi·e, ou trop dormir", "Fatigue ou manque d’énergie", "Peu d’appétit ou trop manger", "Mauvaise opinion de vous-même, sentiment d’être un échec", "Difficultés à vous concentrer (par exemple : lecture, télévision)", "Bouger ou parler si lentement que cela se remarque, ou être trop agité·e", "Pensées que vous seriez mieux mort·e ou de vous faire du mal"
     ], choices: ["Pas du tout", "Plusieurs jours", "Plus de la moitié des jours", "Presque tous les jours"], max: 27,
-    bands: [[4,"Symptômes minimes"],[9,"Symptômes légers"],[14,"Symptômes modérés"],[19,"Symptômes modérément sévères"],[27,"Symptômes sévères"]], key: "reperes-phq9-v1"
+    bands: [[4,"Dépression minimale. Abstention thérapeutique suggérée."],[9,"Dépression légère. Surveillance clinique et réévaluation à distance."],[14,"Dépression modérée. Envisager psychothérapie ou pharmacothérapie."],[19,"Dépression modérément sévère. Traitement actif (pharmacothérapie + psychothérapie)."],[27,"Dépression sévère. Traitement intensif et avis spécialisé urgent suggéré."]], key: "reperes-phq9-v1"
   }
 };
 
