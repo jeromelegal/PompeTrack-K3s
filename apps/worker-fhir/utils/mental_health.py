@@ -53,17 +53,24 @@ def process_mental_health_response(payload: dict[str, Any]) -> bool:
                     if related.get("reference", "").startswith("QuestionnaireResponse/"):
                         related["reference"] = qr_full_url
 
+            request = {
+                "method": "PUT" if identifier_system else "POST",
+                "url": (
+                    f"{resource_type}?identifier="
+                    f"{quote(f'{identifier_system}|{identifier_value}', safe='')}"
+                    if identifier_system else resource_type
+                ),
+            }
+            if not identifier_system:
+                # A value-only identifier is valid. Use conditional create to
+                # avoid assigning a client-side FHIR resource ID, which Medplum
+                # rejects for these QuestionnaireResponses.
+                request["ifNoneExist"] = f"identifier={quote(str(identifier_value), safe='')}"
+
             entries.append({
                 "fullUrl": full_url,
                 "resource": resource,
-                "request": {
-                    "method": "PUT",
-                    "url": (
-                        f"{resource_type}?identifier="
-                        f"{quote(f'{identifier_system}|{identifier_value}', safe='')}"
-                        if identifier_system else f"{resource_type}/{identifier_value}"
-                    ),
-                },
+                "request": request,
             })
         bundle = {"resourceType": "Bundle", "type": "transaction", "entry": entries}
         logger.info("Upload transactionnel mental health: %s ressources", len(entries))
