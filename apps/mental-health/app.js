@@ -213,6 +213,9 @@ function buildScreeningPayload(id) {
   const score = answers.reduce((sum, value) => sum + value, 0);
   return {
     application: `Repères — ${tool.title}`,
+    questionnaire_url: id === "gad7"
+      ? "http://mental-health.lan/Questionnaire/gad-7"
+      : "http://mental-health.lan/Questionnaire/phq-9",
     version: 1,
     id: `${id}-${Date.now()}`,
     createdAt: new Date().toISOString(),
@@ -220,7 +223,7 @@ function buildScreeningPayload(id) {
     status: "completed",
     score,
     maxScore: tool.max,
-    result: tool.bands.find(([limit]) => score <= limit)?.[1] || "",
+    analysis: tool.bands.find(([limit]) => score <= limit)?.[1] || "",
     questions: tool.questions.map((question, index) => ({ tag: String(index + 1), question, answer: answers[index], answerLabel: tool.choices[answers[index]] }))
   };
 }
@@ -476,6 +479,7 @@ function addNeed(cardId) {
 function buildSummaryPayload() {
   return {
     application: "Repères — carnet de besoins",
+    questionnaire_url: "http://mental-health.lan/Questionnaire/besoins",
     version: 1,
     id: state.id,
     createdAt: state.createdAt,
