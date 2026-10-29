@@ -718,10 +718,12 @@ class CreatePreFHIR_mental_health():
             "resourceType": "QuestionnaireResponse",
             "id": response_id,
             "identifier": {
-                "system": "https://phylcero.fr/fhir/identifier/mental-health-questionnaire-response",
                 "value": response_id,
             },
-            "questionnaire": payload.get("questionnaire", constants.get("questionnaire_url")),
+            "questionnaire": self._first(
+                payload, "questionnaire_url", "questionnaire",
+                default=constants.get("questionnaire_url"),
+            ),
             "status": status,
             "item": copy.deepcopy(item),
         }

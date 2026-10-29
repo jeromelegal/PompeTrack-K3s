@@ -43,8 +43,8 @@ def process_mental_health_response(payload: dict[str, Any]) -> bool:
                 raise ValueError("Chaque ressource FHIR doit avoir un identifier stable")
             identifier_system = identifier.get("system")
             identifier_value = identifier.get("value")
-            if not identifier_system or not identifier_value:
-                raise ValueError("L’identifier FHIR doit contenir system et value")
+            if not identifier_value:
+                raise ValueError("L’identifier FHIR doit contenir value")
 
             full_url = qr_full_url if resource_type == "QuestionnaireResponse" else f"urn:uuid:{uuid.uuid4()}"
             resource.pop("id", None)
@@ -61,6 +61,7 @@ def process_mental_health_response(payload: dict[str, Any]) -> bool:
                     "url": (
                         f"{resource_type}?identifier="
                         f"{quote(f'{identifier_system}|{identifier_value}', safe='')}"
+                        if identifier_system else f"{resource_type}/{identifier_value}"
                     ),
                 },
             })
