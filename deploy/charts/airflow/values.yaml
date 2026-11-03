@@ -8,6 +8,12 @@ airflow:
   config:
     core:
       executor: LocalExecutor
+      parallelism: 4
+      max_active_tasks_per_dag: 4
+      max_active_runs_per_dag: 1
+
+    dag_processor:
+      parsing_processes: 1
 
     api:
       base_url: "http://airflow.lan"
