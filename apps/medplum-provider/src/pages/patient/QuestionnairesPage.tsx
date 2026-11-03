@@ -90,7 +90,9 @@ export function QuestionnairesPage(): JSX.Element {
             <Select
               label="Questionnaire"
               placeholder="Sélectionner un questionnaire"
-              data={questionnaires.map((item) => ({ value: item.id as string, label: item.title || item.name || item.id }))}
+              data={questionnaires
+                .filter((item): item is Questionnaire & { id: string } => Boolean(item.id))
+                .map((item) => ({ value: item.id, label: item.title || item.name || item.id }))}
               value={selectedId}
               onChange={(value) => {
                 setSelectedId(value);
