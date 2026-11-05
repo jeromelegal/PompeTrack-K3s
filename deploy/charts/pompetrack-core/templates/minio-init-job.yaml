@@ -127,6 +127,7 @@ spec:
               mc mb --ignore-existing local/raw-manual
               mc mb --ignore-existing local/raw-spirometer
               mc mb --ignore-existing local/raw-db-spirometer
+              mc mb --ignore-existing local/raw-diary
               mc mb --ignore-existing local/processed-fhir
               mc mb --ignore-existing local/processed-db
               mc mb --ignore-existing local/blood-test
@@ -247,6 +248,7 @@ spec:
                       "arn:aws:s3:::raw-manual",
                       "arn:aws:s3:::raw-spirometer",
                       "arn:aws:s3:::raw-db-spirometer",
+                      "arn:aws:s3:::raw-diary",
                       "arn:aws:s3:::processed-fhir",
                       "arn:aws:s3:::processed-db",
                       "arn:aws:s3:::blood-test",
@@ -269,6 +271,7 @@ spec:
                       "arn:aws:s3:::raw-manual/*",
                       "arn:aws:s3:::raw-spirometer/*",
                       "arn:aws:s3:::raw-db-spirometer/*",
+                      "arn:aws:s3:::raw-diary/*",
                       "arn:aws:s3:::processed-fhir/*",
                       "arn:aws:s3:::processed-db/*",
                       "arn:aws:s3:::blood-test/*",
