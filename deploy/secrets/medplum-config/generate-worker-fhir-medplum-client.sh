@@ -308,7 +308,7 @@ ensure_client "streamlit"      "$STREAMLIT_OUT_FILE"      "PompeTrack streamlit 
 ensure_client "worker-sqlite"  "$WORKER_SQLITE_OUT_FILE"  "PompeTrack worker-sqlite (machine-to-machine)"  "object:list object:move object:delete download:object ingest:spirometer"
 ensure_client "ingestion"      "$INGESTION_OUT_FILE"      "PompeTrack ingestion (machine-to-machine)"      "svc:ingestion ingest:generic"
 ensure_client "mental-health"  "$MENTAL_HEALTH_OUT_FILE"  "Pompetrack mental-health (machine-to-machine)"  "ingest:generic ingest:fhir ingest:mental-health ingest:diary"
-ensure_client "airflow"        "$AIRFLOW_OUT_FILE"        "PompeTrack airflow (machine-to-machine)"        "object:list airflow:iphone airflow:manual airflow:spirometer airflow:strength fhir:logs airflow:medication"
+ensure_client "airflow"        "$AIRFLOW_OUT_FILE"        "PompeTrack airflow (machine-to-machine)"        "object:list airflow:iphone airflow:manual airflow:spirometer airflow:strength fhir:logs airflow:medication airflow:diary"
 ensure_client "provider"       "$PROVIDER_OUT_FILE"       "Provider frontend login"                        "openid profile email medplum:base"  "https://provider.phylcero.fr/auth/callback"  "https://provider.phylcero.fr"
 ensure_client "agent"          "$LLM_AGENT_FILE"          "LLM-agent Medplum (machine-to-machine)"         "stream:fhir stream:generic"
 
