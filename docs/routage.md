@@ -46,9 +46,11 @@ Routes LAN:
 | Host | Namespace | Objet | Service cible | Middleware |
 | --- | --- | --- | --- | --- |
 | `streamlit.lan`, `192.168.2.88.nip.io` | `pompetrack-core` | `IngressRoute/streamlit-ui` | `pompetrack-core-streamlit-ui:8501` | `lan-only` |
+| `mental-health.lan`, `192.168.2.88.nip.io` | `pompetrack-core` | `IngressRoute/mental-health-ui` | `pompetrack-core-mental-health-ui:8000` | `lan-only` |
 | `minio.lan` | `pompetrack-core` | `IngressRoute/minio-console` | `pompetrack-core-minio-console:9001` | `lan-only` |
 | `ingestion.lan` + `/ingest/strength` | `pompetrack-core` | `IngressRoute/ingestion-strength-public` | `ingestion:80` | aucun |
 | `ingestion.lan` + `/ingest/iphone_api` | `pompetrack-core` | `IngressRoute/ingestion-iphone-public` | `ingestion:80` | aucun |
+| `ingestion.lan` + `/ingest/diary` | `pompetrack-core` | `IngressRoute/ingestion-diary-public` | `ingestion:8001` | aucun |
 | `airflow.lan` | `airflow` | `IngressRoute/airflow-ui` | `airflow-api-server:8080` | `lan-only` |
 | `grafana.lan` | `monitoring` | `IngressRoute/grafana` | `monitoring-grafana:80` | `lan-only` |
 | `prometheus.lan` | `monitoring` | `IngressRoute/prometheus` | `prometheus-prometheus:9090` | `lan-only` |
@@ -181,6 +183,27 @@ curl -sS -o /tmp/streamlit.out -w '%{http_code} %{content_type}\n' \
   -H 'Host: streamlit.lan' http://192.168.2.88/
 ```
 
+### Repères (mental-health)
+
+```text
+Client LAN
+  -> http://mental-health.lan/ ou http://192.168.2.88.nip.io/
+  -> Traefik entryPoint web
+  -> IngressRoute pompetrack-core/mental-health-ui
+  -> Middleware lan-only
+  -> Service pompetrack-core-mental-health-ui:8000
+  -> pod mental-health
+```
+
+L’interface sert le carnet de besoins et les questionnaires GAD-7 / PHQ-9. Lorsqu’un utilisateur choisit explicitement « Envoyer à l’ingestion », le serveur appelle en interne `http://ingestion/ingest/mental-health/` avec un jeton Medplum. Cette API n’a pas de route Traefik dédiée. L’objet est déposé dans MinIO (`raw-mental-health`), puis le DAG `mental_health_minio_watch_and_run` déclenche le worker FHIR qui crée les ressources dans Medplum. L’analyse facultative du carnet passe par `agent-backend`.
+
+Test de la route UI:
+
+```bash
+curl -sS -o /tmp/mental-health.out -w '%{http_code} %{content_type}\n' \
+  -H 'Host: mental-health.lan' http://192.168.2.88/
+```
+
 ### MinIO console
 
 ```text
@@ -217,6 +240,15 @@ Client LAN ou integration
   -> Traefik entryPoint web
   -> IngressRoute pompetrack-core/ingestion-iphone-public
   -> Service ingestion:80
+  -> pod ingestion
+```
+
+```text
+Client LAN ou integration
+  -> http://ingestion.lan/ingest/diary
+  -> Traefik entryPoint web
+  -> IngressRoute pompetrack-core/ingestion-diary-public
+  -> Service ingestion:8001
   -> pod ingestion
 ```
 

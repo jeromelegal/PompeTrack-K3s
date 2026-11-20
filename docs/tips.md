@@ -28,6 +28,7 @@ Rollouts principaux:
 kubectl -n medplum rollout status deploy/medplum-app --timeout=120s
 kubectl -n medplum rollout status deploy/medplum-provider --timeout=120s
 kubectl -n pompetrack-core rollout status deploy/streamlit --timeout=120s
+kubectl -n pompetrack-core rollout status deploy/mental-health --timeout=120s
 kubectl -n airflow rollout status deploy/airflow-webserver --timeout=120s
 kubectl -n llm-agent rollout status deploy/agent-backend --timeout=120s
 kubectl -n llm-agent rollout status deploy/agent-backend-mcpo --timeout=120s
@@ -217,6 +218,7 @@ kubectl -n pompetrack-core get deploy,svc,endpoints,pod -o wide
 kubectl -n pompetrack-core logs deploy/ingestion --tail=120
 kubectl -n pompetrack-core logs deploy/worker-fhir --tail=120
 kubectl -n pompetrack-core logs deploy/streamlit --tail=120
+kubectl -n pompetrack-core logs deploy/mental-health --tail=120
 ```
 
 Tester les routes LAN:
@@ -224,6 +226,9 @@ Tester les routes LAN:
 ```bash
 curl -sS -o /tmp/streamlit.out -w '%{http_code} %{content_type}\n' \
   -H 'Host: streamlit.lan' http://192.168.2.88/
+
+curl -sS -o /tmp/mental-health.out -w '%{http_code} %{content_type}\n' \
+  -H 'Host: mental-health.lan' http://192.168.2.88/
 
 curl -sS -o /tmp/minio.out -w '%{http_code} %{content_type}\n' \
   -H 'Host: minio.lan' http://192.168.2.88/
@@ -235,6 +240,7 @@ Verifier PostgreSQL et MinIO cote services:
 kubectl -n pompetrack-core get pvc
 kubectl -n pompetrack-core get svc,endpoints pompetrack-core-postgresql pompetrack-core-minio pompetrack-core-minio-console
 kubectl -n pompetrack-core describe pod -l app=worker-fhir
+kubectl -n pompetrack-core get svc,endpoints pompetrack-core-mental-health-ui
 ```
 
 ## Telegram et reminders

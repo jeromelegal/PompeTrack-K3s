@@ -49,6 +49,7 @@ flowchart TB
   subgraph core["pompetrack-core\ndeny-all + allow ciblés"]
     ingestion["ingestion"]
     streamlit["streamlit"]
+    mental_health["mental-health"]
     worker_fhir["worker-fhir"]
     worker_sqlite["worker-sqlite"]
     worker_stream["worker-stream"]
@@ -86,6 +87,7 @@ flowchart TB
   traefik -->|"80/8103 via service"| med_api
   traefik -->|"80"| med_provider
   traefik -->|"8501"| streamlit
+  traefik -->|"8000"| mental_health
   traefik -->|"9001"| minio
   traefik -->|"80"| ingestion
   traefik -->|"8080"| airflow_api
@@ -102,6 +104,9 @@ flowchart TB
 
   ingestion --> minio
   ingestion --> med_api
+  mental_health -->|"8000 agent-backend"| agent_backend
+  mental_health -->|"80 ingestion API"| ingestion
+  mental_health -->|"80 / 8103 Medplum OAuth"| med_api
   streamlit --> worker_stream
   streamlit --> med_api
   streamlit --> internet
