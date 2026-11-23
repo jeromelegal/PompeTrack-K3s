@@ -117,11 +117,12 @@ Six namespaces :
     - worker-fhir -> transform raw data to fhir for medplum
     - worker-sqlite -> specific worker for spirometer device
     - worker-stream -> retrieve data for streamlit graphs
+    - mental-health -> LAN web app for the needs journal, GAD-7 and PHQ-9; explicit submissions are ingested to MinIO and processed into Medplum FHIR resources
     - postgresql -> local reference database for streamlit/worker data
 
 * airflow : installed by `helm umbrella`
     - orchestrator : detects if data are uploaded on minio and processes them
-    - DAGs for iPhone, manual, medication, spirometer, sqlite and strength pipelines
+    - DAGs for iPhone, manual, medication, spirometer, sqlite, strength, diary and mental-health pipelines
     - postgresql -> dedicated postgresql
     - statsd -> airflow monitoring
     - postgresql_exporter (monitoring)
@@ -173,6 +174,8 @@ Here are specific network descriptions (AI realized)
 Like i said before, it contains specific containers and DAGs:
   - `ingestion` -> custom MinIO ingestion API
   - `streamlit` -> manual entries, graphs, calendar and health dashboards
+  - `mental-health` -> needs journal, GAD-7 and PHQ-9 web app; see [apps/mental-health/README.md](apps/mental-health/README.md)
+  - `minio-mc` -> MinIO client image used by cluster jobs
   - `worker-fhir` -> FHIR conversion pipelines
   - `worker-sqlite` -> spirometer sqlite extraction
   - `worker-stream` -> data API for Streamlit
@@ -201,6 +204,8 @@ Others folders :
 │   ├── dags
 │   ├── ingestion
 │   ├── medplum-provider
+│   ├── mental-health
+│   ├── minio-mc
 │   ├── pg-backup
 │   ├── pgsql-pompetrack-core
 │   ├── streamlit

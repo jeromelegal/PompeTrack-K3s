@@ -123,3 +123,12 @@ build_streamlit_agent_llm:
   rules:
     - changes:
         - apps/streamlit-agent-llm/**
+
+build_mental_health:
+  extends: .build_app
+  variables:
+    APP_NAME: mental-health
+    APP_PATH: apps/mental-health
+  rules:
+    - changes:
+        - apps/mental-health/**

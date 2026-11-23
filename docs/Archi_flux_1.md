@@ -29,11 +29,13 @@ flowchart LR
 
   subgraph core["Namespace pompetrack-core"]
     core_streamlit_ir["IngressRoute streamlit-ui\nstreamlit.lan"]
+    core_mental_health_ir["IngressRoute mental-health-ui\nmental-health.lan / 192.168.2.88.nip.io"]
     core_minio_ir["IngressRoute minio-console\nminio.lan"]
-    core_ingestion_ir["IngressRoutes ingestion\n/ingest/strength\n/ingest/iphone_api"]
+    core_ingestion_ir["IngressRoutes ingestion\n/ingest/strength\n/ingest/iphone_api\n/ingest/diary"]
     core_streamlit_svc["Service pompetrack-core-streamlit-ui:8501"]
+    core_mental_health_svc["Service pompetrack-core-mental-health-ui:8000"]
     core_minio_svc["Service pompetrack-core-minio-console:9001"]
-    core_ingestion_svc["Service ingestion:80"]
+    core_ingestion_svc["Service ingestion:80 / 8001"]
   end
 
   subgraph airflow["Namespace airflow"]
@@ -67,6 +69,7 @@ flowchart LR
   med_provider_ing --> med_provider_svc --> med_provider
 
   traefik --> core_streamlit_ir --> core_streamlit_svc
+  traefik --> core_mental_health_ir --> core_mental_health_svc
   traefik --> core_minio_ir --> core_minio_svc
   traefik --> core_ingestion_ir --> core_ingestion_svc
 

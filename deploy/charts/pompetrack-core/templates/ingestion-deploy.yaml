@@ -55,6 +55,11 @@ spec:
                 secretKeyRef:
                   name: light-jwt-secret
                   key: LIGHT_JWT_SECRET
+            - name: LIGHT_JWT_SECRET_YUNOHOST
+              valueFrom:
+                secretKeyRef:
+                  name: light-jwt-secret-yunohost
+                  key: LIGHT_JWT_SECRET_YUNOHOST
 
           volumeMounts:
             - name: minio-creds

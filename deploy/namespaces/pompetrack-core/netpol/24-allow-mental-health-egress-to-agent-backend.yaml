@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-mental-health-egress-to-agent-backend
+  namespace: pompetrack-core
+spec:
+  podSelector:
+    matchLabels:
+      app: mental-health
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: llm-agent
+          podSelector:
+            matchLabels:
+              app: agent-backend
+      ports:
+        - protocol: TCP
+          port: 8000

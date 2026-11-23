@@ -22,6 +22,8 @@ ENDPOINT_DOWNLOAD_GENERIC = os.getenv("ENDPOINT_DOWNLOAD_GENERIC", "/download/")
 ENDPOINT_SPIROMETER = os.getenv("ENDPOINT_SPIROMETER", "/ingest/spirometer/")
 ENDPOINT_IPHONE = os.getenv("ENDPOINT_IPHONE", "/ingest/iphone/")
 ENDPOINT_INGEST_SQLITE = os.getenv("ENDPOINT_INGEST_SQLITE", "/ingest/sqlite/")
+ENDPOINT_INGEST_MEDICATION = os.getenv("ENDPOINT_INGEST_MEDICATION", "/ingest/medication/")
+ENDPOINT_INGEST_MENTAL_HEALTH = os.getenv("ENDPOINT_INGEST_MENTAL_HEALTH", "/ingest/mental-health/")
 
 DEFAULT_TIMEOUT = float(os.getenv("MINIO_API_TIMEOUT", "30"))
 

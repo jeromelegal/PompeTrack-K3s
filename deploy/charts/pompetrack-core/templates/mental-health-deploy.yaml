@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mental-health
+  namespace: pompetrack-core
+  labels:
+    app: mental-health
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mental-health
+  template:
+    metadata:
+      labels:
+        app: mental-health
+    spec:
+      serviceAccountName: mental-health
+      imagePullSecrets:
+        - name: gitlab-regcred
+      containers:
+        - name: mental-health
+          image: registry.phylcero.fr/garth/pompetrack/mental-health:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+              name: http
+
+          env:
+            - name: AGENT_BACKEND_URL
+              value: "http://agent-backend.llm-agent.svc.cluster.local:8000"
+            - name: AGENT_BACKEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mental-health-agent-backend
+                  key: secret_key
+            # config JWT
+            - name: CLIENT_ID_FILE
+              value: /var/run/secrets/MEDPLUM_CLIENT_ID
+            - name: CLIENT_SECRET_FILE
+              value: /var/run/secrets/MEDPLUM_CLIENT_SECRET
+
+          envFrom:
+            - configMapRef:
+                name: medplum-ids
+    
+          volumeMounts:
+            - name: medplum-creds-mental-health
+              mountPath: /var/run/secrets
+              readOnly: true
+      volumes:
+        - name: medplum-creds-mental-health
+          secret:
+            secretName: mental-health-medplum-client
+            defaultMode: 0400
+            items:
+              - key: MEDPLUM_CLIENT_ID
+                path: MEDPLUM_CLIENT_ID
+              - key: MEDPLUM_CLIENT_SECRET
+                path: MEDPLUM_CLIENT_SECRET

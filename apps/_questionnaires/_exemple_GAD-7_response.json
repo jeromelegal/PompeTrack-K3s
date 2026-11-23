@@ -1,0 +1,97 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "Questionnaire/076aba29-7c37-4737-8919-fbe1da070685",
+  "item": [
+    {
+      "id": "id-1",
+      "linkId": "que-01",
+      "text": "1. Vous sentir nerveux, anxieux ou sur le qui-vive :",
+      "answer": [
+        {
+          "valueString": "Plus de la moitié du temps"
+        }
+      ]
+    },
+    {
+      "id": "id-2",
+      "linkId": "que-02",
+      "text": "2. Ne pas être capable d'arrêter ou de contrôler vos inquiétudes :",
+      "answer": [
+        {
+          "valueString": "Plusieurs jours"
+        }
+      ]
+    },
+    {
+      "id": "id-3",
+      "linkId": "que-03",
+      "text": "3. Trop vous inquiéter à propos de différentes choses :",
+      "answer": [
+        {
+          "valueString": "Plus de la moitié du temps"
+        }
+      ]
+    },
+    {
+      "id": "id-4",
+      "linkId": "que-04",
+      "text": "4. Avoir de la difficulté à vous détendre :",
+      "answer": [
+        {
+          "valueString": "Plusieurs jours"
+        }
+      ]
+    },
+    {
+      "id": "id-5",
+      "linkId": "que-05",
+      "text": "5. Être si agité qu'il est difficile de rester en place :",
+      "answer": [
+        {
+          "valueString": "Jamais"
+        }
+      ]
+    },
+    {
+      "id": "id-6",
+      "linkId": "que-06",
+      "text": "6. Devenir facilement irritable ou agacé :",
+      "answer": [
+        {
+          "valueString": "Plusieurs jours"
+        }
+      ]
+    },
+    {
+      "id": "id-7",
+      "linkId": "que-07",
+      "text": "7. Avoir peur comme si quelque chose d'horrible allait arriver :",
+      "answer": [
+        {
+          "valueString": "Plus de la moitié du temps"
+        }
+      ]
+    }
+  ],
+  "status": "completed",
+  "source": {
+    "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+    "display": "Garth Crow"
+  },
+  "authored": "2026-10-28T07:40:37.142Z",
+  "id": "3be58166-e183-4ddc-ac7d-7fba1113dd91",
+  "meta": {
+    "versionId": "9bb5b3a5-bf53-4fef-85a2-b2b539be02b9",
+    "lastUpdated": "2026-10-28T07:40:37.814Z",
+    "author": {
+      "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+      "display": "Garth Crow"
+    },
+    "project": "d30ef773-7a2b-47dd-b1bc-78337c2305c4",
+    "compartment": [
+      {
+        "reference": "Project/d30ef773-7a2b-47dd-b1bc-78337c2305c4"
+      }
+    ]
+  }
+}

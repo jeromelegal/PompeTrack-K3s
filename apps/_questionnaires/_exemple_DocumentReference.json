@@ -1,0 +1,53 @@
+{
+  "resourceType": "DocumentReference",
+  "status": "current",
+  "type": {
+    "coding": [
+      {
+        "system": "https://mental-health.lan/CodeSystem/document-type",
+        "code": "ai-analysis",
+        "display": "Synthèse générée par IA"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/6cc7ee42-fa2a-4ca2-bd25-3f03f1cba811",
+    "display": "Jérôme LE GAL"
+  },
+  "description": "Synthèse réflexive générée par IA à partir du questionnaire. Ne constitue pas un diagnostic.",
+  "date": "2026-10-16T09:08:50.000Z",
+  "content": [
+    {
+      "attachment": {
+        "contentType": "text/plain",
+        "title": "Analyse IA",
+        "data": "U3ludGjDqHNlIHLDqWZsZXhpdmUgZ8OpbsOpcsOpZSBwYXIgSUEuIENlY2kgbidlc3QgcGFzIHVuIGRpYWdub3N0aWMu"
+      }
+    }
+  ],
+  "context": {
+    "related": [
+      {
+        "reference": "QuestionnaireResponse/917579ae-b97e-4eb9-addd-5b5515ae1a9b"
+      }
+    ]
+  },
+  "id": "881ab577-c34a-4570-9445-e275991fd3dc",
+  "meta": {
+    "project": "d30ef773-7a2b-47dd-b1bc-78337c2305c4",
+    "compartment": [
+      {
+        "reference": "Project/d30ef773-7a2b-47dd-b1bc-78337c2305c4"
+      },
+      {
+        "reference": "Patient/6cc7ee42-fa2a-4ca2-bd25-3f03f1cba811"
+      }
+    ],
+    "versionId": "98e34c9d-1d0e-4554-8cab-bc4f531ac195",
+    "lastUpdated": "2026-10-16T09:18:28.578Z",
+    "author": {
+      "reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+      "display": "Garth Crow"
+    }
+  }
+}

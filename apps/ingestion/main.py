@@ -14,11 +14,13 @@ logging.basicConfig(level=logging.INFO)
 BUCKET_RAW_IPHONE           = "raw-iphone"
 BUCKET_RAW_MANUAL           = "raw-manual"
 BUCKET_RAW_SPIROMETER       = "raw-spirometer"
+BUCKET_RAW_DIARY            = "raw-diary"
 BUCKET_PROCESSED_FHIR       = "processed-fhir"
 BUCKET_PROCESSED_DF         = "processed-df"
 BUCKET_SQLITE_RAW_SPIROMETER = "raw-db-spirometer"
 BUCKET_RAW_STRENGTH = "raw-strength"
 BUCKET_RAW_MEDICATION = "raw-medication"
+BUCKET_RAW_MENTAL_HEALTH = "raw-mental-health"
 SQLITE_HEADER               = b"SQLite format 3\x00"
 
 app = FastAPI(title="Health Ingest")
@@ -110,6 +112,22 @@ async def ingest_medication(
     device: dict = Depends(require_scopes(["ingest:medication"])),
 ):
     return _ingest_json(payload, BUCKET_RAW_MEDICATION, device)
+
+# Endpoint Diary
+@app.post("/ingest/diary")
+async def ingest_diary(
+    payload: dict = Body(...),
+    device: dict = Depends(require_scopes_light(["ingest:diary"])),
+):
+    return _ingest_json(payload, BUCKET_RAW_DIARY, device)
+
+# Endpoint Mental-Health
+@app.post("/ingest/mental-health")
+async def ingest_mental_health(
+    payload: dict = Body(...),
+    device: dict = Depends(require_scopes(["ingest:mental-health"])),
+):
+    return _ingest_json(payload, BUCKET_RAW_MENTAL_HEALTH, device)
 
 # Endpoint SQLite
 @app.post("/ingest/sqlite")
