@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9

@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pomptrack-wmedf
+  labels:
+    app.kubernetes.io/name: pomptrack-wmedf
+    app.kubernetes.io/part-of: pompetrack
+    app.kubernetes.io/component: decoder
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pomptrack-wmedf
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pomptrack-wmedf
+        app.kubernetes.io/part-of: pompetrack
+        app.kubernetes.io/component: decoder
+      annotations:
+        sidecar.istio.io/inject: "true"
+    spec:
+      serviceAccountName: pomptrack-wmedf
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: decoder
+          image: registry.example.com/pompetrack/pomptrack-wmedf:0.2.1 # Replace with the image path in your GitLab registry.
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: TMPDIR
+              value: /tmp
+            - name: WMEDF_MAX_REQUEST_BYTES
+              value: "402653184" # 384 MiB
+            - name: WMEDF_MAX_WMEDF_BYTES
+              value: "268435456" # 256 MiB
+            - name: WMEDF_MAX_XML_BYTES
+              value: "16777216" # 16 MiB
+            - name: WMEDF_MAX_LOG_BYTES
+              value: "16777216" # 16 MiB
+            - name: WMEDF_MAX_STATISTIC_BYTES
+              value: "67108864" # 64 MiB
+            - name: WMEDF_MAX_CONCURRENT_DECODES
+              value: "1"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+              ephemeral-storage: 256Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+              ephemeral-storage: 3Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop:
+                - ALL
+          startupProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 18
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 2Gi

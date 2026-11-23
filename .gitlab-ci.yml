@@ -132,3 +132,13 @@ build_mental_health:
   rules:
     - changes:
         - apps/mental-health/**
+
+build_pompetrack_wmedf:
+  extends: .build_app 
+  variables:
+    APP_NAME: pompetrack-wmedf
+    APP_PATH: apps/pompetrack-wmedf
+  rules:
+    - changes:
+      - apps/pompetrack-wmedf/**
+      
