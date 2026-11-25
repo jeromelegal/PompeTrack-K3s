@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: pomptrack-wmedf
+  name: pompetrack-wmedf
   labels:
-    app.kubernetes.io/name: pomptrack-wmedf
+    app.kubernetes.io/name: pompetrack-wmedf
     app.kubernetes.io/part-of: pompetrack
     app.kubernetes.io/component: decoder
 spec:
@@ -16,17 +16,17 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app.kubernetes.io/name: pomptrack-wmedf
+      app.kubernetes.io/name: pompetrack-wmedf
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: pomptrack-wmedf
+        app.kubernetes.io/name: pompetrack-wmedf
         app.kubernetes.io/part-of: pompetrack
         app.kubernetes.io/component: decoder
       annotations:
         sidecar.istio.io/inject: "true"
     spec:
-      serviceAccountName: pomptrack-wmedf
+      serviceAccountName: pompetrack-wmedf
       automountServiceAccountToken: false
       terminationGracePeriodSeconds: 30
       securityContext:
@@ -38,7 +38,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: decoder
-          image: registry.example.com/pompetrack/pomptrack-wmedf:0.2.1 # Replace with the image path in your GitLab registry.
+          image: registry.example.com/pompetrack/pompetrack-wmedf:0.2.1 # Replace with the image path in your GitLab registry.
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: pomptrack-wmedf
+  name: pompetrack-wmedf
   labels:
-    app.kubernetes.io/name: pomptrack-wmedf
+    app.kubernetes.io/name: pompetrack-wmedf
     app.kubernetes.io/part-of: pompetrack
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: pomptrack-wmedf
+    app.kubernetes.io/name: pompetrack-wmedf
   ports:
     - name: http
       port: 8000
