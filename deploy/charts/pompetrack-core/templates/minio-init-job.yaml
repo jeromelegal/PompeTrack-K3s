@@ -137,6 +137,8 @@ spec:
               mc mb --ignore-existing local/medplum-storage
               mc mb --ignore-existing local/raw-medication
               mc mb --ignore-existing local/raw-mental-health
+              mc mb --ignore-existing local/raw-wmedf
+              mc mb --ignore-existing local/raw-vni
 
               echo "==> Enable versioning on selected buckets (ignore errors if already enabled)"
               mc version enable local/pg-backups || true
@@ -256,7 +258,9 @@ spec:
                       "arn:aws:s3:::raw-strength",
                       "arn:aws:s3:::fhir-logs",
                       "arn:aws:s3:::raw-medication",
-                      "arn:aws:s3:::raw-mental-health"
+                      "arn:aws:s3:::raw-mental-health",
+                      "arn:aws:s3:::raw-wmedf",
+                      "arn:aws:s3:::raw-vni"
                     ]
                   },
                   {
@@ -279,7 +283,9 @@ spec:
                       "arn:aws:s3:::raw-strength/*",
                       "arn:aws:s3:::fhir-logs/*",
                       "arn:aws:s3:::raw-medication/*",
-                      "arn:aws:s3:::raw-mental-health/*"
+                      "arn:aws:s3:::raw-mental-health/*",
+                      "arn:aws:s3:::raw-wmedf/*",
+                      "arn:aws:s3:::raw-vni/*"
                     ]
                   }
                 ]

@@ -19,14 +19,12 @@ une donnée de santé sensible pendant son transport et son stockage dans MinIO.
 Depuis la racine du projet :
 
 ```bash
-docker build -t <REGISTRY_GITLAB>/pompetrack-wmedf:0.2.1 .
-docker push <REGISTRY_GITLAB>/pompetrack-wmedf:0.2.1
+docker build -t registry.phylcero.fr/garth/pompetrack/pompetrack-wmedf:latest .
+docker push registry.phylcero.fr/garth/pompetrack/pompetrack-wmedf:latest
 ```
 
-Dans `deploy/kubernetes/base/deployment.yaml`, remplacer l'image d'exemple
-`registry.example.com/pompetrack/pomptrack-wmedf:0.2.1` par le chemin réel du
-registre GitLab. Si le cluster requiert un `imagePullSecret`, le créer dans
-`pompetrack-core` et référencer son nom dans `spec.template.spec.imagePullSecrets`.
+Le chart `deploy/charts/pompetrack-core` utilise cette référence d'image et le
+secret `gitlab-regcred`, déjà partagé par les autres workloads du namespace.
 Ne jamais placer de mot de passe de registre dans le dépôt.
 
 ## 2. Vérifier puis appliquer les manifests

@@ -27,6 +27,8 @@ spec:
         sidecar.istio.io/inject: "true"
     spec:
       serviceAccountName: pompetrack-wmedf
+      imagePullSecrets:
+        - name: gitlab-regcred
       automountServiceAccountToken: false
       terminationGracePeriodSeconds: 30
       securityContext:
@@ -38,8 +40,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: decoder
-          image: registry.example.com/pompetrack/pompetrack-wmedf:0.2.1 # Replace with the image path in your GitLab registry.
-          imagePullPolicy: IfNotPresent
+          image: registry.phylcero.fr/garth/pompetrack/pompetrack-wmedf:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 8000
