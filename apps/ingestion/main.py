@@ -11,17 +11,18 @@ from utils.api_minio import upload_file, get_object_json, bucket_create, bucket_
 logger = logging.getLogger("api-ingestion")
 logging.basicConfig(level=logging.INFO)
 
-BUCKET_RAW_IPHONE           = "raw-iphone"
-BUCKET_RAW_MANUAL           = "raw-manual"
-BUCKET_RAW_SPIROMETER       = "raw-spirometer"
-BUCKET_RAW_DIARY            = "raw-diary"
-BUCKET_PROCESSED_FHIR       = "processed-fhir"
-BUCKET_PROCESSED_DF         = "processed-df"
+BUCKET_RAW_IPHONE            = "raw-iphone"
+BUCKET_RAW_MANUAL            = "raw-manual"
+BUCKET_RAW_SPIROMETER        = "raw-spirometer"
+BUCKET_RAW_DIARY             = "raw-diary"
+BUCKET_PROCESSED_FHIR        = "processed-fhir"
+BUCKET_PROCESSED_DF          = "processed-df"
 BUCKET_SQLITE_RAW_SPIROMETER = "raw-db-spirometer"
-BUCKET_RAW_STRENGTH = "raw-strength"
-BUCKET_RAW_MEDICATION = "raw-medication"
-BUCKET_RAW_MENTAL_HEALTH = "raw-mental-health"
-SQLITE_HEADER               = b"SQLite format 3\x00"
+BUCKET_RAW_STRENGTH          = "raw-strength"
+BUCKET_RAW_MEDICATION        = "raw-medication"
+BUCKET_RAW_MENTAL_HEALTH     = "raw-mental-health"
+BUCKET_RAW_WMEDF             = "raw-wmedf"
+SQLITE_HEADER                = b"SQLite format 3\x00"
 
 app = FastAPI(title="Health Ingest")
 app.add_middleware(
@@ -54,12 +55,21 @@ def _ingest_json(payload: dict, bucket: str, device: dict):
         raise HTTPException(status_code=500, detail=response.get("error", "upload failed"))
     return {"status": "ok", "bytes": len(data), "device": device.get("device")}
 
-# Helper bytes ingest function
-def _ingest_bytes(data: bytes, bucket: str, device: dict, object_name: str | None = None):
+# Helper sqlite ingest function
+def _ingest_sqlite(data: bytes, bucket: str, device: dict, object_name: str | None = None):
     if not data:
         raise HTTPException(status_code=400, detail="empty payload")
     if len(data) < 16 or data[:16] != SQLITE_HEADER:
         raise HTTPException(status_code=400, detail="not a valid SQLite3 database file")
+    response = upload_file(data, bucket, object_name=object_name)
+    if not response.get("ok"):
+        raise HTTPException(status_code=500, detail=response.get("error", "upload failed"))
+    return {"status": "ok", "bytes": len(data), "device": device.get("device")}
+
+# Helper bytes ingest function
+def _ingest_bytes(data: bytes, bucket: str, device: dict, object_name: str | None = None):
+    if not data:
+        raise HTTPException(status_code=400, detail="empty payload")
     response = upload_file(data, bucket, object_name=object_name)
     if not response.get("ok"):
         raise HTTPException(status_code=500, detail=response.get("error", "upload failed"))
@@ -140,7 +150,18 @@ async def ingest_sqlite(
     if not file.filename.lower().endswith(".db"):
         raise HTTPException(status_code=400, detail="file must be a .db")
     data = await file.read()
-    return _ingest_bytes(data, BUCKET_SQLITE_RAW_SPIROMETER, device, object_name=file.filename)
+    return _ingest_sqlite(data, BUCKET_SQLITE_RAW_SPIROMETER, device, object_name=file.filename)
+
+# Endpoint WMEDF
+@app.post("/ingest/wmedf")
+async def ingest_wmedf(
+    file: UploadFile = File(...),
+    device: dict = Depends(require_scopes(["ingest:wmedf"])),
+):
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="missing filename")
+    data = await file.read()
+    return _ingest_bytes(data, BUCKET_RAW_WMEDF, device, object_name=file.filename)
 
 # Endpoint FHIR
 @app.post("/ingest/fhir")
