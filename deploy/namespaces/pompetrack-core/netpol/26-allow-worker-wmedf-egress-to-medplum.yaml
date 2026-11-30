@@ -1,12 +1,12 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: allow-pompetrack-wmedf-egress-to-medplum
+  name: allow-worker-wmedf-egress-to-medplum
   namespace: pompetrack-core
 spec:
   podSelector:
     matchLabels:
-      app: pompetrack-wmedf
+      app: worker-wmedf
   policyTypes:
     - Egress
   egress:

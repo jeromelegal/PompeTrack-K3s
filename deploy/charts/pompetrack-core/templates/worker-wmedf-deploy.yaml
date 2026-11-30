@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: pompetrack-wmedf
+  name: worker-wmedf
   labels:
-    app.kubernetes.io/name: pompetrack-wmedf
+    app.kubernetes.io/name: worker-wmedf
     app.kubernetes.io/part-of: pompetrack
     app.kubernetes.io/component: decoder
 spec:
@@ -16,17 +16,17 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app.kubernetes.io/name: pompetrack-wmedf
+      app.kubernetes.io/name: worker-wmedf
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: pompetrack-wmedf
+        app.kubernetes.io/name: worker-wmedf
         app.kubernetes.io/part-of: pompetrack
         app.kubernetes.io/component: decoder
       annotations:
         sidecar.istio.io/inject: "true"
     spec:
-      serviceAccountName: pompetrack-wmedf
+      serviceAccountName: worker-wmedf
       imagePullSecrets:
         - name: gitlab-regcred
       automountServiceAccountToken: false
@@ -40,7 +40,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: decoder
-          image: registry.phylcero.fr/garth/pompetrack/pompetrack-wmedf:latest
+          image: registry.phylcero.fr/garth/pompetrack/worker-wmedf:latest
           imagePullPolicy: Always
           ports:
             - name: http

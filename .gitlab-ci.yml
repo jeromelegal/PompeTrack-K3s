@@ -133,12 +133,12 @@ build_mental_health:
     - changes:
         - apps/mental-health/**
 
-build_pompetrack_wmedf:
+build_worker_wmedf:
   extends: .build_app 
   variables:
-    APP_NAME: pompetrack-wmedf
-    APP_PATH: apps/pompetrack-wmedf
+    APP_NAME: worker-wmedf
+    APP_PATH: apps/worker-wmedf
   rules:
     - changes:
-      - apps/pompetrack-wmedf/**
+      - apps/worker-wmedf/**
       

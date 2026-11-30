@@ -31,7 +31,7 @@ from .statistic import (
 )
 
 VERSION = "0.2.1"
-SERVICE_NAME = "pomptrack-wmedf"
+SERVICE_NAME = "worker-wmedf"
 CHUNK_SIZE = 1024 * 1024
 
 
@@ -278,7 +278,7 @@ def _create_session_archive(
     )
     generated.append("README.txt")
 
-    archive_path = work_dir / "pomptrack-wmedf-decoded.zip"
+    archive_path = work_dir / "worker-wmedf-decoded.zip"
     with zipfile.ZipFile(
         archive_path,
         mode="w",
@@ -311,7 +311,7 @@ async def decode(
     therapy_log: UploadFile | None = File(default=None),
     statistic_proto: UploadFile | None = File(default=None),
 ):
-    work_dir = Path(tempfile.mkdtemp(prefix="pomptrack-wmedf-"))
+    work_dir = Path(tempfile.mkdtemp(prefix="worker-wmedf-"))
     paths: dict[str, Path | None] = {
         "wmedf": work_dir / "session.wmedf",
         "events": work_dir / "events.xml" if events is not None else None,
@@ -342,7 +342,7 @@ async def decode(
         return FileResponse(
             path=archive_path,
             media_type="application/zip",
-            filename="pomptrack-wmedf-decoded.zip",
+            filename="worker-wmedf-decoded.zip",
             headers={
                 "Cache-Control": "no-store, max-age=0",
                 "Pragma": "no-cache",

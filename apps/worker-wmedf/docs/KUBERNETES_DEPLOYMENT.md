@@ -19,8 +19,8 @@ une donnée de santé sensible pendant son transport et son stockage dans MinIO.
 Depuis la racine du projet :
 
 ```bash
-docker build -t registry.phylcero.fr/garth/pompetrack/pompetrack-wmedf:latest .
-docker push registry.phylcero.fr/garth/pompetrack/pompetrack-wmedf:latest
+docker build -t registry.phylcero.fr/garth/pompetrack/worker-wmedf:latest .
+docker push registry.phylcero.fr/garth/pompetrack/worker-wmedf:latest
 ```
 
 Le chart `deploy/charts/pompetrack-core` utilise cette référence d'image et le
@@ -32,16 +32,16 @@ Ne jamais placer de mot de passe de registre dans le dépôt.
 ```bash
 kubectl kustomize deploy/kubernetes/base
 kubectl apply -k deploy/kubernetes/base
-kubectl rollout status deployment/pomptrack-wmedf -n pompetrack-core
-kubectl get deployment,pods,svc -n pompetrack-core -l app.kubernetes.io/name=pomptrack-wmedf
+kubectl rollout status deployment/worker-wmedf -n pompetrack-core
+kubectl get deployment,pods,svc -n pompetrack-core -l app.kubernetes.io/name=worker-wmedf
 kubectl get networkpolicy,authorizationpolicy -n pompetrack-core
 ```
 
 Le déploiement crée :
 
-- `Deployment/pomptrack-wmedf`, une réplique ;
-- `Service/pomptrack-wmedf`, de type `ClusterIP`, port TCP 8000 ;
-- `ServiceAccount/pomptrack-wmedf`, sans montage automatique de token ;
+- `Deployment/worker-wmedf`, une réplique ;
+- `Service/worker-wmedf`, de type `ClusterIP`, port TCP 8000 ;
+- `ServiceAccount/worker-wmedf`, sans montage automatique de token ;
 - une `NetworkPolicy` ;
 - une `AuthorizationPolicy` Istio.
 
@@ -92,14 +92,14 @@ besoin d'accès sortant à MinIO, PostgreSQL, Redis ou à Internet.
 URL interne :
 
 ```text
-http://pomptrack-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode
+http://worker-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode
 ```
 
 Exemple multipart (les noms de fichiers sont à adapter au mécanisme d'ingestion) :
 
 ```bash
 curl --fail-with-body -X POST \
-  http://pomptrack-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode \
+  http://worker-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode \
   -F 'wmedf=@/data/0001.wmedf' \
   -F 'events=@/data/event_0001.xml' \
   -F 'therapy_log=@/data/therapy.log' \
@@ -114,10 +114,10 @@ système de fichiers du décodeur après la réponse.
 ## 5. Contrôle opérationnel
 
 ```bash
-kubectl get pods -n pompetrack-core -l app.kubernetes.io/name=pomptrack-wmedf
-kubectl logs -n pompetrack-core deployment/pomptrack-wmedf -c decoder
-kubectl describe networkpolicy pomptrack-wmedf -n pompetrack-core
-kubectl describe authorizationpolicy pomptrack-wmedf -n pompetrack-core
+kubectl get pods -n pompetrack-core -l app.kubernetes.io/name=worker-wmedf
+kubectl logs -n pompetrack-core deployment/worker-wmedf -c decoder
+kubectl describe networkpolicy worker-wmedf -n pompetrack-core
+kubectl describe authorizationpolicy worker-wmedf -n pompetrack-core
 ```
 
 Les endpoints `/health` et `/readyz` sont contrôlés par des probes `exec` depuis

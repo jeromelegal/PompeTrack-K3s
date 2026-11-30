@@ -81,7 +81,7 @@ def test_decode_returns_zip_and_does_not_write_persistent_output(tmp_path, monke
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("application/zip")
     assert response.headers["cache-control"] == "no-store, max-age=0"
-    assert "pomptrack-wmedf-decoded.zip" in response.headers["content-disposition"]
+    assert "worker-wmedf-decoded.zip" in response.headers["content-disposition"]
 
     with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
         names = set(archive.namelist())

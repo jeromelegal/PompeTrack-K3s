@@ -55,7 +55,7 @@ Exemple :
 
 ```bash
 curl --fail-with-body -X POST \
-  http://pomptrack-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode \
+  http://worker-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode \
   -F 'wmedf=@./0001.wmedf' \
   -F 'events=@./event_0001.xml' \
   -F 'therapy_log=@./therapy.log' \
@@ -64,7 +64,7 @@ curl --fail-with-body -X POST \
 ```
 
 La réponse est `application/zip`, avec `Cache-Control: no-store` et un nom
-générique (`pomptrack-wmedf-decoded.zip`). L'archive contient :
+générique (`worker-wmedf-decoded.zip`). L'archive contient :
 
 - `header.json` : en-tête WMEDF et définition des canaux ;
 - `summary.json` : synthèse et résultats de validation ;
@@ -91,8 +91,8 @@ documentation OpenAPI interactive est désactivée dans l'image de production.
 L'image est construite à partir du `Dockerfile` (sans Docker Compose) :
 
 ```bash
-docker build -t <REGISTRY_GITLAB>/pompetrack-wmedf:0.2.1 .
-docker push <REGISTRY_GITLAB>/pompetrack-wmedf:0.2.1
+docker build -t <REGISTRY_GITLAB>/worker-wmedf:0.2.1 .
+docker push <REGISTRY_GITLAB>/worker-wmedf:0.2.1
 ```
 
 Remplacer ensuite l'image dans
@@ -101,7 +101,7 @@ existant `pompetrack-core` :
 
 ```bash
 kubectl apply -k deploy/kubernetes/base
-kubectl rollout status deployment/pomptrack-wmedf -n pompetrack-core
+kubectl rollout status deployment/worker-wmedf -n pompetrack-core
 kubectl get pods,svc,networkpolicy,authorizationpolicy -n pompetrack-core
 ```
 
