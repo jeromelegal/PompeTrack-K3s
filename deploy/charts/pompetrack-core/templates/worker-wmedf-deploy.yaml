@@ -65,6 +65,20 @@ spec:
               value: "67108864" # 64 MiB
             - name: WMEDF_MAX_CONCURRENT_DECODES
               value: "1"
+            - name: CLIENT_ID_FILE
+              value: /var/run/secrets/MEDPLUM_CLIENT_ID
+            - name: CLIENT_SECRET_FILE
+              value: /var/run/secrets/MEDPLUM_CLIENT_SECRET
+
+            # config Medplum api
+            - name: MEDPLUM_BASE_URL
+              value: "http://medplum-mesh.medplum.svc.cluster.local:8103"
+            - name: MEDPLUM_TOKEN_ENDPOINT
+              value: "http://medplum-mesh.medplum.svc.cluster.local:8103/oauth2/token"
+            - name: MEDPLUM_SCOPE
+              value: "system/*.*"
+            - name: FHIR_BASE
+              value: "http://medplum-mesh.medplum.svc.cluster.local:8103/fhir/R4"
           resources:
             requests:
               cpu: 250m
@@ -113,7 +127,19 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: medplum-creds
+              mountPath: /var/run/secrets
+              readOnly: true
       volumes:
         - name: tmp
           emptyDir:
             sizeLimit: 2Gi
+        - name: medplum-creds
+          secret:
+            secretName: worker-wmedf-medplum-client
+            defaultMode: 0400
+            items:
+              - key: MEDPLUM_CLIENT_ID
+                path: MEDPLUM_CLIENT_ID
+              - key: MEDPLUM_CLIENT_SECRET
+                path: MEDPLUM_CLIENT_SECRET
