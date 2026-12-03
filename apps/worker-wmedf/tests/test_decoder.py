@@ -14,7 +14,6 @@ from wmedf.decoder import (
     signals_to_aligned_frame,
     signals_to_frame,
     signals_to_native_frames,
-    summarize_signal_availability,
 )
 from tests.helpers import write_synthetic_wmedf
 
@@ -97,30 +96,3 @@ def test_reject_resp_event_with_invalid_time(tmp_path: Path):
     events.write_text('<Events><RespEvent id="101" event="begin" /></Events>', encoding="utf-8")
     with pytest.raises(WMEDFError, match="Invalid or missing time attribute"):
         parse_events(events)
-
-
-def test_session_level_valid_sample_availability(tmp_path: Path):
-    source = write_synthetic_wmedf(tmp_path / "availability.wmedf")
-    header, physical, digital = decode_signals_with_digital(source)
-
-    # Model a channel that is present in the header but has no valid physical
-    # samples in this session, as with unsupported/absent optional measurements.
-    physical["Slow"] = np.full_like(physical["Slow"], np.nan, dtype=np.float64)
-
-    availability = summarize_signal_availability(header, physical)
-    assert availability["FastDbg"]["status"] == "available"
-    assert availability["FastDbg"]["has_valid_samples"] is True
-    assert availability["FastDbg"]["valid_sample_count"] == 20
-    assert availability["Slow"]["status"] == "no_valid_samples"
-    assert availability["Slow"]["has_valid_samples"] is False
-    assert availability["Slow"]["valid_sample_count"] == 0
-    assert availability["Slow"]["total_sample_count"] == 2
-
-    native = signals_to_native_frames(header, physical, digital, session_id="abc")
-    assert native["10hz"]["FastDbg__has_valid_samples"].all()
-    assert not native["1hz"]["Slow__has_valid_samples"].any()
-
-    aligned = signals_to_aligned_frame(header, physical, session_id="abc")
-    assert aligned["FastDbg__has_valid_samples"].all()
-    assert not aligned["Slow__has_valid_samples"].any()
-    assert not aligned["Slow__is_valid"].any()

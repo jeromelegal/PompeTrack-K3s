@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "worker-wmedf"
-version = "0.3.1"
+version = "0.3.0"
 description = "Decoder and exporter for Löwenstein prisma VENT WMEDF therapy data"
 readme = "README.md"
 requires-python = ">=3.11"

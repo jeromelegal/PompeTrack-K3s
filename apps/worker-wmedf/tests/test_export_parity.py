@@ -78,12 +78,8 @@ def test_cli_and_api_share_identical_v030_export_tree(tmp_path: Path, capsys, mo
         assert (api_tree / relative).read_bytes() == (cli_tree / relative).read_bytes()
 
     manifest = json.loads((cli_tree / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["version"] == "0.3.1"
+    assert manifest["version"] == "0.3.0"
     assert manifest["format"] == "pomptrack-wmedf-session-export"
-    assert manifest["decoder"]["schema_version"] == "1.1"
-    assert manifest["signal_availability"]["FastDbg"]["has_valid_samples"] is True
-    assert manifest["signal_availability"]["Slow"]["has_valid_samples"] is True
-    assert "FastDbg__has_valid_samples" in manifest["exports"]["native_10hz"]["availability_columns"]
     assert "native/signals_native_10hz.parquet" in manifest["files"]
     assert "native/signals_native_1hz.parquet" in manifest["files"]
     assert "aligned/signals_aligned_10hz.parquet" in manifest["files"]

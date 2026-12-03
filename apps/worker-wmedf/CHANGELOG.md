@@ -1,15 +1,3 @@
-# Changements — worker-wmedf 0.3.1
-
-## Disponibilité des signaux
-
-- Ajout de `__has_valid_samples` dans les Parquet natifs et alignés. Ce champ indique si au moins un échantillon physique valide existe pour la voie sur l'ensemble de la session.
-- Conservation de `__is_valid` avec sa sémantique historique : validité de l'échantillon courant.
-- Ajout du détail `signal_availability` à `summary.json` et `manifest.json` : statut, nombre d'échantillons valides, nombre total et ratio.
-- Cette disponibilité est calculée à partir des valeurs physiques après filtrage ; elle ne permet pas, à elle seule, de conclure sur les capacités matérielles de l'appareil.
-- Version du package portée à 0.3.1 et version du schéma d'export à 1.1.
-
----
-
 # Changements — worker-wmedf 0.3.0
 
 ## Corrections et améliorations

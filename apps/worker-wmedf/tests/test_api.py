@@ -37,7 +37,7 @@ def test_api_health_and_decode_endpoint(tmp_path: Path, monkeypatch):
         )
 
     assert health.status_code == 200
-    assert health.json()["version"] == "0.3.1"
+    assert health.json()["version"] == "0.3.0"
     assert ready.status_code == 200
     assert response.status_code == 200
     assert response.headers["content-type"] == "application/zip"
