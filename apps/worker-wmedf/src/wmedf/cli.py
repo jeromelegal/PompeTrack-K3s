@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Sequence
 
-from .exporter import build_session_export
+from .exporter import VERSION, build_session_export
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -15,7 +15,7 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="wmedf-decode",
         description=(
             "Decode a Löwenstein prisma VENT WMEDF session using the same "
-            "v0.3.0 export contract as the HTTP API."
+            "v0.3.1 export contract as the HTTP API."
         ),
     )
     parser.add_argument("wmedf", type=Path, help="Source WMEDF file")
@@ -40,7 +40,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--zip-path", type=Path,
         help="Create the export ZIP at this exact path (implies --zip)",
     )
-    parser.add_argument("--version", action="version", version="worker-wmedf 0.3.0")
+    parser.add_argument("--version", action="version", version=f"worker-wmedf {VERSION}")
     return parser
 
 
@@ -89,7 +89,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     payload = {
         "status": "ok",
-        "version": "0.3.0",
+        "version": VERSION,
         "session_id": result["session_id"],
         "output": str(args.out),
         "archive": str(zip_path) if zip_path is not None else None,

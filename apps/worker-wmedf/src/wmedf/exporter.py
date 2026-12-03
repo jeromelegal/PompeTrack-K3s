@@ -18,6 +18,7 @@ from .decoder import (
     signals_to_native_frames,
     summarize,
     summarize_events,
+    summarize_signal_availability,
 )
 from .statistic import (
     decode_statistic,
@@ -26,8 +27,8 @@ from .statistic import (
 )
 
 SERVICE_NAME = "worker-wmedf"
-VERSION = "0.3.0"
-SCHEMA_VERSION = "1.0"
+VERSION = "0.3.1"
+SCHEMA_VERSION = "1.1"
 EXPORT_FORMAT = "pomptrack-wmedf-session-export"
 CHUNK_SIZE = 1024 * 1024
 
@@ -100,7 +101,7 @@ def build_session_export(
     therapy_log_filename: str | None = None,
     statistic_filename: str | None = None,
 ) -> dict[str, Any]:
-    """Build the canonical v0.3.0 export tree used by both API and CLI.
+    """Build the canonical v0.3.1 export tree used by both API and CLI.
 
     The API wraps this tree in a ZIP. The CLI writes the same tree directly to
     its output directory (and can optionally ZIP it). Keeping all export logic
@@ -144,9 +145,12 @@ def build_session_export(
         therapy_log_path=therapy_log_path,
         signal_filename=signal_name,
     )
+    signal_availability = summarize_signal_availability(header, signals)
+    session_summary = summarize(header, signals, metadata)
+    session_summary["signal_availability"] = signal_availability
     result: dict[str, Any] = {
         "header": header.to_dict(),
-        "summary": summarize(header, signals, metadata),
+        "summary": session_summary,
     }
     generated: list[str] = []
     exports: dict[str, dict[str, Any]] = {}
@@ -196,7 +200,15 @@ def build_session_export(
             "signals": [sig.label for sig in rate_signals],
             "value_columns": [
                 value for sig in rate_signals
-                for value in (sig.label, f"{sig.label}__digital", f"{sig.label}__is_valid")
+                for value in (
+                    sig.label,
+                    f"{sig.label}__digital",
+                    f"{sig.label}__is_valid",
+                    f"{sig.label}__has_valid_samples",
+                )
+            ],
+            "availability_columns": [
+                f"{sig.label}__has_valid_samples" for sig in rate_signals
             ],
         }
     native_frames.clear()
@@ -220,6 +232,9 @@ def build_session_export(
         "carry_forward_columns": [
             column for column in aligned_frame.columns
             if column.endswith("__is_carried_forward") or column.endswith("__sample_age_ms")
+        ],
+        "availability_columns": [
+            f"{sig.label}__has_valid_samples" for sig in header.signals
         ],
     }
     del aligned_frame
@@ -343,6 +358,7 @@ def build_session_export(
         "decoder": {"version": VERSION, "schema_version": SCHEMA_VERSION},
         "exports": exports,
         "signal_calibration": signal_calibration,
+        "signal_availability": signal_availability,
         "generated_files": generated_files,
         "files": generated + ["manifest.json"],
         "source_uploads": {
@@ -357,6 +373,9 @@ def build_session_export(
             "Digital columns contain decoded integer samples, not the original WMEDF bytes.",
             "The original WMEDF file remains the authoritative raw source.",
             "Aligned lower-frequency values are carried forward for visualization and are not independent observations.",
+            "__is_valid is a per-sample finite-value flag after signal-specific validity filtering.",
+            "__has_valid_samples is a session-level flag repeated on each row; true means at least one valid physical sample exists for that signal in this session. It does not assert hardware capability.",
+            "summary.json and manifest.json include per-signal valid sample counts and availability status.",
             "Timestamps are timezone-naive; no timezone is inferred or assigned.",
             "A SHA-256 digest of the WMEDF source is used as the deterministic session_id.",
             "generated_files contains checksums for every generated file except manifest.json itself, avoiding a self-referential hash.",

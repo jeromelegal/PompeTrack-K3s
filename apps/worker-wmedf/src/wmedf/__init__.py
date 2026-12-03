@@ -14,6 +14,7 @@ from .decoder import (
     signals_to_native_frames,
     summarize,
     summarize_events,
+    summarize_signal_availability,
 )
 from .exporter import (
     SCHEMA_VERSION,
@@ -38,6 +39,7 @@ __all__ = [
     "session_metadata",
     "summarize",
     "summarize_events",
+    "summarize_signal_availability",
     "build_session_export",
     "create_session_archive",
 ]

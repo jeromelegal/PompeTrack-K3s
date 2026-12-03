@@ -356,6 +356,42 @@ def _native_time_columns(
     return columns
 
 
+def summarize_signal_availability(
+    header: WMEDFHeader,
+    physical_signals: dict[str, np.ndarray],
+) -> dict[str, dict[str, int | float | bool | str]]:
+    """Summarize which signals contain at least one valid physical sample.
+
+    This is session-level data availability, not a claim about hardware
+    capabilities. ``available`` means at least one finite calibrated sample
+    remains after the decoder's signal-specific validity filters.
+    """
+    expected_labels = {sig.label for sig in header.signals}
+    if set(physical_signals) != expected_labels:
+        raise WMEDFError("Physical signal keys do not match the WMEDF header")
+
+    result: dict[str, dict[str, int | float | bool | str]] = {}
+    for sig in header.signals:
+        values = np.asarray(physical_signals[sig.label], dtype=np.float64).reshape(-1)
+        expected = header.record_count * sig.samples_per_record
+        if values.size != expected:
+            raise WMEDFError(
+                f"Signal {sig.label} sample count mismatch: "
+                f"got {values.size}, expected {expected}"
+            )
+
+        valid_count = int(np.count_nonzero(np.isfinite(values)))
+        available = valid_count > 0
+        result[sig.label] = {
+            "status": "available" if available else "no_valid_samples",
+            "has_valid_samples": available,
+            "valid_sample_count": valid_count,
+            "total_sample_count": int(values.size),
+            "valid_sample_ratio": float(valid_count / values.size) if values.size else 0.0,
+        }
+    return result
+
+
 def signals_to_native_frames(
     header: WMEDFHeader,
     physical_signals: dict[str, np.ndarray],
@@ -367,7 +403,8 @@ def signals_to_native_frames(
     Each signal contributes:
       - its original label: calibrated physical value;
       - <label>__digital: decoded integer sample;
-      - <label>__is_valid: whether the calibrated physical value is finite.
+      - <label>__is_valid: per-sample finite-value flag after signal filtering;
+      - <label>__has_valid_samples: session-level flag repeated on every row.
 
     Frames are keyed by names such as ``10hz`` and ``1hz``. The optional
     session_id is supplied by the API/CLI layer when that identifier is known.
@@ -382,6 +419,8 @@ def signals_to_native_frames(
     for sig in header.signals:
         rate = sig.samples_per_record / header.record_duration_seconds
         groups.setdefault(rate, []).append(sig)
+
+    availability = summarize_signal_availability(header, physical_signals)
 
     frames: dict[str, pd.DataFrame] = {}
     for rate, signal_headers in sorted(groups.items(), key=lambda item: item[0], reverse=True):
@@ -407,6 +446,9 @@ def signals_to_native_frames(
             columns[sig.label] = physical
             columns[f"{sig.label}__digital"] = digital
             columns[f"{sig.label}__is_valid"] = np.isfinite(physical)
+            columns[f"{sig.label}__has_valid_samples"] = np.full(
+                expected, availability[sig.label]["has_valid_samples"], dtype=bool
+            )
         frame = pd.DataFrame(columns)
 
         rate_value = rate
@@ -429,8 +471,9 @@ def signals_to_aligned_frame(
 
     All signals are included, including Debug channels. Lower-frequency signals
     are repeated only for alignment; per-signal flags expose that fact and the
-    age of the last native sample. This function does not change legacy
-    ``signals_to_frame`` behavior.
+    age of the last native sample. ``__has_valid_samples`` reports whether at
+    least one valid physical sample exists for the signal in this session. This
+    function does not change legacy ``signals_to_frame`` behavior.
     """
     if not header.signals:
         raise WMEDFError("Cannot align a header without signals")
@@ -438,6 +481,7 @@ def signals_to_aligned_frame(
     if set(physical_signals) != expected_labels:
         raise WMEDFError("Physical signal keys do not match the WMEDF header")
 
+    availability = summarize_signal_availability(header, physical_signals)
     max_samples_per_record = max(s.samples_per_record for s in header.signals)
     max_rate = max_samples_per_record / header.record_duration_seconds
     if not float(max_rate).is_integer() or not 0 <= max_rate <= np.iinfo(np.int16).max:
@@ -501,6 +545,9 @@ def signals_to_aligned_frame(
 
         columns[sig.label] = expanded
         columns[f"{sig.label}__is_valid"] = np.isfinite(expanded)
+        columns[f"{sig.label}__has_valid_samples"] = np.full(
+            rows, availability[sig.label]["has_valid_samples"], dtype=bool
+        )
 
         if repeat > 1:
             age_ms_per_record = (
