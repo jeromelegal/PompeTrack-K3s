@@ -65,8 +65,13 @@ class WMEDFHeader:
 
 
 def read_header(path: str | Path) -> WMEDFHeader:
+    """Read and validate the fixed and per-signal WMEDF header."""
     path = Path(path)
-    size = path.stat().st_size
+    try:
+        size = path.stat().st_size
+    except OSError as exc:
+        raise WMEDFError(f"Cannot access WMEDF file: {exc}") from exc
+
     with path.open("rb") as f:
         fixed = f.read(256)
         if len(fixed) != 256:
@@ -77,7 +82,11 @@ def read_header(path: str | Path) -> WMEDFHeader:
         header_bytes = _int_field(fixed[184:192], "header bytes")
         expected_header = 256 + 256 * signal_count
         if header_bytes != expected_header:
-            raise WMEDFError(f"Header length {header_bytes} does not match EDF layout {expected_header}")
+            raise WMEDFError(
+                f"Header length {header_bytes} does not match EDF layout {expected_header}"
+            )
+        if size < header_bytes:
+            raise WMEDFError("File is shorter than its declared header")
         rest = f.read(header_bytes - 256)
         if len(rest) != header_bytes - 256:
             raise WMEDFError("Truncated signal header")
@@ -85,39 +94,101 @@ def read_header(path: str | Path) -> WMEDFHeader:
     # EDF stores each header field as a column across all signals.
     offset = 0
     columns: dict[str, list[str]] = {}
-    for name, width in (("label",16),("transducer",80),("unit",8),("pmin",8),("pmax",8),
-                        ("dmin",8),("dmax",8),("prefilter",80),("samples",8),("reserved",32)):
-        columns[name] = [_field(rest[offset+i*width:offset+(i+1)*width]) for i in range(signal_count)]
+    for name, width in (
+        ("label", 16), ("transducer", 80), ("unit", 8), ("pmin", 8),
+        ("pmax", 8), ("dmin", 8), ("dmax", 8), ("prefilter", 80),
+        ("samples", 8), ("reserved", 32),
+    ):
+        columns[name] = [
+            _field(rest[offset + i * width:offset + (i + 1) * width])
+            for i in range(signal_count)
+        ]
         offset += signal_count * width
 
-    signals = []
+    signals: list[SignalHeader] = []
+    seen_labels: set[str] = set()
     for i in range(signal_count):
+        label = columns["label"][i]
+        if not label:
+            raise WMEDFError(f"Signal {i} has an empty label")
+        if label in seen_labels:
+            raise WMEDFError(f"Duplicate WMEDF signal label: {label!r}")
+        seen_labels.add(label)
+
         reserved = columns["reserved"][i]
         # WMEDF extension: per-signal reserved field #1 = 8-bit, #2 = 16-bit.
         if reserved not in ("#1", "#2"):
-            raise WMEDFError(f"Unsupported WMEDF sample width marker for {columns['label'][i]!r}: {reserved!r}")
+            raise WMEDFError(
+                f"Unsupported WMEDF sample width marker for {label!r}: {reserved!r}"
+            )
         width_bytes = 1 if reserved == "#1" else 2
         try:
-            signals.append(SignalHeader(
-                label=columns["label"][i], transducer=columns["transducer"][i], unit=columns["unit"][i],
-                physical_min=float(columns["pmin"][i]), physical_max=float(columns["pmax"][i]),
-                digital_min=int(columns["dmin"][i]), digital_max=int(columns["dmax"][i]),
-                prefilter=columns["prefilter"][i], samples_per_record=int(columns["samples"][i]),
-                sample_width_bytes=width_bytes, reserved=reserved,
-            ))
+            physical_min = float(columns["pmin"][i])
+            physical_max = float(columns["pmax"][i])
+            digital_min = int(columns["dmin"][i])
+            digital_max = int(columns["dmax"][i])
+            samples_per_record = int(columns["samples"][i])
         except ValueError as exc:
-            raise WMEDFError(f"Invalid metadata for signal {i}: {exc}") from exc
+            raise WMEDFError(f"Invalid metadata for signal {label!r}: {exc}") from exc
+
+        if not np.isfinite(physical_min) or not np.isfinite(physical_max):
+            raise WMEDFError(f"Signal {label!r} has a non-finite physical range")
+        if physical_max < physical_min:
+            raise WMEDFError(f"Signal {label!r} has physical_max below physical_min")
+        if digital_max < digital_min:
+            raise WMEDFError(f"Signal {label!r} has digital_max below digital_min")
+        if samples_per_record <= 0:
+            raise WMEDFError(f"Signal {label!r} samples_per_record must be positive")
+
+        if width_bytes == 1:
+            digital_bounds = (-128, 127) if digital_min < 0 else (0, 255)
+        else:
+            # This decoder interprets two-byte samples as little-endian signed int16.
+            digital_bounds = (-32768, 32767)
+        if digital_min < digital_bounds[0] or digital_max > digital_bounds[1]:
+            raise WMEDFError(
+                f"Signal {label!r} digital range [{digital_min}, {digital_max}] "
+                f"does not fit the declared {width_bytes}-byte sample encoding"
+            )
+
+        signals.append(SignalHeader(
+            label=label,
+            transducer=columns["transducer"][i],
+            unit=columns["unit"][i],
+            physical_min=physical_min,
+            physical_max=physical_max,
+            digital_min=digital_min,
+            digital_max=digital_max,
+            prefilter=columns["prefilter"][i],
+            samples_per_record=samples_per_record,
+            sample_width_bytes=width_bytes,
+            reserved=reserved,
+        ))
 
     record_bytes = sum(s.samples_per_record * s.sample_width_bytes for s in signals)
+    if record_bytes <= 0:
+        raise WMEDFError("Calculated WMEDF record width must be positive")
+
     record_count = _int_field(fixed[236:244], "number of records")
-    record_duration = float(_field(fixed[244:252]))
-    if record_duration <= 0:
-        raise WMEDFError("Record duration must be positive")
-    if record_count < 0:
-        data_bytes = size - header_bytes
+    try:
+        record_duration = float(_field(fixed[244:252]))
+    except ValueError as exc:
+        raise WMEDFError("Invalid EDF record duration") from exc
+    if not np.isfinite(record_duration) or record_duration <= 0:
+        raise WMEDFError("Record duration must be finite and positive")
+
+    data_bytes = size - header_bytes
+    if record_count == -1:
         if data_bytes % record_bytes:
-            raise WMEDFError("Data size is not divisible by calculated WMEDF record width")
+            raise WMEDFError(
+                "Data size is not divisible by calculated WMEDF record width"
+            )
         record_count = data_bytes // record_bytes
+    elif record_count < -1:
+        raise WMEDFError(f"Invalid negative data record count: {record_count}")
+    if record_count <= 0:
+        raise WMEDFError("WMEDF file must contain at least one data record")
+
     expected_size = header_bytes + record_count * record_bytes
     if expected_size != size:
         raise WMEDFError(f"File size mismatch: expected {expected_size}, got {size}")
@@ -130,10 +201,18 @@ def read_header(path: str | Path) -> WMEDFHeader:
         raise WMEDFError("Invalid recording start date/time") from exc
 
     return WMEDFHeader(
-        version=_field(fixed[0:8]), patient=_field(fixed[8:88]), recording=_field(fixed[88:168]),
-        start_datetime=start_dt, header_bytes=header_bytes, reserved=_field(fixed[192:236]),
-        record_count=record_count, record_duration_seconds=record_duration, signal_count=signal_count,
-        signals=tuple(signals), record_bytes=record_bytes, file_size=size,
+        version=_field(fixed[0:8]),
+        patient=_field(fixed[8:88]),
+        recording=_field(fixed[88:168]),
+        start_datetime=start_dt,
+        header_bytes=header_bytes,
+        reserved=_field(fixed[192:236]),
+        record_count=record_count,
+        record_duration_seconds=record_duration,
+        signal_count=signal_count,
+        signals=tuple(signals),
+        record_bytes=record_bytes,
+        file_size=size,
     )
 
 
@@ -232,13 +311,18 @@ def _native_time_columns(
     if samples_per_record <= 0:
         raise WMEDFError("samples_per_record must be positive")
 
+    if header.record_count > np.iinfo(np.int32).max:
+        raise WMEDFError("record_count exceeds the int32 index schema")
+    if samples_per_record - 1 > np.iinfo(np.int32).max:
+        raise WMEDFError("samples_per_record exceeds the int32 index schema")
+
     total_rows = header.record_count * samples_per_record
     record_index = np.repeat(
         np.arange(header.record_count, dtype=np.int32),
         samples_per_record,
     )
     sample_index_in_record = np.tile(
-        np.arange(samples_per_record, dtype=np.int16),
+        np.arange(samples_per_record, dtype=np.int32),
         header.record_count,
     )
     sample_index = np.arange(total_rows, dtype=np.int64)
@@ -288,8 +372,11 @@ def signals_to_native_frames(
     Frames are keyed by names such as ``10hz`` and ``1hz``. The optional
     session_id is supplied by the API/CLI layer when that identifier is known.
     """
-    if set(physical_signals) != set(digital_signals):
-        raise WMEDFError("Physical and digital signal sets do not match")
+    expected_labels = {sig.label for sig in header.signals}
+    if set(physical_signals) != expected_labels:
+        raise WMEDFError("Physical signal keys do not match the WMEDF header")
+    if set(digital_signals) != expected_labels:
+        raise WMEDFError("Digital signal keys do not match the WMEDF header")
 
     groups: dict[float, list[SignalHeader]] = {}
     for sig in header.signals:
@@ -304,8 +391,8 @@ def signals_to_native_frames(
                 f"Signals grouped at {rate:g} Hz do not share samples_per_record"
             )
 
-        frame = pd.DataFrame(
-            _native_time_columns(header, samples_per_record, session_id=session_id)
+        columns = _native_time_columns(
+            header, samples_per_record, session_id=session_id
         )
         for sig in signal_headers:
             physical = np.asarray(physical_signals[sig.label], dtype=np.float64)
@@ -317,9 +404,10 @@ def signals_to_native_frames(
                     f"physical={len(physical)}, digital={len(digital)}, expected={expected}"
                 )
 
-            frame[sig.label] = physical
-            frame[f"{sig.label}__digital"] = digital
-            frame[f"{sig.label}__is_valid"] = np.isfinite(physical)
+            columns[sig.label] = physical
+            columns[f"{sig.label}__digital"] = digital
+            columns[f"{sig.label}__is_valid"] = np.isfinite(physical)
+        frame = pd.DataFrame(columns)
 
         rate_value = rate
         if float(rate_value).is_integer():
@@ -346,6 +434,9 @@ def signals_to_aligned_frame(
     """
     if not header.signals:
         raise WMEDFError("Cannot align a header without signals")
+    expected_labels = {sig.label for sig in header.signals}
+    if set(physical_signals) != expected_labels:
+        raise WMEDFError("Physical signal keys do not match the WMEDF header")
 
     max_samples_per_record = max(s.samples_per_record for s in header.signals)
     max_rate = max_samples_per_record / header.record_duration_seconds
@@ -353,6 +444,10 @@ def signals_to_aligned_frame(
         raise WMEDFError(
             f"Aligned sampling rate {max_rate:g} Hz cannot be represented by the int16 schema"
         )
+    if header.record_count > np.iinfo(np.int32).max:
+        raise WMEDFError("record_count exceeds the int32 index schema")
+    if max_samples_per_record - 1 > np.iinfo(np.int32).max:
+        raise WMEDFError("samples_per_record exceeds the int32 index schema")
     rows = header.record_count * max_samples_per_record
 
     record_index = np.repeat(
@@ -360,7 +455,7 @@ def signals_to_aligned_frame(
         max_samples_per_record,
     )
     sample_index_in_record = np.tile(
-        np.arange(max_samples_per_record, dtype=np.int16),
+        np.arange(max_samples_per_record, dtype=np.int32),
         header.record_count,
     )
     sample_index = np.arange(rows, dtype=np.int64)
@@ -368,7 +463,7 @@ def signals_to_aligned_frame(
         record_index.astype(np.float64) * header.record_duration_seconds
         + sample_index_in_record.astype(np.float64) / max_rate
     )
-    frame = pd.DataFrame({
+    columns: dict[str, object] = {
         "record_index": record_index,
         "sample_index": sample_index,
         "sample_index_in_record": sample_index_in_record,
@@ -378,9 +473,9 @@ def signals_to_aligned_frame(
             + pd.to_timedelta(time_seconds, unit="s")
         ),
         "sampling_rate_hz": np.full(rows, int(max_rate), dtype=np.int16),
-    })
+    }
     if session_id is not None:
-        frame.insert(0, "session_id", session_id)
+        columns = {"session_id": np.full(rows, session_id, dtype=object), **columns}
 
     for sig in header.signals:
         values = np.asarray(physical_signals[sig.label], dtype=np.float64)
@@ -404,8 +499,8 @@ def signals_to_aligned_frame(
                 f"Cannot align signal {sig.label}: got {len(expanded)} rows, expected {rows}"
             )
 
-        frame[sig.label] = expanded
-        frame[f"{sig.label}__is_valid"] = np.isfinite(expanded)
+        columns[sig.label] = expanded
+        columns[f"{sig.label}__is_valid"] = np.isfinite(expanded)
 
         if repeat > 1:
             age_ms_per_record = (
@@ -417,18 +512,20 @@ def signals_to_aligned_frame(
                 np.arange(max_samples_per_record) % repeat != 0,
                 header.record_count,
             )
-            frame[f"{sig.label}__is_carried_forward"] = carried
-            frame[f"{sig.label}__sample_age_ms"] = age_ms.astype(np.float64)
+            columns[f"{sig.label}__is_carried_forward"] = carried
+            columns[f"{sig.label}__sample_age_ms"] = age_ms.astype(np.float64)
 
-    return frame
+    return pd.DataFrame(columns)
 
 def signals_to_frame(header: WMEDFHeader, signals: dict[str, np.ndarray], include_debug: bool = False) -> pd.DataFrame:
     """Return one row per 10 Hz tick; 1 Hz channels are forward-filled per second."""
     max_rate = max(s.samples_per_record for s in header.signals)
     rows = header.record_count * max_rate
     time = np.arange(rows, dtype=np.float64) / max_rate
-    frame = pd.DataFrame({"time_seconds": time})
-    frame["timestamp"] = pd.to_datetime(header.start_datetime) + pd.to_timedelta(time, unit="s")
+    columns: dict[str, object] = {
+        "time_seconds": time,
+        "timestamp": pd.to_datetime(header.start_datetime) + pd.to_timedelta(time, unit="s"),
+    }
     for sig in header.signals:
         values = signals[sig.label]
         rate = sig.samples_per_record / header.record_duration_seconds
@@ -442,8 +539,8 @@ def signals_to_frame(header: WMEDFHeader, signals: dict[str, np.ndarray], includ
             raise WMEDFError(f"Cannot align signal {sig.label}: got {len(expanded)} samples, expected {rows}")
         if not include_debug and sig.label.endswith("Dbg"):
             continue
-        frame[sig.label] = expanded
-    return frame
+        columns[sig.label] = expanded
+    return pd.DataFrame(columns)
 
 
 def parse_events(path: str | Path, session_start: datetime | None = None) -> list[dict]:
@@ -470,7 +567,14 @@ def parse_events(path: str | Path, session_start: datetime | None = None) -> lis
     for el in root.findall("RespEvent"):
         event_id = el.attrib.get("id", "")
         strength = el.attrib.get("Strength", "")
-        t = float(el.attrib["time"])
+        try:
+            t = float(el.attrib["time"])
+        except (KeyError, ValueError) as exc:
+            raise WMEDFError(
+                f"Invalid or missing time attribute in RespEvent {event_id!r}"
+            ) from exc
+        if not np.isfinite(t):
+            raise WMEDFError(f"Non-finite time attribute in RespEvent {event_id!r}")
         if el.attrib.get("event") == "begin":
             opened.setdefault(event_id, []).append((t, strength))
         elif el.attrib.get("event") == "end":

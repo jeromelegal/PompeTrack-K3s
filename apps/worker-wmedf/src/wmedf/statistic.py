@@ -14,15 +14,19 @@ from .decoder import WMEDFError
 
 
 def _varint(data: bytes, offset: int) -> tuple[int, int]:
+    """Decode one protobuf varint, rejecting values longer than uint64."""
     value = 0
-    shift = 0
-    while offset < len(data) and shift <= 70:
+    for index in range(10):
+        if offset >= len(data):
+            break
         byte = data[offset]
         offset += 1
-        value |= (byte & 0x7F) << shift
+        # A uint64 varint may use at most one payload bit in byte ten.
+        if index == 9 and byte > 0x01:
+            raise WMEDFError("Protobuf varint exceeds 64 bits")
+        value |= (byte & 0x7F) << (7 * index)
         if byte < 0x80:
             return value, offset
-        shift += 7
     raise WMEDFError("Malformed protobuf varint")
 
 
