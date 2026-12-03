@@ -140,12 +140,12 @@ def read_header(path: str | Path) -> WMEDFHeader:
 def decode_signals_with_digital(
     path: str | Path,
 ) -> tuple[WMEDFHeader, dict[str, np.ndarray], dict[str, np.ndarray]]:
-    """Decode WMEDF signals, returning digital and calibrated physical values.
+    """Decode WMEDF signals into calibrated physical and decoded digital arrays.
 
-    Digital arrays preserve the decoded integer samples before calibration.
-    Physical arrays retain the existing validity filtering (SpO2 and Pulse Rate
-    out-of-range values become NaN). Neither array is a substitute for the RAW
-    WMEDF file, which remains the authoritative source.
+    The digital arrays contain decoded integer samples, not original file bytes.
+    The original WMEDF file remains the authoritative raw source.
+    Existing physical-value filtering is preserved: out-of-range SpO2 and
+    Pulse Rate values are represented as NaN, while their digital samples remain.
     """
     path = Path(path)
     header = read_header(path)
@@ -172,13 +172,18 @@ def decode_signals_with_digital(
                 digital = byte_values.astype(np.int64)
             else:
                 digital = byte_values.view(np.int8).astype(np.int64)
-        else:
+        elif sig.sample_width_bytes == 2:
             digital = (
                 raw_bytes.copy()
                 .reshape(-1, 2)
                 .view("<i2")
                 .reshape(-1)
                 .astype(np.int64)
+            )
+        else:
+            raise WMEDFError(
+                f"Unsupported sample width for signal {sig.label}: "
+                f"{sig.sample_width_bytes}"
             )
 
         if sig.digital_max == sig.digital_min:
@@ -191,8 +196,7 @@ def decode_signals_with_digital(
                 + sig.physical_min
             )
 
-        # Match the existing OSCAR-compatible validity filters. Preserve the
-        # digital sample even when the calibrated physical value is invalid.
+        # Preserve the existing OSCAR-compatible validity filters.
         valid_ranges = {
             "SpO2 Value": (1.0, 100.0),
             "Pulse Rate": (25.0, 250.0),
@@ -204,20 +208,31 @@ def decode_signals_with_digital(
         digital_signals[sig.label] = digital
         physical_signals[sig.label] = physical
 
+    if byte_offset != header.record_bytes:
+        raise WMEDFError(
+            f"Decoded record width mismatch: consumed {byte_offset}, "
+            f"header declares {header.record_bytes}"
+        )
+
     return header, physical_signals, digital_signals
 
 
 def decode_signals(path: str | Path) -> tuple[WMEDFHeader, dict[str, np.ndarray]]:
-    """Backward-compatible decoder returning calibrated physical values only."""
-    header, physical_signals, _ = decode_signals_with_digital(path)
+    """Backward-compatible API returning calibrated physical values only."""
+    header, physical_signals, _digital_signals = decode_signals_with_digital(path)
     return header, physical_signals
 
 
-def _signal_sample_times(
+def _native_time_columns(
     header: WMEDFHeader,
     samples_per_record: int,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Return record index, within-record sample index and relative seconds."""
+    session_id: str | None = None,
+) -> dict[str, object]:
+    """Build common index/time columns for one native sampling frequency."""
+    if samples_per_record <= 0:
+        raise WMEDFError("samples_per_record must be positive")
+
+    total_rows = header.record_count * samples_per_record
     record_index = np.repeat(
         np.arange(header.record_count, dtype=np.int32),
         samples_per_record,
@@ -226,28 +241,52 @@ def _signal_sample_times(
         np.arange(samples_per_record, dtype=np.int16),
         header.record_count,
     )
-    offsets = (
-        sample_index_in_record.astype(np.float64)
+    sample_index = np.arange(total_rows, dtype=np.int64)
+    time_seconds = (
+        record_index.astype(np.float64) * header.record_duration_seconds
+        + sample_index_in_record.astype(np.float64)
         * header.record_duration_seconds
         / samples_per_record
     )
-    time_seconds = (
-        record_index.astype(np.float64) * header.record_duration_seconds
-        + offsets
+    timestamp = (
+        pd.Timestamp(header.start_datetime)
+        + pd.to_timedelta(time_seconds, unit="s")
     )
-    return record_index, sample_index_in_record, time_seconds
+
+    rate = samples_per_record / header.record_duration_seconds
+    if not float(rate).is_integer() or not 0 <= rate <= np.iinfo(np.int16).max:
+        raise WMEDFError(
+            f"Sampling rate {rate:g} Hz cannot be represented by the int16 schema"
+        )
+
+    columns: dict[str, object] = {
+        "record_index": record_index,
+        "sample_index": sample_index,
+        "sample_index_in_record": sample_index_in_record,
+        "time_seconds": time_seconds.astype(np.float64),
+        "timestamp": timestamp,
+        "sampling_rate_hz": np.full(total_rows, int(rate), dtype=np.int16),
+    }
+    if session_id is not None:
+        columns = {"session_id": np.full(total_rows, session_id, dtype=object), **columns}
+    return columns
 
 
 def signals_to_native_frames(
     header: WMEDFHeader,
     physical_signals: dict[str, np.ndarray],
     digital_signals: dict[str, np.ndarray],
+    session_id: str | None = None,
 ) -> dict[str, pd.DataFrame]:
-    """Build wide native-frequency Parquet-ready frames, retaining all signals.
+    """Build wide Parquet-ready frames grouped by each signal's native rate.
 
-    Returns frames keyed by sampling frequency (for example ``10hz`` and
-    ``1hz``). Each signal has its calibrated physical column under its original
-    label and its decoded integer column under ``<label>__digital``.
+    Each signal contributes:
+      - its original label: calibrated physical value;
+      - <label>__digital: decoded integer sample;
+      - <label>__is_valid: whether the calibrated physical value is finite.
+
+    Frames are keyed by names such as ``10hz`` and ``1hz``. The optional
+    session_id is supplied by the API/CLI layer when that identifier is known.
     """
     if set(physical_signals) != set(digital_signals):
         raise WMEDFError("Physical and digital signal sets do not match")
@@ -258,37 +297,36 @@ def signals_to_native_frames(
         groups.setdefault(rate, []).append(sig)
 
     frames: dict[str, pd.DataFrame] = {}
-    for rate, signal_headers in sorted(groups.items(), reverse=True):
+    for rate, signal_headers in sorted(groups.items(), key=lambda item: item[0], reverse=True):
         samples_per_record = signal_headers[0].samples_per_record
-        record_index, sample_index_in_record, time_seconds = (
-            _signal_sample_times(header, samples_per_record)
-        )
-        frame = pd.DataFrame({
-            "record_index": record_index,
-            "sample_index_in_record": sample_index_in_record,
-            "sample_index": np.arange(len(time_seconds), dtype=np.int64),
-            "time_seconds": time_seconds,
-            # Deliberately timezone-naive: WMEDF header does not establish a TZ.
-            "timestamp": (
-                pd.Timestamp(header.start_datetime)
-                + pd.to_timedelta(time_seconds, unit="s")
-            ),
-            "sampling_rate_hz": np.full(len(time_seconds), rate, dtype=np.float64),
-        })
+        if any(s.samples_per_record != samples_per_record for s in signal_headers):
+            raise WMEDFError(
+                f"Signals grouped at {rate:g} Hz do not share samples_per_record"
+            )
 
+        frame = pd.DataFrame(
+            _native_time_columns(header, samples_per_record, session_id=session_id)
+        )
         for sig in signal_headers:
-            physical = physical_signals[sig.label]
-            digital = digital_signals[sig.label]
+            physical = np.asarray(physical_signals[sig.label], dtype=np.float64)
+            digital = np.asarray(digital_signals[sig.label], dtype=np.int64)
             expected = header.record_count * sig.samples_per_record
             if len(physical) != expected or len(digital) != expected:
                 raise WMEDFError(
-                    f"Signal {sig.label} has inconsistent native sample count: "
+                    f"Signal {sig.label} sample count mismatch: "
                     f"physical={len(physical)}, digital={len(digital)}, expected={expected}"
                 )
+
             frame[sig.label] = physical
             frame[f"{sig.label}__digital"] = digital
+            frame[f"{sig.label}__is_valid"] = np.isfinite(physical)
 
-        key = f"{rate:g}hz"
+        rate_value = rate
+        if float(rate_value).is_integer():
+            rate_value = int(rate_value)
+        key = f"{rate_value}hz"
+        if key in frames:
+            raise WMEDFError(f"Duplicate native sampling-rate key: {key}")
         frames[key] = frame
 
     return frames
@@ -297,70 +335,90 @@ def signals_to_native_frames(
 def signals_to_aligned_frame(
     header: WMEDFHeader,
     physical_signals: dict[str, np.ndarray],
+    session_id: str | None = None,
 ) -> pd.DataFrame:
-    """Build the 10 Hz aligned frame with explicit carried-forward metadata.
+    """Build a synchronized frame at the maximum native sampling frequency.
 
-    All signals are included, including Debug channels. For lower-frequency
-    signals, ``<signal>__is_carried_forward`` identifies repeated values and
-    ``<signal>__sample_age_ms`` gives the age since that record's native sample.
+    All signals are included, including Debug channels. Lower-frequency signals
+    are repeated only for alignment; per-signal flags expose that fact and the
+    age of the last native sample. This function does not change legacy
+    ``signals_to_frame`` behavior.
     """
-    max_rate = max(
-        sig.samples_per_record / header.record_duration_seconds
-        for sig in header.signals
+    if not header.signals:
+        raise WMEDFError("Cannot align a header without signals")
+
+    max_samples_per_record = max(s.samples_per_record for s in header.signals)
+    max_rate = max_samples_per_record / header.record_duration_seconds
+    if not float(max_rate).is_integer() or not 0 <= max_rate <= np.iinfo(np.int16).max:
+        raise WMEDFError(
+            f"Aligned sampling rate {max_rate:g} Hz cannot be represented by the int16 schema"
+        )
+    rows = header.record_count * max_samples_per_record
+
+    record_index = np.repeat(
+        np.arange(header.record_count, dtype=np.int32),
+        max_samples_per_record,
     )
-    rows = header.record_count * max(
-        sig.samples_per_record for sig in header.signals
+    sample_index_in_record = np.tile(
+        np.arange(max_samples_per_record, dtype=np.int16),
+        header.record_count,
     )
-    time_seconds = np.arange(rows, dtype=np.float64) / max_rate
+    sample_index = np.arange(rows, dtype=np.int64)
+    time_seconds = (
+        record_index.astype(np.float64) * header.record_duration_seconds
+        + sample_index_in_record.astype(np.float64) / max_rate
+    )
     frame = pd.DataFrame({
-        "record_index": np.repeat(
-            np.arange(header.record_count, dtype=np.int32),
-            int(max_rate * header.record_duration_seconds),
-        ),
-        "sample_index_in_record": np.tile(
-            np.arange(int(max_rate * header.record_duration_seconds), dtype=np.int16),
-            header.record_count,
-        ),
-        "sample_index": np.arange(rows, dtype=np.int64),
+        "record_index": record_index,
+        "sample_index": sample_index,
+        "sample_index_in_record": sample_index_in_record,
         "time_seconds": time_seconds,
-        # Deliberately timezone-naive: WMEDF header does not establish a TZ.
         "timestamp": (
             pd.Timestamp(header.start_datetime)
             + pd.to_timedelta(time_seconds, unit="s")
         ),
-        "sampling_rate_hz": np.full(rows, max_rate, dtype=np.float64),
+        "sampling_rate_hz": np.full(rows, int(max_rate), dtype=np.int16),
     })
+    if session_id is not None:
+        frame.insert(0, "session_id", session_id)
 
-    max_samples_per_record = max(sig.samples_per_record for sig in header.signals)
     for sig in header.signals:
-        values = physical_signals[sig.label]
-        if sig.samples_per_record == max_samples_per_record:
-            expanded = values
-            carried = np.zeros(rows, dtype=bool)
-            age_ms = np.zeros(rows, dtype=np.int32)
-        else:
-            repeat = max_samples_per_record // sig.samples_per_record
-            if max_samples_per_record % sig.samples_per_record:
-                raise WMEDFError(
-                    f"Cannot align signal {sig.label}: sampling ratios are not integral"
-                )
-            expanded = np.repeat(values, repeat)
-            age_ms = np.tile(
-                np.arange(repeat, dtype=np.int32)
-                * int(round(1000 / max_rate)),
-                header.record_count,
+        values = np.asarray(physical_signals[sig.label], dtype=np.float64)
+        expected_native = header.record_count * sig.samples_per_record
+        if len(values) != expected_native:
+            raise WMEDFError(
+                f"Signal {sig.label} sample count mismatch: "
+                f"got {len(values)}, expected {expected_native}"
             )
-            carried = age_ms > 0
 
+        if max_samples_per_record % sig.samples_per_record:
+            raise WMEDFError(
+                f"Cannot align signal {sig.label}: samples_per_record ratio "
+                f"{max_samples_per_record}/{sig.samples_per_record} is not integral"
+            )
+
+        repeat = max_samples_per_record // sig.samples_per_record
+        expanded = np.repeat(values, repeat)
         if len(expanded) != rows:
             raise WMEDFError(
-                f"Cannot align signal {sig.label}: got {len(expanded)} samples, expected {rows}"
+                f"Cannot align signal {sig.label}: got {len(expanded)} rows, expected {rows}"
             )
 
         frame[sig.label] = expanded
-        if sig.samples_per_record != max_samples_per_record:
+        frame[f"{sig.label}__is_valid"] = np.isfinite(expanded)
+
+        if repeat > 1:
+            age_ms_per_record = (
+                np.arange(max_samples_per_record, dtype=np.float64)
+                * 1000.0 / max_rate
+            )
+            age_ms = np.tile(age_ms_per_record, header.record_count)
+            carried = np.tile(
+                np.arange(max_samples_per_record) % repeat != 0,
+                header.record_count,
+            )
             frame[f"{sig.label}__is_carried_forward"] = carried
-            frame[f"{sig.label}__sample_age_ms"] = age_ms
+            frame[f"{sig.label}__sample_age_ms"] = age_ms.astype(np.float64)
 
     return frame
 
