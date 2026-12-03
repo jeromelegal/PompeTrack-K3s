@@ -1,24 +1,13 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "worker-wmedf"
-version = "0.3.0"
-description = "Decoder and exporter for Löwenstein prisma VENT WMEDF therapy data"
-readme = "README.md"
+version = "0.2.1"
+description = "Decoder for Löwenstein prisma VENT WMEDF therapy signals and statistic exports"
 requires-python = ">=3.11"
-dependencies = [
-    "numpy>=1.26",
-    "pandas>=2.1",
-    "pyarrow>=14",
-    "fastapi>=0.110",
-    "uvicorn[standard]>=0.27",
-    "python-multipart>=0.0.9",
-]
-
-[project.optional-dependencies]
-test = ["pytest>=8.0", "httpx>=0.27"]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyarrow>=14", "fastapi>=0.110", "uvicorn[standard]>=0.27", "python-multipart>=0.0.9"]
 
 [project.scripts]
 wmedf-decode = "wmedf.cli:main"

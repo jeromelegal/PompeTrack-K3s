@@ -1,104 +1,52 @@
 from __future__ import annotations
-
-import argparse
-import json
-import zipfile
-import xml.etree.ElementTree as ET
+import argparse, json
 from pathlib import Path
-from typing import Sequence
-
-from .exporter import build_session_export
-
-
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="wmedf-decode",
-        description=(
-            "Decode a Löwenstein prisma VENT WMEDF session using the same "
-            "v0.3.0 export contract as the HTTP API."
-        ),
-    )
-    parser.add_argument("wmedf", type=Path, help="Source WMEDF file")
-    parser.add_argument("--events", type=Path, help="Optional RespEvent XML file")
-    parser.add_argument(
-        "--therapy-log", type=Path,
-        help="Optional device therapy.log for recording-boundary cross-checks",
-    )
-    parser.add_argument(
-        "--statistic", type=Path,
-        help="Optional prisma statistic.proto export",
-    )
-    parser.add_argument(
-        "--out", type=Path, default=Path("/output"),
-        help="Output directory (default: /output)",
-    )
-    parser.add_argument(
-        "--zip", action="store_true", dest="create_zip",
-        help="Also create a ZIP beside the output directory",
-    )
-    parser.add_argument(
-        "--zip-path", type=Path,
-        help="Create the export ZIP at this exact path (implies --zip)",
-    )
-    parser.add_argument("--version", action="version", version="worker-wmedf 0.3.0")
-    return parser
+import pandas as pd
+from .decoder import read_header, decode_signals, signals_to_frame, parse_events, session_metadata, summarize, summarize_events
+from .statistic import decode_statistic, validate_breath_cycle_histograms, validate_statistic_event_counts
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = _build_parser()
-    args = parser.parse_args(argv)
-
-    for label, path in (
-        ("WMEDF", args.wmedf),
-        ("events XML", args.events),
-        ("therapy log", args.therapy_log),
-        ("statistic Protobuf", args.statistic),
-    ):
-        if path is not None and not path.is_file():
-            parser.error(f"{label} file does not exist or is not a regular file: {path}")
-
-    if args.out.exists() and not args.out.is_dir():
-        parser.error(f"Output path exists and is not a directory: {args.out}")
-
+def main():
+    parser = argparse.ArgumentParser(description="Decode Löwenstein prisma VENT WMEDF files")
+    parser.add_argument("wmedf", type=Path)
+    parser.add_argument("--events", type=Path)
+    parser.add_argument("--therapy-log", type=Path, help="Optional device logs/therapy.log for boundary cross-check")
+    parser.add_argument("--statistic", type=Path, help="Optional prisma statistic.proto export")
+    parser.add_argument("--out", type=Path, default=Path("/output"))
+    parser.add_argument("--include-debug", action="store_true")
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    header, signals = decode_signals(args.wmedf)
+    metadata = session_metadata(header, args.events, args.therapy_log, args.wmedf.name)
+    summary = summarize(header, signals, metadata)
+    (args.out / "header.json").write_text(json.dumps(header.to_dict(), indent=2, ensure_ascii=False))
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    frame = signals_to_frame(header, signals, include_debug=args.include_debug)
+    frame.to_csv(args.out / "signals.csv", index=False)
     try:
-        result = build_session_export(
-            args.wmedf,
-            args.out,
-            args.events,
-            args.therapy_log,
-            args.statistic,
-            signal_filename=args.wmedf.name,
-            events_filename=args.events.name if args.events else None,
-            therapy_log_filename=args.therapy_log.name if args.therapy_log else None,
-            statistic_filename=args.statistic.name if args.statistic else None,
+        frame.to_parquet(args.out / "signals.parquet", index=False)
+    except ImportError:
+        pass
+    statistic = None
+    if args.statistic:
+        statistic = decode_statistic(args.statistic)
+        summary["statistic_proto"] = {k: v for k, v in statistic.items() if k not in ("records", "configuration_json")}
+        summary["breath_cycle_validation"] = validate_breath_cycle_histograms(statistic, signals, header.start_datetime, summary["duration_seconds"])
+        (args.out / "statistic.json").write_text(json.dumps(statistic, indent=2, ensure_ascii=False))
+        (args.out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    if args.events:
+        events = parse_events(args.events, header.start_datetime)
+        summary["event_summary"] = summarize_events(
+            events, summary["duration_seconds"]
         )
-
-        zip_path = args.zip_path
-        if zip_path is not None or args.create_zip:
-            if zip_path is None:
-                zip_path = args.out.parent / f"{args.out.name}.zip"
-            zip_path.parent.mkdir(parents=True, exist_ok=True)
-            with zipfile.ZipFile(
-                zip_path, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=3
-            ) as archive:
-                for name in result["files"]:
-                    archive.write(args.out / name, arcname=name)
-
-    except (OSError, ValueError, ImportError, ET.ParseError) as exc:
-        parser.exit(2, f"{parser.prog}: error: {exc}\n")
-
-    payload = {
-        "status": "ok",
-        "version": "0.3.0",
-        "session_id": result["session_id"],
-        "output": str(args.out),
-        "archive": str(zip_path) if zip_path is not None else None,
-        "files": result["files"],
-        "summary": result["summary"],
-    }
-    print(json.dumps(payload, ensure_ascii=False, allow_nan=False))
-    return 0
-
+        if statistic is not None:
+            summary["protobuf_event_validation"] = validate_statistic_event_counts(
+                statistic, events, header.start_datetime, summary["duration_seconds"]
+            )
+        (args.out / "events.json").write_text(json.dumps(events, indent=2, ensure_ascii=False))
+        pd.DataFrame(events).to_csv(args.out / "events.csv", index=False)
+        (args.out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    print(json.dumps({"status":"ok", "summary":summary, "output":str(args.out)}, ensure_ascii=False))
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
