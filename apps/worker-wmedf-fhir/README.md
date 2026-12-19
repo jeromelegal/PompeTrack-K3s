@@ -4,7 +4,7 @@ Worker d'ingestion qui transforme les ZIP du bucket MinIO `raw-wmedf` en ressour
 
 ## Ressources FHIR créées
 
-- `Device`: créé conditionnellement à partir de `device.xml` avec son numéro de série; un `DEVICE_VNI_ID` configuré est utilisé tel quel.
+- `Device`: créé conditionnellement à partir de `device.xml` avec son numéro de série; un `MEDPLUM_DEVICE_ID_VNI` configuré est utilisé tel quel.
 - `DocumentReference`: SHA-256 du ZIP source, titre, taille et URL stable vers le ZIP d'origine et l'export décodé conservés dans MinIO.
 - `DeviceUseStatement`: identifiant égal au SHA-256 du WMEDF. `timingPeriod` reprend les bornes UTC de `therapy.log`; les bornes de couverture WMEDF restent dans des extensions `valueString` et la durée dans une extension numérique. `recordedOn` conserve l'heure de création de la déclaration.
 - `Observation`: IAH et SEL calculés, compteurs de cycles seulement quand le décodeur valide leur association à la session, statistiques min/médiane/P95/max pour Airway Pressure, Patient Flow, Online Volume, Leakage Flow, Tidal Volume, Minute Volume et Frequency, puis une observation par événement XML.
@@ -24,7 +24,7 @@ Avant la première écriture, le worker lit `/fhir/R4/metadata` et vérifie que 
 Variables principales :
 
 - `MEDPLUM_PATIENT_ID` : patient existant requis.
-- `DEVICE_VNI_ID` : facultatif; sans cette valeur, le worker crée/récupère le Device par le numéro de série de `device.xml`.
+- `MEDPLUM_DEVICE_ID_VNI` : facultatif; sans cette valeur, le worker crée/récupère le Device par le numéro de série de `device.xml`.
 - `MEDPLUM_BASE_URL`, `MEDPLUM_TOKEN_ENDPOINT`, `MEDPLUM_SCOPE` : accès OAuth2/FHIR Medplum.
 - fichiers secrets montés : `/var/run/secrets/MEDPLUM_CLIENT_ID` et `/var/run/secrets/MEDPLUM_CLIENT_SECRET`.
 - `BASE_URL_MINIO_API` : défaut `http://ingestion`.

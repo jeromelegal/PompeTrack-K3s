@@ -32,7 +32,7 @@ logger = logging.getLogger("worker-wmedf-fhir")
 BUCKET_RAW = os.getenv("WMEDF_BUCKET_RAW", "raw-wmedf")
 BUCKET_PROCESSED = os.getenv("WMEDF_BUCKET_PROCESSED", "processed-fhir")
 PATIENT_ID = os.getenv("MEDPLUM_PATIENT_ID") or os.getenv("PATIENT_ID", "")
-CONFIGURED_DEVICE_ID = os.getenv("DEVICE_VNI_ID", "")
+CONFIGURED_DEVICE_ID = os.getenv("MEDPLUM_DEVICE_ID_VNI", "")
 DECODER_URL = os.getenv(
     "WMEDF_DECODER_URL",
     "http://worker-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode",
@@ -140,7 +140,7 @@ def _create_device(client: MedplumFHIRClient, package: WmedfPackage) -> tuple[st
         client.read("Device", CONFIGURED_DEVICE_ID)
         return CONFIGURED_DEVICE_ID, False
     if package.device_xml is None:
-        raise RuntimeError("DEVICE_VNI_ID est requis si le ZIP ne contient pas device.xml")
+        raise RuntimeError("MEDPLUM_DEVICE_ID_VNI est requis si le ZIP ne contient pas device.xml")
     details = device_details_from_xml(package.device_xml)
     resource = to_fhir_device(details, PATIENT_ID)
     return client.conditional_create(resource), True

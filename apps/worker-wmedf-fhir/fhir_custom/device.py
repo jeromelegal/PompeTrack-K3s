@@ -21,7 +21,7 @@ def device_details_from_xml(xml_bytes: bytes) -> dict[str, str]:
         "device_type": value("Device_type"),
     }
     if not details["serial_number"]:
-        raise ValueError("device.xml ne contient pas Device_sn; définir DEVICE_VNI_ID dans la configuration")
+        raise ValueError("device.xml ne contient pas Device_sn; définir MEDPLUM_DEVICE_ID_VNI dans la configuration")
     return details
 
 
