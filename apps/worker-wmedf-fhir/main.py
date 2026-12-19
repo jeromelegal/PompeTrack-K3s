@@ -36,7 +36,7 @@ def run_wmedf(device: dict = Depends(require_scopes(["airflow:wmedf"]))):
     try:
         return wmedf_fhir_pipeline()
     except Exception as exc:
-        logger.error("Échec du pipeline WMEDF FHIR (type=%s)", type(exc).__name__)
+        logger.exception("Échec du pipeline WMEDF FHIR (type=%s)", type(exc).__name__)
         raise HTTPException(
             status_code=500,
             detail="Le pipeline WMEDF a échoué; consulter les logs du worker.",

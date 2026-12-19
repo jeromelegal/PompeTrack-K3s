@@ -12,6 +12,8 @@ from fhir_custom.observation import (
     STATISTIC_DISPLAYS,
 )
 
+CODE_SYSTEM_IDENTIFIER_SYSTEM = "https://medplum.phylcero.fr/identifier/wmedf-code-system"
+
 
 def _concept(code: str, display: str, definition: str | None = None) -> dict[str, str]:
     result = {"code": code, "display": display}
@@ -51,7 +53,7 @@ def build_code_systems(mapping_version: str) -> list[dict[str, Any]]:
     return [
         {
             "resourceType": "CodeSystem",
-            "id": "wmedf-observations",
+            "identifier": [{"system": CODE_SYSTEM_IDENTIFIER_SYSTEM, "value": f"{CODE_SYSTEM}#{mapping_version}"}],
             "url": CODE_SYSTEM,
             "version": mapping_version,
             "name": "PomptrackWmedfObservations",
@@ -65,7 +67,7 @@ def build_code_systems(mapping_version: str) -> list[dict[str, Any]]:
         },
         {
             "resourceType": "CodeSystem",
-            "id": "wmedf-events",
+            "identifier": [{"system": CODE_SYSTEM_IDENTIFIER_SYSTEM, "value": f"{EVENT_CODE_SYSTEM}#{mapping_version}"}],
             "url": EVENT_CODE_SYSTEM,
             "version": mapping_version,
             "name": "PomptrackWmedfEvents",
@@ -79,7 +81,7 @@ def build_code_systems(mapping_version: str) -> list[dict[str, Any]]:
         },
         {
             "resourceType": "CodeSystem",
-            "id": "wmedf-documents",
+            "identifier": [{"system": CODE_SYSTEM_IDENTIFIER_SYSTEM, "value": f"{DOCUMENT_TYPE_SYSTEM}#{mapping_version}"}],
             "url": DOCUMENT_TYPE_SYSTEM,
             "version": mapping_version,
             "name": "PomptrackWmedfDocuments",

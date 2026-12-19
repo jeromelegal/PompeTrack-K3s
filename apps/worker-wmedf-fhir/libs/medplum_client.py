@@ -64,7 +64,7 @@ class MedplumFHIRClient:
         if missing:
             raise RuntimeError(f"CapabilityStatement Medplum sans ressources requises: {', '.join(missing)}")
         conditional_missing = [
-            resource for resource in ("Device", "DeviceUseStatement", "DocumentReference", "Observation")
+            resource for resource in ("CodeSystem", "Device", "DeviceUseStatement", "DocumentReference", "Observation")
             if declared[resource].get("conditionalCreate") is not True
         ]
         if conditional_missing:
@@ -72,12 +72,106 @@ class MedplumFHIRClient:
                 "L'instance Medplum n'annonce pas conditionalCreate pour: "
                 + ", ".join(conditional_missing)
             )
-        for resource_type in ("CodeSystem", "Provenance"):
-            interactions = {item.get("code") for item in declared[resource_type].get("interaction", [])}
-            if "update" not in interactions or declared[resource_type].get("updateCreate") is not True:
-                raise RuntimeError(
-                    f"L'instance Medplum n'annonce pas update/create-with-PUT pour {resource_type}"
-                )
+        code_system_interactions = {item.get("code") for item in declared["CodeSystem"].get("interaction", [])}
+        missing_code_system = {"create", "search-type"} - code_system_interactions
+        if missing_code_system:
+            raise RuntimeError(
+                "L'instance Medplum n'annonce pas les interactions CodeSystem requises "
+                "(create et recherche conditionnelle): "
+                + ", ".join(sorted(missing_code_system))
+            )
+
+        provenance_interactions = {item.get("code") for item in declared["Provenance"].get("interaction", [])}
+        missing_provenance = {"create", "read", "search-type"} - provenance_interactions
+        if missing_provenance:
+            raise RuntimeError(
+                "L'instance Medplum n'annonce pas les interactions Provenance requises: "
+                + ", ".join(sorted(missing_provenance))
+            )
+
+    def search(self, resource_type: str, params: dict[str, Any]) -> dict[str, Any]:
+        response = self._request(
+            "GET",
+            resource_type,
+            params=params,
+            headers={"Accept": "application/fhir+json"},
+        )
+        try:
+            bundle = response.json()
+        except ValueError as exc:
+            raise RuntimeError(f"Medplum n'a pas renvoyé un Bundle {resource_type} valide") from exc
+        if bundle.get("resourceType") != "Bundle":
+            raise RuntimeError(f"La recherche Medplum {resource_type} n'a pas renvoyé un Bundle")
+        return bundle
+
+    @staticmethod
+    def _provenance_version_values(resource: dict[str, Any]) -> dict[str, str]:
+        return {
+            extension.get("url", "").rsplit("/", 1)[-1]: extension["valueString"]
+            for extension in resource.get("extension", [])
+            if isinstance(extension.get("valueString"), str)
+        }
+
+    def _matching_provenance(self, resource: dict[str, Any]) -> list[dict[str, Any]]:
+        targets = resource.get("target") or []
+        document_reference = next(
+            (item.get("reference") for item in targets if str(item.get("reference", "")).startswith("DocumentReference/")),
+            None,
+        )
+        if not document_reference:
+            raise ValueError("La Provenance WMEDF doit cibler son DocumentReference")
+        expected = self._provenance_version_values(resource)
+        required_versions = {
+            "wmedf-session-id",
+            "wmedf-worker-version",
+            "wmedf-decoder-version",
+            "wmedf-schema-version",
+            "wmedf-mapping-version",
+        }
+        if not required_versions.issubset(expected):
+            missing = sorted(required_versions - expected.keys())
+            raise ValueError("Extensions de version Provenance manquantes: " + ", ".join(missing))
+        bundle = self.search("Provenance", {"target": document_reference, "_count": 100})
+        matches = []
+        for entry in bundle.get("entry", []):
+            candidate = entry.get("resource") or {}
+            if candidate.get("resourceType") != "Provenance":
+                continue
+            values = self._provenance_version_values(candidate)
+            if all(values.get(key) == value for key, value in expected.items()):
+                matches.append(candidate)
+        return matches
+
+    def upsert_provenance(self, resource: dict[str, Any]) -> str:
+        """Create Provenance once per session and transformation version.
+
+        Provenance has no business identifier in FHIR R4, so use its standard
+        target search and version extensions to find an existing record.
+        """
+        if resource.get("resourceType") != "Provenance":
+            raise ValueError("upsert_provenance exige une ressource Provenance")
+        matches = self._matching_provenance(resource)
+        if len(matches) > 1:
+            raise RuntimeError(f"Plusieurs Provenance WMEDF existent pour la même version (matches={len(matches)})")
+        if matches:
+            resource_id = matches[0].get("id")
+            if not resource_id:
+                raise RuntimeError("La Provenance WMEDF trouvée n'a pas d'ID")
+            return str(resource_id)
+
+        to_create = dict(resource)
+        to_create.pop("id", None)
+        response = self._request("POST", "Provenance", json=to_create)
+        resource_id = self._resource_id(response, "Provenance")
+        if resource_id:
+            return resource_id
+
+        # If the server omits Location and the response resource, resolve the
+        # created ID from the same standard target search before reporting failure.
+        matches = self._matching_provenance(resource)
+        if len(matches) == 1 and matches[0].get("id"):
+            return str(matches[0]["id"])
+        raise RuntimeError("Medplum n'a pas renvoyé l'ID de la Provenance créée")
 
     def read(self, resource_type: str, resource_id: str) -> dict[str, Any]:
         response = self._request("GET", f"{resource_type}/{quote(resource_id, safe='')}")

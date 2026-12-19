@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 from datetime import datetime, timezone
 from typing import Any
 
@@ -20,12 +19,8 @@ def build_provenance(
 ) -> dict[str, Any]:
     recorded = recorded or datetime.now(timezone.utc)
     recorded_text = recorded.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    # Provenance has no business identifier in FHIR R4; a deterministic logical
-    # id makes PUT an idempotent create/update for this mapping version.
-    provenance_id = hashlib.sha256(f"{session_id}|{mapping_version}".encode("utf-8")).hexdigest()
     return {
         "resourceType": "Provenance",
-        "id": provenance_id,
         "target": [{"reference": target} for target in targets],
         "recorded": recorded_text,
         "activity": {

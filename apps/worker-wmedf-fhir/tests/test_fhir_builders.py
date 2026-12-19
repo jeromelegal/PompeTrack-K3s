@@ -166,7 +166,7 @@ def test_event_observations_keep_unknown_codes_uninterpreted_and_naive_time_as_s
     assert any(ext.get("valueString") == "2026-10-12T21:00:12" for ext in observation["extension"])
 
 
-def test_provenance_id_is_stable_for_same_session_and_mapping_version() -> None:
+def test_provenance_versions_are_stable_for_same_session_and_mapping_version() -> None:
     args = {
         "session_id": SESSION_ID, "documentreference_id": "document-1",
         "targets": ["DocumentReference/document-1"], "worker_version": "1.0",
@@ -177,8 +177,10 @@ def test_provenance_id_is_stable_for_same_session_and_mapping_version() -> None:
     second = build_provenance(**args)
     changed_mapping = build_provenance(**{**args, "mapping_version": "m2"})
 
-    assert first["id"] == second["id"]
-    assert first["id"] != changed_mapping["id"]
+    assert "id" not in first
+    assert "id" not in second
+    assert first["extension"] == second["extension"]
+    assert first["extension"] != changed_mapping["extension"]
     assert first["target"] == [{"reference": "DocumentReference/document-1"}]
 
 
@@ -189,6 +191,11 @@ def test_terminology_contains_measurement_event_and_document_codes() -> None:
     observation_codes = {item["code"] for item in systems[0]["concept"]}
     event_codes = {item["code"] for item in systems[1]["concept"]}
     document_codes = {item["code"] for item in systems[2]["concept"]}
+    assert all(len(system["identifier"]) == 1 for system in systems)
+    assert all(system["identifier"][0]["value"].endswith("#m1") for system in systems)
+    assert [system["identifier"][0]["value"] for system in build_code_systems("m2")] != [
+        system["identifier"][0]["value"] for system in systems
+    ]
     assert "ahi-per-hour" in observation_codes
     assert "airway-pressure-p95" in observation_codes
     assert "101" in event_codes

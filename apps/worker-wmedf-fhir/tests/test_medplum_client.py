@@ -28,6 +28,21 @@ class FakeSession:
         return self.responses.pop(0)
 
 
+def _provenance(mapping_version: str = "m1") -> dict:
+    base = "https://medplum.phylcero.fr/StructureDefinition/"
+    return {
+        "resourceType": "Provenance",
+        "target": [{"reference": "DocumentReference/doc-1"}],
+        "extension": [
+            {"url": base + "wmedf-session-id", "valueString": "session-1"},
+            {"url": base + "wmedf-worker-version", "valueString": "1.0"},
+            {"url": base + "wmedf-decoder-version", "valueString": "0.3"},
+            {"url": base + "wmedf-schema-version", "valueString": "2"},
+            {"url": base + "wmedf-mapping-version", "valueString": mapping_version},
+        ],
+    }
+
+
 def test_conditional_create_uses_if_none_exist_and_returns_body_id(monkeypatch) -> None:
     monkeypatch.setattr("libs.medplum_client.get_token", lambda: "token")
     client = MedplumFHIRClient(base_url="https://medplum.example/fhir/R4")
@@ -98,17 +113,17 @@ def test_put_uses_resource_id_and_falls_back_to_that_id(monkeypatch) -> None:
     assert session.calls[0][0:2] == ("PUT", f"{client.base_url}/Provenance/stable-id")
 
 
-def test_verify_capabilities_accepts_required_conditional_and_put_operations(monkeypatch) -> None:
+def test_verify_capabilities_accepts_supported_conditional_operations(monkeypatch) -> None:
     monkeypatch.setattr("libs.medplum_client.get_token", lambda: "token")
     client = MedplumFHIRClient()
     resources = [
         {"type": name, "conditionalCreate": True}
-        for name in ("Device", "DeviceUseStatement", "DocumentReference", "Observation")
+        for name in ("CodeSystem", "Device", "DeviceUseStatement", "DocumentReference", "Observation")
     ]
-    resources.extend([
-        {"type": name, "interaction": [{"code": "update"}], "updateCreate": True}
-        for name in ("CodeSystem", "Provenance")
-    ])
+    resources[0]["interaction"] = [{"code": "create"}, {"code": "search-type"}]
+    resources.append({"type": "Provenance", "interaction": [
+        {"code": "create"}, {"code": "read"}, {"code": "search-type"},
+    ], "updateCreate": False})
     client.session = FakeSession([FakeResponse({
         "resourceType": "CapabilityStatement", "rest": [{"mode": "server", "resource": resources}],
     })])
@@ -121,15 +136,52 @@ def test_verify_capabilities_reports_missing_conditional_create(monkeypatch) -> 
     client = MedplumFHIRClient()
     resources = [
         {"type": name, "conditionalCreate": name != "Observation"}
-        for name in ("Device", "DeviceUseStatement", "DocumentReference", "Observation")
+        for name in ("CodeSystem", "Device", "DeviceUseStatement", "DocumentReference", "Observation")
     ]
-    resources.extend([
-        {"type": name, "interaction": [{"code": "update"}], "updateCreate": True}
-        for name in ("CodeSystem", "Provenance")
-    ])
+    resources[0]["interaction"] = [{"code": "create"}, {"code": "search-type"}]
+    resources.append({"type": "Provenance", "interaction": [
+        {"code": "create"}, {"code": "read"}, {"code": "search-type"},
+    ], "updateCreate": False})
     client.session = FakeSession([FakeResponse({
         "resourceType": "CapabilityStatement", "rest": [{"mode": "server", "resource": resources}],
     })])
 
     with pytest.raises(RuntimeError, match="Observation"):
         client.verify_capabilities()
+
+
+def test_upsert_provenance_reuses_matching_target_and_mapping_version(monkeypatch) -> None:
+    monkeypatch.setattr("libs.medplum_client.get_token", lambda: "token")
+    client = MedplumFHIRClient()
+    existing = {**_provenance(), "id": "provenance-1"}
+    client.session = FakeSession([FakeResponse({"resourceType": "Bundle", "entry": [{"resource": existing}]})])
+
+    assert client.upsert_provenance(_provenance()) == "provenance-1"
+    assert len(client.session.calls) == 1
+    assert client.session.calls[0][0] == "GET"
+    assert client.session.calls[0][2]["params"]["target"] == "DocumentReference/doc-1"
+
+
+def test_upsert_provenance_creates_when_no_matching_version_exists(monkeypatch) -> None:
+    monkeypatch.setattr("libs.medplum_client.get_token", lambda: "token")
+    client = MedplumFHIRClient()
+    client.session = FakeSession([
+        FakeResponse({"resourceType": "Bundle", "entry": []}),
+        FakeResponse({"resourceType": "Provenance", "id": "provenance-2"}),
+    ])
+
+    assert client.upsert_provenance(_provenance()) == "provenance-2"
+    assert client.session.calls[1][0] == "POST"
+    assert "id" not in client.session.calls[1][2]["json"]
+
+
+def test_upsert_provenance_creates_new_record_for_new_mapping_version(monkeypatch) -> None:
+    monkeypatch.setattr("libs.medplum_client.get_token", lambda: "token")
+    client = MedplumFHIRClient()
+    previous = {**_provenance("m0"), "id": "provenance-old"}
+    client.session = FakeSession([
+        FakeResponse({"resourceType": "Bundle", "entry": [{"resource": previous}]}),
+        FakeResponse({"resourceType": "Provenance", "id": "provenance-new"}),
+    ])
+
+    assert client.upsert_provenance(_provenance("m1")) == "provenance-new"

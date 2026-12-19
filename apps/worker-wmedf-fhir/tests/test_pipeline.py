@@ -19,7 +19,7 @@ class FakeFHIRClient:
     def __init__(self) -> None:
         self.reads = []
         self.created = []
-        self.put_resources = []
+        self.provenance_resources = []
 
     def read(self, resource_type: str, resource_id: str) -> dict:
         self.reads.append((resource_type, resource_id))
@@ -29,9 +29,9 @@ class FakeFHIRClient:
         self.created.append(resource)
         return f"{resource['resourceType'].lower()}-{len(self.created)}"
 
-    def put(self, resource: dict) -> str:
-        self.put_resources.append(resource)
-        return resource["id"]
+    def upsert_provenance(self, resource: dict) -> str:
+        self.provenance_resources.append(resource)
+        return "provenance-1"
 
 
 def _raw_archive(path: Path) -> Path:
@@ -121,7 +121,8 @@ def test_process_zip_persists_decoded_export_and_links_fhir_resources(
     }
     assert len(observations) == 2
     assert result["observations_created_or_reused"] == 2
-    assert result["provenance_id"] == client.put_resources[0]["id"]
+    assert result["provenance_id"] == "provenance-1"
+    assert len(client.provenance_resources) == 1
     assert moves == [{
         "object_name": "raw-session.zip", "source_bucket": "raw-wmedf",
         "destination_bucket": "processed-fhir", "scope": "wmedf:fhir",

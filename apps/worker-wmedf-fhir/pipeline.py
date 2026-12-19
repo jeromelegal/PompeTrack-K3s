@@ -300,7 +300,7 @@ def _process_zip_object(
             schema_version=schema_version,
             mapping_version=MAPPING_VERSION,
         )
-        provenance_id = client.put(provenance)
+        provenance_id = client.upsert_provenance(provenance)
 
     moved = move_object(
         object_name=object_name,
@@ -333,7 +333,7 @@ def wmedf_fhir_pipeline() -> dict[str, Any]:
                 _capabilities_checked = True
         if not _terminology_published:
             for code_system in build_code_systems(MAPPING_VERSION):
-                client.put(code_system)
+                client.conditional_create(code_system)
             _terminology_published = True
         objects = get_object_list(BUCKET_RAW, scope="wmedf:fhir")
         if objects is None:
