@@ -1,4 +1,4 @@
-stages: [build]
+stages: [test, build]
 
 variables:
   DOCKER_HOST: tcp://docker:2375
@@ -141,4 +141,27 @@ build_worker_wmedf:
   rules:
     - changes:
       - apps/worker-wmedf/**
+
+test_worker_wmedf_fhir:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-wmedf-fhir
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-wmedf-fhir/**
+        - .gitlab-ci.yml
+
+build_worker_wmedf_fhir:
+  extends: .build_app 
+  variables:
+    APP_NAME: worker-wmedf-fhir
+    APP_PATH: apps/worker-wmedf-fhir
+  rules:
+    - changes:
+      - apps/worker-wmedf-fhir/**
       

@@ -1,10 +1,11 @@
 from fastapi import FastAPI, UploadFile, File, Body, Depends, Form, Query, HTTPException, Response
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime, timezone
 import json
 import uuid
 import logging
-from libs.security import require_scopes, require_scopes_light
+from libs.security import require_scopes, require_scopes_any, require_scopes_light
 from utils.api_minio import upload_file, get_object_json, bucket_create, bucket_list_objects, move_object, get_raw_object, object_delete
 
 # Configuration
@@ -178,11 +179,16 @@ async def ingest_generic(
     file: UploadFile = File(...),
     metadata: str | None = Form(None),
     object_name: str | None = Query(None),
-    device: dict = Depends(require_scopes(["ingest:generic"])),
+    device: dict = Depends(require_scopes_any(["ingest:generic", "wmedf:fhir"])),
 ):
     try:
-        data = await file.read()
+        if "wmedf:fhir" in device.get("scopes", []) and bucket != BUCKET_PROCESSED_FHIR:
+            raise HTTPException(status_code=403, detail="WMEDF FHIR client may only upload to processed-fhir")
         key = object_name or file.filename or str(uuid.uuid4())
+        if "wmedf:fhir" in device.get("scopes", []) and (
+            not key.startswith("wmedf-decoded-") or not key.lower().endswith(".zip")
+        ):
+            raise HTTPException(status_code=403, detail="WMEDF FHIR client may only upload decoded WMEDF ZIPs")
 
         meta_dict = None
         if metadata:
@@ -194,13 +200,23 @@ async def ingest_generic(
             except Exception:
                 raise HTTPException(status_code=400, detail="invalid metadata JSON")
 
-        response = upload_file(data, bucket=bucket, object_name=key, metadata=meta_dict)
+        # UploadFile is spooled to disk by Starlette. Pass the file object to
+        # boto3's multipart uploader so large decoded WMEDF archives do not
+        # need to be copied into the ingestion process memory.
+        file.file.seek(0)
+        response = await run_in_threadpool(
+            upload_file,
+            file.file,
+            bucket=bucket,
+            object_name=key,
+            metadata=meta_dict,
+        )
         if not response.get("ok"):
             raise HTTPException(status_code=500, detail=response.get("error", "upload failed"))
 
         return {
             "status": "ok",
-            "size": len(data),
+            "size": getattr(file, "size", None),
             "device": device.get("device"),
             "filename": key,
             "metadata": meta_dict,
@@ -233,8 +249,10 @@ async def ingest_dataframe(
 async def download_object(
     bucket: str,
     object_name: str,
-    device: dict = Depends(require_scopes(["download:object"])),
+    device: dict = Depends(require_scopes_any(["download:object", "wmedf:fhir"])),
 ):
+    if "wmedf:fhir" in device.get("scopes", []) and bucket != BUCKET_RAW_WMEDF:
+        raise HTTPException(status_code=403, detail="WMEDF FHIR client may only download raw-wmedf")
     return get_raw_object(bucket, object_name)
 
 # Endpoint download json
@@ -263,9 +281,15 @@ async def bucket_creation(
 @app.get("/bucket/object-list/{bucket}")
 async def bucket_object_list(
     bucket: str,
-    device: dict = Depends(require_scopes(["object:list"])),
+    prefix: str | None = Query(None),
+    device: dict = Depends(require_scopes_any(["object:list", "wmedf:fhir"])),
 ):
-    return bucket_list_objects(bucket)
+    if "wmedf:fhir" in device.get("scopes", []):
+        if bucket not in {BUCKET_RAW_WMEDF, BUCKET_PROCESSED_FHIR}:
+            raise HTTPException(status_code=403, detail="WMEDF FHIR client may only list WMEDF buckets")
+        if bucket == BUCKET_PROCESSED_FHIR and prefix != "wmedf-decoded-":
+            raise HTTPException(status_code=403, detail="WMEDF FHIR client may only list decoded WMEDF exports")
+    return bucket_list_objects(bucket, prefix=prefix)
 
 # Endpoint move object
 @app.post("/object/move/{object_name}/{source_bucket}/{destination_bucket}")
@@ -273,8 +297,12 @@ async def move_object_endpoint(
     object_name: str,
     source_bucket: str,
     destination_bucket: str,
-    device: dict = Depends(require_scopes(["object:move"])),
+    device: dict = Depends(require_scopes_any(["object:move", "wmedf:fhir"])),
 ):
+    if "wmedf:fhir" in device.get("scopes", []) and (
+        source_bucket != BUCKET_RAW_WMEDF or destination_bucket != BUCKET_PROCESSED_FHIR
+    ):
+        raise HTTPException(status_code=403, detail="WMEDF FHIR client may only move raw-wmedf to processed-fhir")
     if not move_object(object_name, source_bucket, destination_bucket):
         raise HTTPException(status_code=500, detail="move failed")
     return {"status": "ok"}
