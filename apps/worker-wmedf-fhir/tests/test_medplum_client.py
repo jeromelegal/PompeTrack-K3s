@@ -103,6 +103,23 @@ def test_conditional_create_requires_one_complete_identifier() -> None:
         client.conditional_create({"resourceType": "Device", "identifier": [{"system": "x"}]})
 
 
+def test_request_includes_operation_outcome_diagnostics_on_http_error(monkeypatch) -> None:
+    monkeypatch.setattr("libs.medplum_client.get_token", lambda: "token")
+    client = MedplumFHIRClient()
+    client.session = FakeSession([FakeResponse({
+        "resourceType": "OperationOutcome",
+        "issue": [{
+            "severity": "error",
+            "code": "invalid",
+            "diagnostics": "Patient reference not found",
+            "expression": ["Device.patient"],
+        }],
+    }, status_code=400)])
+
+    with pytest.raises(RuntimeError, match="Patient reference not found.*champ=Device.patient"):
+        client.read("Device", "device-1")
+
+
 def test_put_uses_resource_id_and_falls_back_to_that_id(monkeypatch) -> None:
     monkeypatch.setattr("libs.medplum_client.get_token", lambda: "token")
     client = MedplumFHIRClient()

@@ -41,8 +41,44 @@ class MedplumFHIRClient:
         )
         if response.status_code >= 400:
             resource_type = path.split("/", 1)[0].split("?", 1)[0]
-            raise RuntimeError(f"Medplum HTTP {response.status_code} sur {method} {resource_type}")
+            detail = self._operation_outcome_detail(response)
+            suffix = f": {detail}" if detail else ""
+            raise RuntimeError(f"Medplum HTTP {response.status_code} sur {method} {resource_type}{suffix}")
         return response
+
+    @staticmethod
+    def _operation_outcome_detail(response: requests.Response) -> str:
+        """Return concise FHIR diagnostics without logging the rejected resource body."""
+        try:
+            outcome = response.json()
+        except ValueError:
+            return ""
+        if not isinstance(outcome, dict) or outcome.get("resourceType") != "OperationOutcome":
+            return ""
+
+        details = []
+        for issue in outcome.get("issue", []):
+            if not isinstance(issue, dict):
+                continue
+            fragments = []
+            code = issue.get("code")
+            if isinstance(code, str):
+                fragments.append(code)
+            diagnostic = issue.get("diagnostics")
+            if isinstance(diagnostic, str) and diagnostic:
+                fragments.append(diagnostic)
+            issue_details = issue.get("details")
+            detail_text = issue_details.get("text") if isinstance(issue_details, dict) else None
+            if isinstance(detail_text, str) and detail_text:
+                fragments.append(detail_text)
+            expression = issue.get("expression") or issue.get("location") or []
+            if isinstance(expression, list):
+                expression = ",".join(item for item in expression if isinstance(item, str))
+            if isinstance(expression, str) and expression:
+                fragments.append(f"champ={expression}")
+            if fragments:
+                details.append(": ".join(fragments))
+        return " | ".join(details)[:500]
 
     def verify_capabilities(self) -> None:
         """Fail early if this Medplum instance does not advertise required operations."""
