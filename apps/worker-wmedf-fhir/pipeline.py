@@ -357,7 +357,16 @@ def wmedf_fhir_pipeline() -> dict[str, Any]:
                 observation_count += int(result["observations_created_or_reused"])
             except Exception as exc:
                 object_ref = hashlib.sha256(name.encode("utf-8")).hexdigest()[:12]
-                logger.error("Échec d'ingestion WMEDF ref=%s error_type=%s", object_ref, type(exc).__name__)
+                error_detail = str(exc)
+                for object_name_part in {name, Path(name).name}:
+                    if object_name_part:
+                        error_detail = error_detail.replace(object_name_part, "<objet WMEDF>")
+                logger.error(
+                    "Échec d'ingestion WMEDF ref=%s error_type=%s detail=%s",
+                    object_ref,
+                    type(exc).__name__,
+                    error_detail[:500],
+                )
                 failures.append({"reference": object_ref, "error_type": type(exc).__name__})
         if failures:
             raise RuntimeError(json.dumps({"processed": processed, "failures": failures}, ensure_ascii=False))
