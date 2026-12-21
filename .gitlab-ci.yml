@@ -21,6 +21,20 @@ default:
     - docker push "$CI_REGISTRY_IMAGE/$APP_NAME:$CI_COMMIT_SHORT_SHA"
     - docker push "$CI_REGISTRY_IMAGE/$APP_NAME:latest"
 
+test_ingestion:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/ingestion
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/ingestion/**
+        - .gitlab-ci.yml
+
 build_ingestion:
   extends: .build_app
   variables:
@@ -29,6 +43,20 @@ build_ingestion:
   rules:
     - changes:
         - apps/ingestion/**
+
+test_streamlit:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/streamlit
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/streamlit/**
+        - .gitlab-ci.yml
 
 build_streamlit:
   extends: .build_app
@@ -42,6 +70,20 @@ build_streamlit:
   rules:
     - changes:
         - apps/streamlit/**
+
+test_worker_fhir:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-fhir
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-fhir/**
+        - .gitlab-ci.yml
 
 build_worker_fhir:
   extends: .build_app
@@ -60,6 +102,20 @@ build_worker_sqlite:
   rules:
     - changes:
         - apps/worker-sqlite/**
+
+test_worker_stream:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-stream
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-stream/**
+        - .gitlab-ci.yml
 
 build_worker_stream:
   extends: .build_app
@@ -106,6 +162,20 @@ build_minio_mc:
     - changes:
         - apps/minio-mc/**
 
+test_agent_backend:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/agent-backend
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/agent-backend/**
+        - .gitlab-ci.yml
+
 build_agent_backend:
   extends: .build_app
   variables:
@@ -132,6 +202,20 @@ build_mental_health:
   rules:
     - changes:
         - apps/mental-health/**
+
+test_worker_wmedf:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-wmedf
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-wmedf/**
+        - .gitlab-ci.yml
 
 build_worker_wmedf:
   extends: .build_app 
