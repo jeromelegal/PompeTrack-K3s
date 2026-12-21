@@ -1,6 +1,6 @@
 import pytest
 from unittest import mock
-from worker import build_search_url, get_auth_token, fetch_fhir_observation
+from worker import build_search_url, get_token, fetch_fhir_observation
 
 def test_build_search_url_basic():
     url = build_search_url(
@@ -20,19 +20,17 @@ def test_build_search_url_basic():
     assert url == expected
 
 
-def test_get_auth_token(mocker):
-    mock_response = mock.Mock()
-    mock_response.json.return_value = {"access_token": "fake-token-123"}
-    mock_response.raise_for_status.return_value = None
+def test_get_token(mocker):
+    from libs import get_medplum_token
 
-    mocker.patch("worker.requests.post", return_value=mock_response)
-
-    token = get_auth_token(
-        url="https://auth.example/token",
-        client_id="id",
-        client_secret="secret"
+    get_medplum_token.clear_token_cache()
+    mocker.patch.object(
+        get_medplum_token,
+        "_fetch_token_from_server",
+        return_value={"access_token": "fake-token-123", "expires_in": 300},
     )
-    assert token == "fake-token-123"
+
+    assert get_medplum_token.get_token(force_refresh=True) == "fake-token-123"
 
 
 def test_fetch_fhir_observation_single_page(mocker):
@@ -46,11 +44,14 @@ def test_fetch_fhir_observation_single_page(mocker):
     }
 
     mock_response = mock.Mock()
+    mock_response.status_code = 200
     mock_response.json.return_value = fake_bundle
     mock_response.raise_for_status.return_value = None
 
-    mocker.patch("worker.requests.get", return_value=mock_response)
-    mocker.patch("worker.get_auth_token", return_value="test-token")
+    session = mock.Mock()
+    session.get.return_value = mock_response
+    mocker.patch("worker.create_session", return_value=session)
+    mocker.patch("worker.get_token", return_value="test-token")
 
     results = fetch_fhir_observation(
         patient="123",
@@ -63,11 +64,11 @@ def test_fetch_fhir_observation_single_page(mocker):
     ]
 
 def test_fetch_fhir_observation_pagination(mocker):
-    mocker.patch("worker.get_auth_token", return_value="test-token")
+    mocker.patch("worker.get_token", return_value="test-token")
 
     page1 = {
         "entry": [{"resource": {"id": "obs1", "resourceType": "Observation"}}],
-        "link": [{"relation": "next", "url": "http://next.page"}]
+        "link": [{"relation": "next", "url": "http://next.page?_cursor=page-2"}]
     }
     page2 = {
         "entry": [{"resource": {"id": "obs2", "resourceType": "Observation"}}],
@@ -75,14 +76,18 @@ def test_fetch_fhir_observation_pagination(mocker):
     }
 
     resp1 = mock.Mock()
+    resp1.status_code = 200
     resp1.json.return_value = page1
     resp1.raise_for_status.return_value = None
 
     resp2 = mock.Mock()
+    resp2.status_code = 200
     resp2.json.return_value = page2
     resp2.raise_for_status.return_value = None
 
-    mocker.patch("worker.requests.get", side_effect=[resp1, resp2])
+    session = mock.Mock()
+    session.get.side_effect = [resp1, resp2]
+    mocker.patch("worker.create_session", return_value=session)
 
     results = fetch_fhir_observation(
         patient="123",

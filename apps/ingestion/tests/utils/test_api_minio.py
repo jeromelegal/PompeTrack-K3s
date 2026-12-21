@@ -20,7 +20,8 @@ def test_make_object_name_given():
 # Tests making object names
 def test_make_object_name_generated():
     name = api._make_object_name("bucket", None)
-    assert name.startswith("bucket/")
+    assert len(name) == 32
+    assert all(char in "0123456789abcdef" for char in name)
 
 # Tests upload file OK
 def test_upload_file_path_ok(tmp_path, mocker):

@@ -86,6 +86,7 @@ def test_build_obs_args_minimal(mock_external):
         "code_system": "http://loinc.org",
         "code_code": "82810-5",
         "patient_id": "123",
+        "date": "2025-01-01T10:00:00Z",
     }
     kwargs = _build_obs_args(raw)
 
@@ -126,6 +127,7 @@ def test_to_fhir_observation_dict(mock_external):
         "value_value": 12.5,
         "value_unit": "mg/dL",
         "patient_id": "001",
+        "date": "2025-01-01T10:00:00Z",
     }
     obs = to_fhir_observation(raw)
     assert isinstance(obs, Observation)
@@ -143,6 +145,7 @@ def test_to_fhir_observation_json_file(tmp_path, mock_external):
         "value_value": 8.1,
         "value_unit": "mmol/L",
         "patient_id": "001",
+        "date": "2025-01-01T10:00:00Z",
     }
     file_path = tmp_path / "obs.json"
     file_path.write_text(json.dumps(data))
@@ -153,8 +156,8 @@ def test_to_fhir_observation_json_file(tmp_path, mock_external):
 
 def test_list_to_fhir_observation_batch(mock_external):
     raws = [
-        {"status": "final", "code_system": "http://loinc.org", "code_code": "1234-5", "patient_id": "1"},
-        {"status": "final", "code_system": "http://loinc.org", "code_code": "2345-6", "patient_id": "2"},
+        {"status": "final", "code_system": "http://loinc.org", "code_code": "1234-5", "patient_id": "1", "date": "2025-01-01T10:00:00Z"},
+        {"status": "final", "code_system": "http://loinc.org", "code_code": "2345-6", "patient_id": "2", "date": "2025-01-01T10:00:00Z"},
     ]
     obs_list, total = list_to_fhir_observation(raws, 0)
     assert len(obs_list) == 2
@@ -170,6 +173,7 @@ def test_build_obs_args_tag(mock_external):
         "code_system": "http://loinc.org",
         "code_code": "1234-5",
         "patient_id": "001",
+        "date": "2025-01-01T10:00:00Z",
         "tag_system": "http://example.org/ext",
         "tag_code": "mycode",
     }

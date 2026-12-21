@@ -47,8 +47,8 @@ def test_weekly_bp_complete():
     assert len(m["data"]) == 1
 
     #measures = {"manual_bp": d["qty"] for d in m["data"]}
-    assert m["data"][0]["systolic_value"] == 120
-    assert m["data"][0]["diastolic_value"] == 80
+    assert m["data"][0]["systolic"] == 120
+    assert m["data"][0]["diastolic"] == 80
 
 # Tests process_weekly_data with bp incomplete
 def test_weekly_bp_incomplete_not_added():

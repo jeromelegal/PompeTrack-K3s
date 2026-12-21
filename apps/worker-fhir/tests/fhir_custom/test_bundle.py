@@ -19,8 +19,8 @@ def dummy_observations():
     """
     Deux Observations simples (id explicite et sans id).
     """
-    obs1 = Observation.model_construct(id="obs-foo", status="final", code={})
-    obs2 = Observation.model_construct(code={})
+    obs1 = Observation(id="obs-foo", status="final", code={"text": "test code"})
+    obs2 = Observation(status="final", code={"text": "test code"})
     return [obs1, obs2]
 
 
@@ -35,34 +35,44 @@ def test_build_bundle_empty():
 # Test build_bundle_fhir single
 def test_build_bundle_single_observation(dummy_observations):
     """Une seule Observation crée une entrée correcte."""
-    bundle = build_bundle_fhir([dummy_observations[0]])
+    generated_id = uuid.UUID("12345678-1234-5678-1234-567812345678")
+    with mock.patch.object(uuid, "uuid4", return_value=generated_id):
+        bundle = build_bundle_fhir([dummy_observations[0]])
     assert len(bundle.entry) == 1
     entry = bundle.entry[0]
-    assert entry.fullUrl == f"urn:uuid:{dummy_observations[0].id}"    # id passé
-    assert entry.resource == dummy_observations[0]
+    assert entry.fullUrl == f"urn:uuid:{generated_id}"
+    assert entry.resource.id is None
+    assert entry.resource.status == dummy_observations[0].status
+    assert entry.resource.code == dummy_observations[0].code
 
 # Test build_bundle_fhir multiple
 def test_build_bundle_multiple_observations(dummy_observations):
     """Plusieurs Observations générent plusieurs entrées, UUID généré si nécessaire."""
-    with mock.patch.object(uuid, "uuid4", return_value=uuid.UUID("12345678-1234-5678-1234-567812345678")):
+    generated_ids = [
+        uuid.UUID("12345678-1234-5678-1234-567812345678"),
+        uuid.UUID("87654321-4321-8765-4321-876543218765"),
+    ]
+    with mock.patch.object(uuid, "uuid4", side_effect=generated_ids):
         bundle = build_bundle_fhir(dummy_observations)
 
     entry0 = bundle.entry[0]
-    assert entry0.fullUrl == f"urn:uuid:{dummy_observations[0].id}"
+    assert entry0.fullUrl == f"urn:uuid:{generated_ids[0]}"
     entry1 = bundle.entry[1]
-    assert entry1.fullUrl == "urn:uuid:12345678-1234-5678-1234-567812345678"
+    assert entry1.fullUrl == f"urn:uuid:{generated_ids[1]}"
 
 
 # Tests upload_bundle
 @pytest.fixture
 def dummy_payload():
     """Conversion JSON d'un bundle (seulement pour l'exemple)."""
-    obj = dict(
+    return dict(
         resourceType="Bundle",
         type="transaction",
-        entry=[{"fullUrl": "foo"}],
+        entry=[{
+            "fullUrl": "urn:uuid:12345678-1234-5678-1234-567812345678",
+            "response": {"status": "201 Created"},
+        }],
     )
-    return json.dumps(obj).encode("utf-8")
 
 # Test upload_bundle
 def test_upload_bundle_success(mocker, dummy_payload):
@@ -71,6 +81,7 @@ def test_upload_bundle_success(mocker, dummy_payload):
 
     mocker.patch("fhir_custom.bundle.get_token", return_value=mock_token)
     mock_response = mock.Mock(status_code=201, text="Created")
+    mock_response.json.return_value = dummy_payload
     mock_post = mocker.patch("fhir_custom.bundle.requests.post", return_value=mock_response)
 
     result = upload_bundle(dummy_payload)
@@ -82,7 +93,7 @@ def test_upload_bundle_success(mocker, dummy_payload):
     assert headers_sent["Content-Type"] == "application/fhir+json"
 
     assert mock_post.call_args.kwargs["timeout"] == 30
-    assert mock_post.call_args.kwargs["data"] == dummy_payload
+    assert mock_post.call_args.kwargs["json"] == dummy_payload
 
 # Test upload_bundle failure
 def test_upload_bundle_failure_status(mocker, dummy_payload):

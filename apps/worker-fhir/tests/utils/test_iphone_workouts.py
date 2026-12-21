@@ -17,14 +17,12 @@ def dummy_workout_list():
     ]
 
 
-@patch("utils.iphone_workouts.upload_bundle")
-@patch("utils.iphone_workouts.build_bundle_fhir")
+@patch("utils.iphone_workouts.upload_bundles_in_chunks")
 @patch("utils.iphone_workouts.to_fhir_observation")
 @patch("utils.iphone_workouts.CreatePreFHIR_workouts")
 def test_process_workout_without_children(
     mock_creator_cls,
     mock_to_fhir,
-    mock_build_bundle,
     mock_upload,
     dummy_workout_list
 ):
@@ -38,17 +36,12 @@ def test_process_workout_without_children(
 
     mock_to_fhir.return_value = {"resourceType": "Observation"}
 
-    mock_bundle = MagicMock()
-    mock_bundle.json.return_value = {"resourceType": "Bundle"}
-    mock_build_bundle.return_value = mock_bundle
-
     mock_upload.return_value = True
 
     result = process_global_workouts(dummy_workout_list)
 
     assert result is True
     mock_creator.process.assert_called_once()
-    mock_build_bundle.assert_called_once()
     mock_upload.assert_called_once()
 
 

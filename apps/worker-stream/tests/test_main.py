@@ -4,15 +4,6 @@ from fastapi.testclient import TestClient
 
 client = TestClient(main.app)
 
-@pytest.fixture(autouse=True)
-def override_api_key():
-    main.app.dependency_overrides[main.api_key_dep] = lambda: {
-        "client_id": "test-client",
-        "scopes": ["stream:fhir"]
-    }
-    yield
-    main.app.dependency_overrides.clear()
-
 def test_root():
     r = client.get("/")
     assert r.status_code == 200

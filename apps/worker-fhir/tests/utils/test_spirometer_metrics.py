@@ -45,7 +45,7 @@ def expected_bundle():
 
 @pytest.fixture
 def mock_build(mocked_build_func):
-    mocked_build_func.return_value.json.return_value = expected_bundle
+    mocked_build_func.return_value = expected_bundle
     return mocked_build_func
 
 # Tests for 'process_global_spirometer'
@@ -55,18 +55,17 @@ def test_process_global_spirometer_success(mock_logger, mock_build,
                                         dummy_metrics_example,
                                         expected_bundle):
 
-    mock_build.return_value.json.return_value = expected_bundle
+    mock_build.return_value = expected_bundle
 
     result = process_global_spirometer(dummy_metrics_example)
 
-    mock_build.assert_called_once()  
-    mock_logger.info.assert_any_call('Building bundle.')
-    assert result == expected_bundle, "Le retour doit être le JSON du bundle"
+    mock_build.assert_not_called()
+    assert len(result) == 2
  
 @patch('utils.spirometer_metrics.build_bundle_fhir')
 @patch('utils.spirometer_metrics.logger')
 def test_process_global_spirometer_list(mock_logger, mock_build):
-    mock_build.return_value.json.return_value = None  
+    mock_build.return_value = None
 
     result = process_global_spirometer([]) 
 
@@ -76,12 +75,12 @@ def test_process_global_spirometer_list(mock_logger, mock_build):
 @patch('utils.spirometer_metrics.build_bundle_fhir')
 @patch('utils.spirometer_metrics.logger')
 def test_process_global_spirometer_empty(mock_logger, mock_build):
-    mock_build.return_value.json.return_value = None  
+    mock_build.return_value = None
 
     result = process_global_spirometer({}) 
 
     mock_logger.error.assert_called_with("Error, not 'metrics' in file.")
-    assert result is None  
+    assert result is None
     
     
     
@@ -92,7 +91,7 @@ def test_process_spirometer_by_cats_success(mock_logger, mock_build,
                                         dummy_metrics__by_cats_example,
                                         expected_bundle):
 
-    mock_build.return_value.json.return_value = expected_bundle
+    mock_build.return_value = expected_bundle
 
     result = process_spirometer_by_cats(0, dummy_metrics__by_cats_example)
 
@@ -118,4 +117,4 @@ def test_process_spirometer_by_cats_empty(mock_logger, mock_build):
     result = process_spirometer_by_cats(0, {}) 
 
     mock_logger.error.assert_called_with("Error empty dict.")
-    assert result is None  
+    assert result is None

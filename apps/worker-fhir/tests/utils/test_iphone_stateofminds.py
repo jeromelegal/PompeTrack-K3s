@@ -34,7 +34,7 @@ def expected_bundle():
 
 @pytest.fixture
 def mock_build(mocked_build_func):
-    mocked_build_func.return_value.json.return_value = expected_bundle
+    mocked_build_func.return_value = expected_bundle
     return mocked_build_func
 
 
@@ -44,7 +44,7 @@ def test_process_global_stateofminds_success(mock_logger, mock_build,
                                         dummy_workout_list,
                                         expected_bundle):
 
-    mock_build.return_value.json.return_value = expected_bundle
+    mock_build.return_value = expected_bundle
 
     result = process_global_stateofminds(dummy_workout_list)
 
@@ -60,4 +60,4 @@ def test_process_global_stateofminds_empty(mock_logger, mock_build):
     result = process_global_stateofminds([]) 
 
     mock_logger.error.assert_called_with("Fail to build bundle.")
-    assert result is None  
+    assert result is None
