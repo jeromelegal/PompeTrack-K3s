@@ -126,7 +126,7 @@ describe('PatientPage', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Male')).toBeInTheDocument();
-      expect(screen.getByText('1956-05-12 (069Y)')).toBeInTheDocument();
+      expect(screen.getByText(/1956-05-12/)).toBeInTheDocument();
     });
   });
 

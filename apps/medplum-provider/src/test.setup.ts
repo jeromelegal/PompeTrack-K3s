@@ -51,3 +51,4 @@ for (const filename of SEARCH_PARAMETER_BUNDLE_FILES) {
 
 Object.defineProperty(globalThis.window, 'sessionStorage', { value: new MemoryStorage() });
 window.config = { MEDPLUM_LOGO_URL: '' };
+Object.defineProperty(globalThis, 'config', { value: window.config, configurable: true });
