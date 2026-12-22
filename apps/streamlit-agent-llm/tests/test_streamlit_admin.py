@@ -140,7 +140,8 @@ def test_backend_client_uses_bearer_auth_and_configured_timeout(
 
 
 def test_read_json_response_returns_json_body():
-    response = httpx.Response(200, json={"status": "ok"})
+    request = httpx.Request("GET", "http://backend.local/health")
+    response = httpx.Response(200, json={"status": "ok"}, request=request)
 
     assert app.read_json_response(response) == {"status": "ok"}
 

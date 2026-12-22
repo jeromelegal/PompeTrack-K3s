@@ -26,6 +26,7 @@
     "@mantine/notifications": "8.3.18",
     "@mantine/spotlight": "8.3.18",
     "@medplum/core": "5.2.3",
+    "@medplum/definitions": "5.2.3",
     "@medplum/dosespot-react": "5.2.3",
     "@medplum/scriptsure-react": "5.2.3",
     "@medplum/eslint-config": "5.2.3",
