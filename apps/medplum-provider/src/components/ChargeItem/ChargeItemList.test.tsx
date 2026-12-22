@@ -254,6 +254,8 @@ describe('ChargeItemList', () => {
       { timeout: 3000 }
     );
 
+    await screen.findByText('Office Visit Level 4');
+
     // Select the CPT code option
     await act(async () => {
       fireEvent.keyDown(cptInput, { key: 'ArrowDown', code: 'ArrowDown' });

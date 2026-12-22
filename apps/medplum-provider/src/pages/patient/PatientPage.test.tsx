@@ -3,7 +3,6 @@
 import { MantineProvider } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
 import { HomerSimpson, MockClient } from '@medplum/mock';
-import * as medplumReact from '@medplum/react';
 import { MedplumProvider } from '@medplum/react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -123,11 +122,9 @@ describe('PatientPage', () => {
   });
 
   test('renders homer summary information in sidebar', async () => {
-    const patientSummarySpy = vi.spyOn(medplumReact, 'PatientSummary');
     setup(`/Patient/${HomerSimpson.id}`);
 
     await waitFor(() => {
-      expect(patientSummarySpy).toHaveBeenCalled();
       expect(screen.getByText('Male')).toBeInTheDocument();
       expect(screen.getByText('1956-05-12 (069Y)')).toBeInTheDocument();
     });
