@@ -9,6 +9,14 @@ import { SEARCH_PARAMETER_BUNDLE_FILES, readJson } from '@medplum/definitions';
 import type { Bundle, SearchParameter } from '@medplum/fhirtypes';
 import { vi } from 'vitest';
 
+vi.mock('@medplum/react', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@medplum/react')>();
+  return {
+    ...actual,
+    Logo: (() => null) as typeof actual.Logo,
+  };
+});
+
 const { getComputedStyle } = window;
 window.getComputedStyle = (elt) => getComputedStyle(elt);
 window.HTMLElement.prototype.scrollIntoView = () => {};
