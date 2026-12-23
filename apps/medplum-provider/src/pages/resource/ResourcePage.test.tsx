@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { MantineProvider } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
+import type { Practitioner } from '@medplum/fhirtypes';
 import { MockClient } from '@medplum/mock';
 import { ErrorBoundary, Loading, MedplumProvider } from '@medplum/react';
 import { Suspense } from 'react';
@@ -30,7 +31,14 @@ describe('ResourcePage', () => {
   }
 
   test('Details tab renders', async () => {
-    await setup('/Practitioner/123');
+    const medplum = new MockClient();
+    const practitioner = await medplum.createResource<Practitioner>({
+      resourceType: 'Practitioner',
+      name: [{ family: 'Smith', given: ['Alice'] }],
+      gender: 'female',
+    });
+
+    await setup(`/Practitioner/${practitioner.id}`, medplum);
     expect((await screen.findAllByText('Name'))[0]).toBeInTheDocument();
     expect(screen.getByText('Gender')).toBeInTheDocument();
   });
