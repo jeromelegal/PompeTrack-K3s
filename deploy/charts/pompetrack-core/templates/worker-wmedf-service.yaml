@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker-wmedf
+  labels:
+    app.kubernetes.io/name: worker-wmedf
+    app.kubernetes.io/part-of: pompetrack
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: worker-wmedf
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP

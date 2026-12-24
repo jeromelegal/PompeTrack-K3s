@@ -1,0 +1,575 @@
+{
+  "duration_seconds": 17835.0,
+  "record_count": 17835,
+  "record_bytes": 206,
+  "start_datetime": "2026-10-06T23:17:01",
+  "signals": {
+    "Airway Pressure": {
+      "samples": 178350,
+      "min": 0.0,
+      "median": 7.0,
+      "p95": 17.0,
+      "max": 21.6
+    },
+    "Patient Flow": {
+      "samples": 178350,
+      "min": -73.0,
+      "median": -1.5,
+      "p95": 29.400000000000006,
+      "max": 65.0
+    },
+    "Online Volume": {
+      "samples": 178350,
+      "min": 0.0,
+      "median": 48.1,
+      "p95": 420.2,
+      "max": 1129.4
+    },
+    "Breath Phase": {
+      "samples": 178350,
+      "min": 0.0,
+      "median": 1.0,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "Phase Trigger": {
+      "samples": 178350,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    },
+    "Leakage Flow": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 13.8,
+      "p95": 24.5,
+      "max": 36.6
+    },
+    "Part Inspiration": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 32.0,
+      "p95": 35.0,
+      "max": 70.0
+    },
+    "Frequency": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 16.0,
+      "p95": 16.0,
+      "max": 35.5
+    },
+    "Tidal Volume": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 305.4,
+      "p95": 572.9,
+      "max": 1152.3
+    },
+    "Minute Volume": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 4.9,
+      "p95": 9.2,
+      "max": 21.1
+    },
+    "Part Spont Insp.": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 2.0,
+      "p95": 9.0,
+      "max": 100.0
+    },
+    "Part Spont Exp.": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 1.0,
+      "p95": 4.0,
+      "max": 100.0
+    },
+    "SpO2 Value": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "Pulse Rate": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "SpO2 Sig. Qual.": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "AirtrapControl": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "Target Volume": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "LIAM": {
+      "samples": 17835,
+      "min": 1.0,
+      "median": 1.0,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "Patient Flow Dbg": {
+      "samples": 178350,
+      "min": -63.7,
+      "median": -1.2999999999999972,
+      "p95": 25.69999999999999,
+      "max": 56.80000000000001
+    },
+    "ARP Volume Dbg": {
+      "samples": 178350,
+      "min": -384.9000000000001,
+      "median": 490.0999999999999,
+      "p95": 1384.8000000000002,
+      "max": 1790.3000000000002
+    },
+    "P main 2 Dbg": {
+      "samples": 178350,
+      "min": 0.0,
+      "median": 7.2,
+      "p95": 17.6,
+      "max": 21.3
+    },
+    "P valve ctrl Dbg": {
+      "samples": 178350,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "P valve air Dbg": {
+      "samples": 178350,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "Trigger Level": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 3.0,
+      "p95": 3.0,
+      "max": 3.0
+    },
+    "Trigger Delay": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 17.0,
+      "p95": 49.0,
+      "max": 206.0
+    },
+    "RSBI": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 60.0,
+      "p95": 255.0,
+      "max": 255.0
+    },
+    "TotalLeakage": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 38.7,
+      "p95": 63.0,
+      "max": 74.2
+    },
+    "IPAPsoll": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 17.0,
+      "p95": 17.0,
+      "max": 17.0
+    },
+    "EPAPsoll": {
+      "samples": 17835,
+      "min": 0.0,
+      "median": 7.0,
+      "p95": 7.0,
+      "max": 7.0
+    }
+  },
+  "events": [
+    {
+      "event_id": "6",
+      "strength": "1",
+      "start_seconds": 359.0,
+      "end_seconds": 479.0,
+      "duration_seconds": 120.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-06T23:23:00.054000",
+      "end_timestamp": "2026-10-06T23:25:00.054000"
+    },
+    {
+      "event_id": "6",
+      "strength": "1",
+      "start_seconds": 1438.0,
+      "end_seconds": 1558.0,
+      "duration_seconds": 120.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-06T23:40:59.054000",
+      "end_timestamp": "2026-10-06T23:42:59.054000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 5806.0,
+      "end_seconds": 5816.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T00:53:47.054000",
+      "end_timestamp": "2026-10-07T00:53:57.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 5824.0,
+      "end_seconds": 5843.0,
+      "duration_seconds": 19.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T00:54:05.054000",
+      "end_timestamp": "2026-10-07T00:54:24.054000"
+    },
+    {
+      "event_id": "6",
+      "strength": "1",
+      "start_seconds": 7882.0,
+      "end_seconds": 8005.0,
+      "duration_seconds": 123.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T01:28:23.054000",
+      "end_timestamp": "2026-10-07T01:30:26.054000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 9474.0,
+      "end_seconds": 9484.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T01:54:55.054000",
+      "end_timestamp": "2026-10-07T01:55:05.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 10403.0,
+      "end_seconds": 10436.0,
+      "duration_seconds": 33.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:10:24.054000",
+      "end_timestamp": "2026-10-07T02:10:57.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 10470.0,
+      "end_seconds": 10483.0,
+      "duration_seconds": 13.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:11:31.054000",
+      "end_timestamp": "2026-10-07T02:11:44.054000"
+    },
+    {
+      "event_id": "141",
+      "strength": "0",
+      "start_seconds": 10782.0,
+      "end_seconds": 10793.0,
+      "duration_seconds": 11.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:16:43.054000",
+      "end_timestamp": "2026-10-07T02:16:54.054000"
+    },
+    {
+      "event_id": "141",
+      "strength": "0",
+      "start_seconds": 10929.0,
+      "end_seconds": 10940.0,
+      "duration_seconds": 11.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:19:10.054000",
+      "end_timestamp": "2026-10-07T02:19:21.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 10943.0,
+      "end_seconds": 10961.0,
+      "duration_seconds": 18.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:19:24.054000",
+      "end_timestamp": "2026-10-07T02:19:42.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 11041.0,
+      "end_seconds": 11084.0,
+      "duration_seconds": 43.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:21:02.054000",
+      "end_timestamp": "2026-10-07T02:21:45.054000"
+    },
+    {
+      "event_id": "141",
+      "strength": "0",
+      "start_seconds": 11123.0,
+      "end_seconds": 11269.0,
+      "duration_seconds": 146.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:22:24.054000",
+      "end_timestamp": "2026-10-07T02:24:50.054000"
+    },
+    {
+      "event_id": "141",
+      "strength": "0",
+      "start_seconds": 11301.0,
+      "end_seconds": 11730.0,
+      "duration_seconds": 429.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:25:22.054000",
+      "end_timestamp": "2026-10-07T02:32:31.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 13044.0,
+      "end_seconds": 13068.0,
+      "duration_seconds": 24.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:54:25.054000",
+      "end_timestamp": "2026-10-07T02:54:49.054000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 13071.0,
+      "end_seconds": 13081.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T02:54:52.054000",
+      "end_timestamp": "2026-10-07T02:55:02.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 13718.0,
+      "end_seconds": 13742.0,
+      "duration_seconds": 24.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:05:39.054000",
+      "end_timestamp": "2026-10-07T03:06:03.054000"
+    },
+    {
+      "event_id": "6",
+      "strength": "1",
+      "start_seconds": 14761.0,
+      "end_seconds": 14884.0,
+      "duration_seconds": 123.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:23:02.054000",
+      "end_timestamp": "2026-10-07T03:25:05.054000"
+    },
+    {
+      "event_id": "111",
+      "strength": "0",
+      "start_seconds": 14818.0,
+      "end_seconds": 14830.0,
+      "duration_seconds": 12.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:23:59.054000",
+      "end_timestamp": "2026-10-07T03:24:11.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 15356.0,
+      "end_seconds": 15391.0,
+      "duration_seconds": 35.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:32:57.054000",
+      "end_timestamp": "2026-10-07T03:33:32.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 15703.0,
+      "end_seconds": 15719.0,
+      "duration_seconds": 16.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:38:44.054000",
+      "end_timestamp": "2026-10-07T03:39:00.054000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 15777.0,
+      "end_seconds": 15787.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:39:58.054000",
+      "end_timestamp": "2026-10-07T03:40:08.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 16134.0,
+      "end_seconds": 16151.0,
+      "duration_seconds": 17.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:45:55.054000",
+      "end_timestamp": "2026-10-07T03:46:12.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 16172.0,
+      "end_seconds": 16197.0,
+      "duration_seconds": 25.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:46:33.054000",
+      "end_timestamp": "2026-10-07T03:46:58.054000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 16212.0,
+      "end_seconds": 16222.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:47:13.054000",
+      "end_timestamp": "2026-10-07T03:47:23.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 16272.0,
+      "end_seconds": 16312.0,
+      "duration_seconds": 40.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:48:13.054000",
+      "end_timestamp": "2026-10-07T03:48:53.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 16455.0,
+      "end_seconds": 16472.0,
+      "duration_seconds": 17.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:51:16.054000",
+      "end_timestamp": "2026-10-07T03:51:33.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 16512.0,
+      "end_seconds": 16525.0,
+      "duration_seconds": 13.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:52:13.054000",
+      "end_timestamp": "2026-10-07T03:52:26.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 16544.0,
+      "end_seconds": 16597.0,
+      "duration_seconds": 53.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:52:45.054000",
+      "end_timestamp": "2026-10-07T03:53:38.054000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 16611.0,
+      "end_seconds": 16621.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:53:52.054000",
+      "end_timestamp": "2026-10-07T03:54:02.054000"
+    },
+    {
+      "event_id": "6",
+      "strength": "1",
+      "start_seconds": 16727.0,
+      "end_seconds": 16850.0,
+      "duration_seconds": 123.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T03:55:48.054000",
+      "end_timestamp": "2026-10-07T03:57:51.054000"
+    },
+    {
+      "event_id": "111",
+      "strength": "0",
+      "start_seconds": 17080.0,
+      "end_seconds": 17095.0,
+      "duration_seconds": 15.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T04:01:41.054000",
+      "end_timestamp": "2026-10-07T04:01:56.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 17631.0,
+      "end_seconds": 17701.0,
+      "duration_seconds": 70.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T04:10:52.054000",
+      "end_timestamp": "2026-10-07T04:12:02.054000"
+    },
+    {
+      "event_id": "101",
+      "strength": "0",
+      "start_seconds": 17719.0,
+      "end_seconds": 17750.0,
+      "duration_seconds": 31.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-10-07T04:12:20.054000",
+      "end_timestamp": "2026-10-07T04:12:51.054000"
+    }
+  ],
+  "prismats_reference_2026_11_01": {
+    "duration_seconds": 6840,
+    "epap_median_cmH2O": 7,
+    "ipap_median_cmH2O": 17,
+    "respiratory_rate_median_bpm": 16,
+    "tidal_volume_median_ml": 350,
+    "minute_ventilation_median_l_min": 6,
+    "controlled_cycles_percent": 97,
+    "ahi_per_hour": 1,
+    "unintentional_leak_median_l_min": 25,
+    "unintentional_leak_p95_l_min": 35,
+    "ti_median_seconds": 1.2,
+    "ti_t_median_percent": 31
+  },
+  "comparison": {
+    "epap_median_matches": true,
+    "ipap_median_matches": true,
+    "frequency_median_matches": true,
+    "tidal_volume_approx_matches": false,
+    "minute_volume_approx_matches": false,
+    "leak_median_matches": false
+  }
+}

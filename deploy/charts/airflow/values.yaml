@@ -101,6 +101,8 @@ airflow:
       value: http://ingestion.pompetrack-core.svc.cluster.local
     - name: AIRFLOW_CONN_WORKER_FHIR
       value: http://worker-fhir.pompetrack-core.svc.cluster.local
+    - name: AIRFLOW_CONN_WORKER_WMEDF_FHIR
+      value: http://worker-wmedf-fhir.pompetrack-core.svc.cluster.local:8000
     - name: AIRFLOW_CONN_WORKER_SQLITE
       value: http://worker-sqlite.pompetrack-core.svc.cluster.local
 

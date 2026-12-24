@@ -1,0 +1,75 @@
+// Recovered from the FileDescriptorProto embedded in the vendor-supplied
+// MCC.P32StatisticReader.dll (prismaTS DCM 6.3.0 binary set).
+// The descriptor had no explicit syntax declaration; proto2 is the default.
+// Field names, numbers, types and labels are descriptor-derived. Histogram
+// bin coordinates and display units are NOT defined by this schema.
+syntax = "proto2";
+
+package statisticFileFormat;
+
+message StatisticInfobox {
+  required string Parameter = 1;
+  required string DeviceType = 2;
+  required string Version = 3;
+}
+
+message StatisticsPerProgram {
+  repeated uint32 minuteVolume = 1;
+  repeated uint32 breathingFrequency = 2;
+  repeated uint32 inspirationTime = 3;
+  repeated uint32 leakage = 4;
+  repeated uint32 epap = 5;
+  repeated uint32 ipap = 6;
+  optional uint32 totalBreathCount = 7;
+  optional uint32 mandatoryBreathCount = 8;
+  repeated uint32 tidalVolume = 9;
+  repeated uint32 inspirationTimeRelative = 10;
+  repeated uint32 spO2 = 11;
+  optional uint32 durationLeakageHigh = 12;
+  repeated uint32 heartRate = 13;
+  optional uint32 durationSoftStart = 14;
+  optional uint32 durationSoftStop = 15;
+  optional uint32 airTrapBreathCount = 16;
+  repeated uint32 exspirationTime = 17;
+  repeated uint32 mandatoryBreathingFrequency = 18;
+  optional EventStatistics eventStatistics = 19;
+  optional uint32 tiMinInspirationCount = 20;
+  optional uint32 tiMaxInspirationCount = 21;
+  optional uint32 timedExspirationCount = 22;
+  optional uint32 spontanExspirationCount = 23;
+  optional uint32 ineffectiveEffortCount = 24;
+  optional uint32 shortTriggerDelayCount = 25;
+  optional uint32 durationArtefact = 26;
+  repeated uint32 rsbi = 27;
+  optional uint32 durationMaskOff = 28;
+}
+
+message EventStatistics {
+  optional uint32 apneaObtructive = 1;
+  optional uint32 apneaUnclassifiedLeak = 2;
+  optional uint32 apneaUnclassifiedPressure = 3;
+  optional uint32 hypopneaObstructive = 4;
+  optional uint32 hypopneaCentral = 5;
+  optional uint32 hypopneaUnclassifiedLeak = 6;
+  optional uint32 earlyCyclings = 7;
+  optional uint32 leakageEnd = 8;
+}
+
+message StatisticExchange {
+  required uint32 startDateTime = 1;
+  required uint32 therapyCommonDuration = 2;
+  required uint32 therapyWithHumidifierDuration = 3;
+  repeated uint32 therapyDurationInProgram = 4;
+  repeated uint32 therapyDurationInMode = 5;
+  repeated uint32 therapyDurationWithHumidifierInProgram = 6;
+  repeated uint32 therapyDurationWithHumidifierInMode = 7;
+  repeated StatisticsPerProgram programStatistics = 8;
+}
+
+message StatisticFile {
+  required string version = 1;
+  repeated StatisticExchange statisticExchange = 2;
+  optional StatisticInfobox statisticInfobox = 3;
+  optional uint32 blowerUsingTime = 4;
+  optional uint32 deviceUsingTime = 5;
+}

@@ -1,0 +1,12 @@
+# WMEDF archives and extracted files are protected health data.
+zip/
+temp/
+**/temp/
+**/*.wmedf
+**/*.zip
+.env
+.env.*
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/

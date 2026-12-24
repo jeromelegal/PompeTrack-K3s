@@ -1,0 +1,305 @@
+{
+  "duration_seconds": 6854.0,
+  "record_count": 6854,
+  "record_bytes": 206,
+  "start_datetime": "2026-11-02T00:18:10",
+  "signals": {
+    "Airway Pressure": {
+      "samples": 68540,
+      "min": 0.0,
+      "median": 7.0,
+      "p95": 17.0,
+      "max": 23.8
+    },
+    "Patient Flow": {
+      "samples": 68540,
+      "min": -74.7,
+      "median": -0.9000000000000057,
+      "p95": 32.19999999999999,
+      "max": 189.0
+    },
+    "Online Volume": {
+      "samples": 68540,
+      "min": 0.0,
+      "median": 60.9,
+      "p95": 447.8,
+      "max": 2110.8
+    },
+    "Breath Phase": {
+      "samples": 68540,
+      "min": 0.0,
+      "median": 1.0,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "Phase Trigger": {
+      "samples": 68540,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    },
+    "Leakage Flow": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 17.2,
+      "p95": 33.3,
+      "max": 40.4
+    },
+    "Part Inspiration": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 32.0,
+      "p95": 32.0,
+      "max": 71.0
+    },
+    "Frequency": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 16.0,
+      "p95": 16.0,
+      "max": 44.0
+    },
+    "Tidal Volume": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 352.65,
+      "p95": 643.9799999999996,
+      "max": 1357.5
+    },
+    "Minute Volume": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 5.6,
+      "p95": 10.4,
+      "max": 26.2
+    },
+    "Part Spont Insp.": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 3.0,
+      "p95": 19.0,
+      "max": 100.0
+    },
+    "Part Spont Exp.": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 1.0,
+      "max": 2.0
+    },
+    "SpO2 Value": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "Pulse Rate": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "SpO2 Sig. Qual.": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "AirtrapControl": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "Target Volume": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "LIAM": {
+      "samples": 6854,
+      "min": 1.0,
+      "median": 1.0,
+      "p95": 1.0,
+      "max": 1.0
+    },
+    "Patient Flow Dbg": {
+      "samples": 68540,
+      "min": -66.5,
+      "median": -0.7999999999999972,
+      "p95": 28.69999999999999,
+      "max": 168.3
+    },
+    "ARP Volume Dbg": {
+      "samples": 68540,
+      "min": -453.5999999999999,
+      "median": 508.9000000000001,
+      "p95": 1510.6999999999998,
+      "max": 1651.3000000000002
+    },
+    "P main 2 Dbg": {
+      "samples": 68540,
+      "min": 0.0,
+      "median": 7.2,
+      "p95": 17.7,
+      "max": 26.5
+    },
+    "P valve ctrl Dbg": {
+      "samples": 68540,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "P valve air Dbg": {
+      "samples": 68540,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "Trigger Level": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 3.0,
+      "p95": 3.0,
+      "max": 3.0
+    },
+    "Trigger Delay": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 13.0,
+      "p95": 37.0,
+      "max": 206.0
+    },
+    "RSBI": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 51.0,
+      "p95": 63.0,
+      "max": 255.0
+    },
+    "TotalLeakage": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 43.0,
+      "p95": 72.8,
+      "max": 81.0
+    },
+    "IPAPsoll": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 17.0,
+      "p95": 17.0,
+      "max": 17.0
+    },
+    "EPAPsoll": {
+      "samples": 6854,
+      "min": 0.0,
+      "median": 7.0,
+      "p95": 7.0,
+      "max": 7.0
+    }
+  },
+  "events": [
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 215.0,
+      "end_seconds": 225.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-11-02T00:21:45.866000",
+      "end_timestamp": "2026-11-02T00:21:55.866000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 2501.0,
+      "end_seconds": 2511.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-11-02T00:59:51.866000",
+      "end_timestamp": "2026-11-02T01:00:01.866000"
+    },
+    {
+      "event_id": "330",
+      "strength": "0",
+      "start_seconds": 6453.0,
+      "end_seconds": 6463.0,
+      "duration_seconds": 10.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-11-02T02:05:43.866000",
+      "end_timestamp": "2026-11-02T02:05:53.866000"
+    },
+    {
+      "event_id": "111",
+      "strength": "0",
+      "start_seconds": 6500.0,
+      "end_seconds": 6512.0,
+      "duration_seconds": 12.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-11-02T02:06:30.866000",
+      "end_timestamp": "2026-11-02T02:06:42.866000"
+    },
+    {
+      "event_id": "6",
+      "strength": "1",
+      "start_seconds": 6532.0,
+      "end_seconds": 6655.0,
+      "duration_seconds": 123.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-11-02T02:07:02.866000",
+      "end_timestamp": "2026-11-02T02:09:05.866000"
+    },
+    {
+      "event_id": "112",
+      "strength": "0",
+      "start_seconds": 6603.0,
+      "end_seconds": 6624.0,
+      "duration_seconds": 21.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-11-02T02:08:13.866000",
+      "end_timestamp": "2026-11-02T02:08:34.866000"
+    },
+    {
+      "event_id": "6",
+      "strength": "1",
+      "start_seconds": 6656.0,
+      "end_seconds": 6778.0,
+      "duration_seconds": 122.0,
+      "pairing_status": "paired",
+      "start_timestamp": "2026-11-02T02:09:06.866000",
+      "end_timestamp": "2026-11-02T02:11:08.866000"
+    }
+  ],
+  "prismats_reference_2026_11_01": {
+    "duration_seconds": 6840,
+    "epap_median_cmH2O": 7,
+    "ipap_median_cmH2O": 17,
+    "respiratory_rate_median_bpm": 16,
+    "tidal_volume_median_ml": 350,
+    "minute_ventilation_median_l_min": 6,
+    "controlled_cycles_percent": 97,
+    "ahi_per_hour": 1,
+    "unintentional_leak_median_l_min": 25,
+    "unintentional_leak_p95_l_min": 35,
+    "ti_median_seconds": 1.2,
+    "ti_t_median_percent": 31
+  },
+  "comparison": {
+    "epap_median_matches": true,
+    "ipap_median_matches": true,
+    "frequency_median_matches": true,
+    "tidal_volume_approx_matches": true,
+    "minute_volume_approx_matches": true,
+    "leak_median_matches": false
+  }
+}

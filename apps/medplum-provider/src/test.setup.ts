@@ -9,6 +9,14 @@ import { SEARCH_PARAMETER_BUNDLE_FILES, readJson } from '@medplum/definitions';
 import type { Bundle, SearchParameter } from '@medplum/fhirtypes';
 import { vi } from 'vitest';
 
+vi.mock('@medplum/react', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@medplum/react')>();
+  return {
+    ...actual,
+    Logo: (() => null) as typeof actual.Logo,
+  };
+});
+
 const { getComputedStyle } = window;
 window.getComputedStyle = (elt) => getComputedStyle(elt);
 window.HTMLElement.prototype.scrollIntoView = () => {};
@@ -50,3 +58,5 @@ for (const filename of SEARCH_PARAMETER_BUNDLE_FILES) {
 }
 
 Object.defineProperty(globalThis.window, 'sessionStorage', { value: new MemoryStorage() });
+window.config = { MEDPLUM_LOGO_URL: '' };
+Object.defineProperty(globalThis, 'config', { value: window.config, configurable: true });

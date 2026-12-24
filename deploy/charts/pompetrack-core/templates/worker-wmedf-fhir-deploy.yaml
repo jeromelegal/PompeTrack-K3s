@@ -1,0 +1,148 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-wmedf-fhir
+  namespace: pompetrack-core
+  labels:
+    app: worker-wmedf-fhir
+    app.kubernetes.io/part-of: pompetrack
+    app.kubernetes.io/component: fhir-ingestion
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: worker-wmedf-fhir
+  template:
+    metadata:
+      labels:
+        app: worker-wmedf-fhir
+        app.kubernetes.io/part-of: pompetrack
+        app.kubernetes.io/component: fhir-ingestion
+      annotations:
+        sidecar.istio.io/inject: "true"
+    spec:
+      serviceAccountName: worker-wmedf-fhir
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: gitlab-regcred
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: registry.phylcero.fr/garth/pompetrack/worker-wmedf-fhir:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: WMEDF_TEMP_DIR
+              value: /tmp/wmedf-fhir
+            - name: MEDPLUM_BASE_URL
+              value: "http://medplum-mesh.medplum.svc.cluster.local:8103"
+            - name: MEDPLUM_TOKEN_ENDPOINT
+              value: "http://medplum-mesh.medplum.svc.cluster.local:8103/oauth2/token"
+            - name: MEDPLUM_SCOPE
+              value: "system/CapabilityStatement.r system/Patient.r system/Device.crs system/DocumentReference.crs system/DeviceUseStatement.crs system/Observation.crs system/CodeSystem.crs system/Provenance.crs"
+            - name: FHIR_BASE
+              value: "http://medplum-mesh.medplum.svc.cluster.local:8103/fhir/R4"
+            - name: BASE_URL_MINIO_API
+              value: "http://ingestion"
+            - name: WMEDF_DECODER_URL
+              value: "http://worker-wmedf.pompetrack-core.svc.cluster.local:8000/v1/decode"
+            - name: WMEDF_BUCKET_RAW
+              value: raw-wmedf
+            - name: WMEDF_BUCKET_PROCESSED
+              value: processed-fhir
+            - name: TOKEN_AUDIENCE_AIRFLOW_FILE
+              value: /var/run/secrets/medplum-audiences/TOKEN_AUDIENCE_AIRFLOW
+          envFrom:
+            - configMapRef:
+                name: medplum-ids
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+              ephemeral-storage: 1Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+              ephemeral-storage: 3Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop:
+                - ALL
+          startupProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 18
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: medplum-creds
+              mountPath: /var/run/secrets
+              readOnly: true
+            - name: medplum-client-ids
+              mountPath: /var/run/secrets/medplum-audiences
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 3Gi
+        - name: medplum-creds
+          secret:
+            secretName: worker-wmedf-fhir-medplum-client
+            defaultMode: 0400
+            items:
+              - key: MEDPLUM_CLIENT_ID
+                path: MEDPLUM_CLIENT_ID
+              - key: MEDPLUM_CLIENT_SECRET
+                path: MEDPLUM_CLIENT_SECRET
+        - name: medplum-client-ids
+          secret:
+            secretName: medplum-client-ids
+            defaultMode: 0400
+            items:
+              - key: TOKEN_AUDIENCE_AIRFLOW
+                path: TOKEN_AUDIENCE_AIRFLOW

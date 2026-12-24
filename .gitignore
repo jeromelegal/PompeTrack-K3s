@@ -227,3 +227,9 @@ deploy/secrets/pg-backups/*
 
 
 
+
+
+
+# WMEDF examples and extracted device exports contain sensitive health data.
+apps/worker-wmedf-fhir/temp/
+apps/worker-wmedf-fhir/zip/

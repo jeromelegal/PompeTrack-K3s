@@ -152,10 +152,10 @@ describe('MedicationsPage', () => {
 
   test('New button navigates to new resource page', async () => {
     await setup(`/Patient/${HomerSimpson.id}/MedicationRequest`);
-    expect(await screen.findByText('New...')).toBeInTheDocument();
+    const newButton = await screen.findByRole('button', { name: /new/i });
 
     await act(async () => {
-      fireEvent.click(screen.getByText('New...'));
+      fireEvent.click(newButton);
     });
 
     await waitFor(() => {

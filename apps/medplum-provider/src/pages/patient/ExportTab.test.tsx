@@ -4,19 +4,27 @@ import { MantineProvider } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
 import { HomerSimpson, MockClient } from '@medplum/mock';
 import * as medplumReact from '@medplum/react';
-import { render, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { ExportTab } from './ExportTab';
 
+vi.mock('@medplum/react', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@medplum/react')>();
+  return {
+    ...actual,
+    PatientExportForm: ({ patient }: { patient: { reference?: string } }) => (
+      <div data-testid="patient-export-form">{patient.reference}</div>
+    ),
+  };
+});
+
 describe('ExportTab', () => {
   let medplum: MockClient;
-  let patientExportFormSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(async () => {
     medplum = new MockClient();
     vi.clearAllMocks();
-    patientExportFormSpy = vi.spyOn(medplumReact, 'PatientExportForm');
   });
 
   const setup = (url: string): ReturnType<typeof render> => {
@@ -34,24 +42,13 @@ describe('ExportTab', () => {
     );
   };
 
-  test('Renders PatientExportForm', async () => {
+  test('Renders PatientExportForm', () => {
     setup(`/Patient/${HomerSimpson.id}/export`);
-
-    await waitFor(() => {
-      expect(patientExportFormSpy).toHaveBeenCalled();
-    });
+    expect(screen.getByTestId('patient-export-form')).toBeInTheDocument();
   });
 
-  test('Passes correct patient reference to PatientExportForm', async () => {
+  test('Passes correct patient reference to PatientExportForm', () => {
     setup(`/Patient/${HomerSimpson.id}/export`);
-
-    await waitFor(() => {
-      expect(patientExportFormSpy).toHaveBeenCalledWith(
-        expect.objectContaining({
-          patient: { reference: `Patient/${HomerSimpson.id}` },
-        }),
-        undefined
-      );
-    });
+    expect(screen.getByTestId('patient-export-form')).toHaveTextContent(`Patient/${HomerSimpson.id}`);
   });
 });

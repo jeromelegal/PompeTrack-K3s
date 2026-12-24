@@ -217,7 +217,8 @@ class CreatePreFHIR:
     @staticmethod
     def _load_metadata(metadata_file) -> Dict[str, Any]:
         # metadata_file = f"meta_{payload.get('name')}.json"
-        with open(os.path.join("/app", METADATA_PATH, metadata_file), "r", encoding="utf-8") as f:
+        path = Path(__file__).resolve().parent.parent / METADATA_PATH / metadata_file
+        with path.open("r", encoding="utf-8") as f:
             return json.load(f)
     
     def _retrieve_name(self, payload: Dict[str, Any]) -> str:
@@ -232,7 +233,8 @@ class CreatePreFHIR:
         """ Retrieve template file name in *metadata* and open it """
         template_file = metadata["template"]
         # template_path = TEMPLATE_PATH + template_file
-        with open(os.path.join("/app", TEMPLATE_PATH, template_file), "r", encoding="utf-8") as f:
+        path = Path(__file__).resolve().parent.parent / TEMPLATE_PATH / template_file
+        with path.open("r", encoding="utf-8") as f:
             return json.load(f)
 
     def _load_constants(self, metadata: Dict[str, Any]) -> Dict[str, Any]:

@@ -106,6 +106,48 @@ def require_scopes(required: List[str]) -> Callable:
 
     return _dep
 
+
+def require_scopes_any(allowed: List[str]) -> Callable:
+    """Require at least one scope from a set of alternatives."""
+    def _dep(
+        creds: HTTPAuthorizationCredentials = Depends(bearer),
+    ) -> Dict[str, Any]:
+        if creds is None or creds.scheme.lower() != "bearer":
+            raise HTTPException(status_code=401, detail="Missing Bearer token")
+
+        try:
+            payload = verify_token(creds.credentials)
+        except jwt.ExpiredSignatureError:
+            raise HTTPException(status_code=401, detail="Token expired")
+        except jwt.InvalidIssuerError:
+            raise HTTPException(status_code=401, detail="Invalid token issuer")
+        except jwt.InvalidAudienceError:
+            raise HTTPException(status_code=401, detail="Invalid token audience")
+        except (jwt.PyJWTError, ValueError, RuntimeError) as exc:
+            logger.warning("Token verification failed: %s", exc)
+            raise HTTPException(status_code=401, detail="Invalid token")
+        except InsufficientScopeError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+
+        token_scopes = set(_extract_scopes(payload))
+        if not token_scopes.intersection(allowed):
+            logger.warning(
+                "Missing alternative scopes: allowed=%s granted=%s device=%s",
+                allowed,
+                sorted(token_scopes),
+                _extract_caller(payload),
+            )
+            raise HTTPException(status_code=403, detail=f"Requires one of scopes: {allowed}")
+
+        return {
+            "device": _extract_caller(payload),
+            "scopes": sorted(token_scopes),
+            "sub": payload.get("sub"),
+            "payload": payload,
+        }
+
+    return _dep
+
 # Function require_scopes_light for specific devices
 def require_scopes_light(required: List[str]) -> Callable:
     """
