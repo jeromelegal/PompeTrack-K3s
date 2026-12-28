@@ -1,6 +1,6 @@
 global:
-  medplumVersion: "5.2.3"
-  medplumProviderVersion: "5.2.3"
+  medplumVersion: "5.3.1"
+  medplumProviderVersion: "5.3.1"
   medplumProviderImageTag: "latest"
   cloudProvider: ""
 
@@ -12,7 +12,7 @@ medplum:
     replicaCount: 1
     image:
       repository: medplum/medplum-server
-      tag: "5.2.3"
+      tag: "5.3.1"
 
     resources:
       requests:
