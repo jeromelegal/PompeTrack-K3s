@@ -223,7 +223,7 @@ deploy/secrets/pg-backups/*
 *.zip
 *.xml
 *.proto
-
+*.RRF
 
 
 
