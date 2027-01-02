@@ -1,6 +1,16 @@
 minio:
   mode: standalone
 
+  # MinIO's public mc images are not pullable in this cluster. Build and publish
+  # apps/minio-mc through GitLab CI; the same image is used by minio-init below.
+  mcImage:
+    repository: registry.phylcero.fr/garth/pompetrack/minio-mc
+    tag: latest
+    pullPolicy: Always
+
+  imagePullSecrets:
+    - name: gitlab-regcred
+
   airflowLogsRetentionDays: 7
 
   existingSecret: minio-root

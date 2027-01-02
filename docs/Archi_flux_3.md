@@ -5,6 +5,13 @@ Ce fichier montre la couche mesh: injection sidecar, mTLS, exceptions `PERMISSIV
 Les NetworkPolicies restent la couche L3/L4; Istio ajoute une couche identite/service-account et politique applicative.
 
 ## Vue Mesh
+# Architecture Flux 3 - Istio mTLS Et AuthorizationPolicy
+
+Ce fichier montre la couche mesh: injection sidecar, mTLS, exceptions `PERMISSIVE`, `DestinationRule` et `AuthorizationPolicy`.
+
+Les NetworkPolicies restent la couche L3/L4; Istio ajoute une couche identite/service-account et politique applicative.
+
+## Vue Mesh
 
 ```mermaid
 flowchart TB
@@ -24,6 +31,7 @@ flowchart TB
     core_strict["PeerAuthentication namespace\nSTRICT"]
     ingestion["ingestion\nPERMISSIVE pour route Traefik"]
     streamlit["streamlit\nPERMISSIVE UI"]
+    mental_health["mental-health\nPeerAuthentication permissive ciblée"]
     minio["MinIO\n9000 STRICT + AuthZ\n9001 PERMISSIVE console"]
     workers["workers\nworker-fhir / worker-sqlite / worker-stream"]
   end
@@ -59,6 +67,7 @@ flowchart TB
   traefik --> med_api
   traefik --> med_provider
   traefik --> streamlit
+  traefik --> mental_health
   traefik --> ingestion
   traefik --> minio
   traefik --> airflow_ui
@@ -78,6 +87,7 @@ flowchart TB
   workers --> minio
   streamlit --> workers
   backend --> med_api
+  mental_health -->|"analyse"| backend
   openwebui --> backend
   openwebui --> mcpo
   telegram --> backend
@@ -115,6 +125,7 @@ flowchart TB
   app["medplum-app"]
   provider["medplum-provider"]
   worker_fhir["pompetrack-core/worker-fhir"]
+  mental_health["pompetrack-core/mental-health"]
   worker_stream["pompetrack-core/worker-stream"]
   worker_sqlite["pompetrack-core/worker-sqlite"]
   ingestion["pompetrack-core/ingestion"]
@@ -127,6 +138,7 @@ flowchart TB
   worker_stream -->|"allow worker-stream"| api
   worker_sqlite -->|"allow worker-sqlite"| api
   ingestion -->|"allow ingestion"| api
+  mental_health -->|"allow mental-health"| api
   airflow -->|"allow airflow"| api
   agent -->|"allow agent"| api
 ```

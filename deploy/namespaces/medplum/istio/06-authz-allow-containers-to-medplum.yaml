@@ -13,6 +13,7 @@ spec:
     - source:
         principals:
         - cluster.local/ns/pompetrack-core/sa/worker-fhir
+        - cluster.local/ns/pompetrack-core/sa/worker-wmedf-fhir
         - cluster.local/ns/pompetrack-core/sa/worker-stream
         - cluster.local/ns/pompetrack-core/sa/worker-sqlite
         - cluster.local/ns/pompetrack-core/sa/ingestion

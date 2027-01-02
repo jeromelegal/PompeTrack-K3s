@@ -13,9 +13,12 @@ spec:
     spec:
       restartPolicy: OnFailure
       serviceAccountName: minio-init
+      imagePullSecrets:
+        - name: gitlab-regcred
       containers:
         - name: mc
-          image: minio/mc:RELEASE.2025-08-13T08-35-41Z-cpuv1
+          image: registry.phylcero.fr/garth/pompetrack/minio-mc:latest
+          imagePullPolicy: Always
           env:
             - name: MINIO_ENDPOINT
               value: "http://pompetrack-core-minio:9000"
@@ -124,6 +127,7 @@ spec:
               mc mb --ignore-existing local/raw-manual
               mc mb --ignore-existing local/raw-spirometer
               mc mb --ignore-existing local/raw-db-spirometer
+              mc mb --ignore-existing local/raw-diary
               mc mb --ignore-existing local/processed-fhir
               mc mb --ignore-existing local/processed-db
               mc mb --ignore-existing local/blood-test
@@ -132,6 +136,9 @@ spec:
               mc mb --ignore-existing local/fhir-logs
               mc mb --ignore-existing local/medplum-storage
               mc mb --ignore-existing local/raw-medication
+              mc mb --ignore-existing local/raw-mental-health
+              mc mb --ignore-existing local/raw-wmedf
+              mc mb --ignore-existing local/raw-vni
 
               echo "==> Enable versioning on selected buckets (ignore errors if already enabled)"
               mc version enable local/pg-backups || true
@@ -243,13 +250,17 @@ spec:
                       "arn:aws:s3:::raw-manual",
                       "arn:aws:s3:::raw-spirometer",
                       "arn:aws:s3:::raw-db-spirometer",
+                      "arn:aws:s3:::raw-diary",
                       "arn:aws:s3:::processed-fhir",
                       "arn:aws:s3:::processed-db",
                       "arn:aws:s3:::blood-test",
                       "arn:aws:s3:::reports",
                       "arn:aws:s3:::raw-strength",
                       "arn:aws:s3:::fhir-logs",
-                      "arn:aws:s3:::raw-medication"
+                      "arn:aws:s3:::raw-medication",
+                      "arn:aws:s3:::raw-mental-health",
+                      "arn:aws:s3:::raw-wmedf",
+                      "arn:aws:s3:::raw-vni"
                     ]
                   },
                   {
@@ -264,13 +275,17 @@ spec:
                       "arn:aws:s3:::raw-manual/*",
                       "arn:aws:s3:::raw-spirometer/*",
                       "arn:aws:s3:::raw-db-spirometer/*",
+                      "arn:aws:s3:::raw-diary/*",
                       "arn:aws:s3:::processed-fhir/*",
                       "arn:aws:s3:::processed-db/*",
                       "arn:aws:s3:::blood-test/*",
                       "arn:aws:s3:::reports/*",
                       "arn:aws:s3:::raw-strength/*",
                       "arn:aws:s3:::fhir-logs/*",
-                      "arn:aws:s3:::raw-medication/*"
+                      "arn:aws:s3:::raw-medication/*",
+                      "arn:aws:s3:::raw-mental-health/*",
+                      "arn:aws:s3:::raw-wmedf/*",
+                      "arn:aws:s3:::raw-vni/*"
                     ]
                   }
                 ]

@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-worker-wmedf-fhir-ingress-from-airflow
+  namespace: pompetrack-core
+spec:
+  podSelector:
+    matchLabels:
+      app: worker-wmedf-fhir
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: airflow
+      ports:
+        - protocol: TCP
+          port: 8000

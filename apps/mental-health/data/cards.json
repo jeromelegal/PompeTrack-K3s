@@ -1,0 +1,592 @@
+[
+  {
+    "id": 1,
+    "title": "besoin de tendresse",
+    "related": [
+      "affection",
+      "douceur"
+    ],
+    "image": "assets/cards/01.png",
+    "pdf": "cartes/1-tendresse.pdf"
+  },
+  {
+    "id": 2,
+    "title": "besoin d’oser",
+    "related": [
+      "entreprendre",
+      "franchir"
+    ],
+    "image": "assets/cards/02.png",
+    "pdf": "cartes/2-oser.pdf"
+  },
+  {
+    "id": 3,
+    "title": "besoin d’espoir",
+    "related": [
+      "ouvertures",
+      "perspectives"
+    ],
+    "image": "assets/cards/03.png",
+    "pdf": "cartes/3-espoir.pdf"
+  },
+  {
+    "id": 4,
+    "title": "besoin d’intégration",
+    "related": [
+      "appartenance",
+      "inclusion"
+    ],
+    "image": "assets/cards/04.png",
+    "pdf": "cartes/4-integration.pdf"
+  },
+  {
+    "id": 5,
+    "title": "besoin d’enthousiasme",
+    "related": [
+      "émerveillement",
+      "euphorie"
+    ],
+    "image": "assets/cards/05.png",
+    "pdf": "cartes/5-enthousiasme.pdf"
+  },
+  {
+    "id": 6,
+    "title": "besoin d’ancrage",
+    "related": [
+      "enracinement",
+      "fondations"
+    ],
+    "image": "assets/cards/06.png",
+    "pdf": "cartes/6-ancrage.pdf"
+  },
+  {
+    "id": 7,
+    "title": "besoin de créer",
+    "related": [
+      "fabriquer",
+      "réaliser"
+    ],
+    "image": "assets/cards/07.png",
+    "pdf": "cartes/7-creer.pdf"
+  },
+  {
+    "id": 8,
+    "title": "besoin d’harmonie",
+    "related": [
+      "confort",
+      "fluidité"
+    ],
+    "image": "assets/cards/08.png",
+    "pdf": "cartes/8-harmonie.pdf"
+  },
+  {
+    "id": 9,
+    "title": "besoin de bienveillance",
+    "related": [
+      "compassion",
+      "protection"
+    ],
+    "image": "assets/cards/09.png",
+    "pdf": "cartes/9-bienveillance.pdf"
+  },
+  {
+    "id": 10,
+    "title": "besoin de cadre",
+    "related": [
+      "adhésion",
+      "engagement"
+    ],
+    "image": "assets/cards/10.png",
+    "pdf": "cartes/10-cadre.pdf"
+  },
+  {
+    "id": 11,
+    "title": "besoin de chaleur",
+    "related": [
+      "contact",
+      "proximité"
+    ],
+    "image": "assets/cards/11.png",
+    "pdf": "cartes/11-chaleur.pdf"
+  },
+  {
+    "id": 12,
+    "title": "besoin de célébrer",
+    "related": [
+      "fête",
+      "réjouissances"
+    ],
+    "image": "assets/cards/12.png",
+    "pdf": "cartes/12-celebrer.pdf"
+  },
+  {
+    "id": 13,
+    "title": "besoin de renaître",
+    "related": [
+      "éclosion",
+      "renouvellement"
+    ],
+    "image": "assets/cards/13.png",
+    "pdf": "cartes/13-renaitre.pdf"
+  },
+  {
+    "id": 14,
+    "title": "besoin de choisir",
+    "related": [
+      "décider",
+      "résoudre"
+    ],
+    "image": "assets/cards/14.png",
+    "pdf": "cartes/14-choisir.pdf"
+  },
+  {
+    "id": 15,
+    "title": "besoin de cohérence",
+    "related": [
+      "cohésion",
+      "unité"
+    ],
+    "image": "assets/cards/15.png",
+    "pdf": "cartes/15-coherence.pdf"
+  },
+  {
+    "id": 16,
+    "title": "besoin d’échanges",
+    "related": [
+      "partage",
+      "réseau"
+    ],
+    "image": "assets/cards/16.png",
+    "pdf": "cartes/16-echanges.pdf"
+  },
+  {
+    "id": 17,
+    "title": "besoin de complicité",
+    "related": [
+      "communion",
+      "connivence"
+    ],
+    "image": "assets/cards/17.png",
+    "pdf": "cartes/17-complicite.pdf"
+  },
+  {
+    "id": 18,
+    "title": "besoin de comprendre",
+    "related": [
+      "clarifier",
+      "dénouer"
+    ],
+    "image": "assets/cards/18.png",
+    "pdf": "cartes/18-comprendre.pdf"
+  },
+  {
+    "id": 19,
+    "title": "besoin de piloter",
+    "related": [
+      "conduire",
+      "encadrer"
+    ],
+    "image": "assets/cards/19.png",
+    "pdf": "cartes/19-piloter.pdf"
+  },
+  {
+    "id": 20,
+    "title": "besoin de confrontation",
+    "related": [
+      "affronter",
+      "contredire"
+    ],
+    "image": "assets/cards/20.png",
+    "pdf": "cartes/20-confrontation.pdf"
+  },
+  {
+    "id": 21,
+    "title": "besoin d’accompagnement",
+    "related": [
+      "apprentissage",
+      "initiation"
+    ],
+    "image": "assets/cards/21.png",
+    "pdf": "cartes/21-accompagnement.pdf"
+  },
+  {
+    "id": 22,
+    "title": "besoin de consolation",
+    "related": [
+      "empathie",
+      "réconfort"
+    ],
+    "image": "assets/cards/22.png",
+    "pdf": "cartes/22-consolation.pdf"
+  },
+  {
+    "id": 23,
+    "title": "besoin de défoulement",
+    "related": [
+      "éliminer",
+      "évacuer"
+    ],
+    "image": "assets/cards/23.png",
+    "pdf": "cartes/23-defoulement.pdf"
+  },
+  {
+    "id": 24,
+    "title": "besoin d’explorer",
+    "related": [
+      "découvrir",
+      "voyager"
+    ],
+    "image": "assets/cards/24.png",
+    "pdf": "cartes/24-explorer.pdf"
+  },
+  {
+    "id": 25,
+    "title": "besoin de défi",
+    "related": [
+      "compétition",
+      "dépassement"
+    ],
+    "image": "assets/cards/25.png",
+    "pdf": "cartes/25-defi.pdf"
+  },
+  {
+    "id": 26,
+    "title": "besoin de respirer",
+    "related": [
+      "espace",
+      "lumière"
+    ],
+    "image": "assets/cards/26.png",
+    "pdf": "cartes/26-respirer.pdf"
+  },
+  {
+    "id": 27,
+    "title": "besoin de parler",
+    "related": [
+      "raconter",
+      "révéler"
+    ],
+    "image": "assets/cards/27.png",
+    "pdf": "cartes/27-parler.pdf"
+  },
+  {
+    "id": 28,
+    "title": "besoin de discerner",
+    "related": [
+      "évaluer",
+      "juger"
+    ],
+    "image": "assets/cards/28.png",
+    "pdf": "cartes/28-discerner.pdf"
+  },
+  {
+    "id": 29,
+    "title": "besoin de donner",
+    "related": [
+      "offrir",
+      "transmettre"
+    ],
+    "image": "assets/cards/29.png",
+    "pdf": "cartes/29-donner.pdf"
+  },
+  {
+    "id": 30,
+    "title": "besoin de faire son deuil",
+    "related": [
+      "pleurer",
+      "renoncer"
+    ],
+    "image": "assets/cards/30.png",
+    "pdf": "cartes/30-faire_son_deuil.pdf"
+  },
+  {
+    "id": 31,
+    "title": "besoin de lutter",
+    "related": [
+      "attaquer",
+      "combattre"
+    ],
+    "image": "assets/cards/31.png",
+    "pdf": "cartes/31-lutter.pdf"
+  },
+  {
+    "id": 32,
+    "title": "besoin de reconstruction",
+    "related": [
+      "cicatrisation",
+      "régénération"
+    ],
+    "image": "assets/cards/32.png",
+    "pdf": "cartes/32-reconstruction.pdf"
+  },
+  {
+    "id": 33,
+    "title": "besoin de rire",
+    "related": [
+      "gaieté",
+      "joie"
+    ],
+    "image": "assets/cards/33.png",
+    "pdf": "cartes/33-rire.pdf"
+  },
+  {
+    "id": 34,
+    "title": "besoin de justice",
+    "related": [
+      "équité",
+      "loyauté"
+    ],
+    "image": "assets/cards/34.png",
+    "pdf": "cartes/34-justice.pdf"
+  },
+  {
+    "id": 35,
+    "title": "besoin de lâcher-prise",
+    "related": [
+      "décontraction",
+      "détachement"
+    ],
+    "image": "assets/cards/35.png",
+    "pdf": "cartes/35-lacher-prise.pdf"
+  },
+  {
+    "id": 36,
+    "title": "besoin de liberté",
+    "related": [
+      "autonomie",
+      "élan"
+    ],
+    "image": "assets/cards/36.png",
+    "pdf": "cartes/36-liberte.pdf"
+  },
+  {
+    "id": 37,
+    "title": "besoin de réconciliation",
+    "related": [
+      "paix",
+      "pardon"
+    ],
+    "image": "assets/cards/37.png",
+    "pdf": "cartes/37-reconciliation.pdf"
+  },
+  {
+    "id": 38,
+    "title": "besoin de jouer",
+    "related": [
+      "divertissement",
+      "plaisir"
+    ],
+    "image": "assets/cards/38.png",
+    "pdf": "cartes/38-jouer.pdf"
+  },
+  {
+    "id": 39,
+    "title": "besoin de propreté",
+    "related": [
+      "hygiène",
+      "purification"
+    ],
+    "image": "assets/cards/39.png",
+    "pdf": "cartes/39-proprete.pdf"
+  },
+  {
+    "id": 40,
+    "title": "besoin de reconnaissance",
+    "related": [
+      "considération",
+      "encouragement"
+    ],
+    "image": "assets/cards/40.png",
+    "pdf": "cartes/40-reconnaissance.pdf"
+  },
+  {
+    "id": 41,
+    "title": "besoin de ranger",
+    "related": [
+      "contrôler",
+      "organiser"
+    ],
+    "image": "assets/cards/41.png",
+    "pdf": "cartes/41-ranger.pdf"
+  },
+  {
+    "id": 42,
+    "title": "besoin de réfléchir",
+    "related": [
+      "échafauder",
+      "imaginer"
+    ],
+    "image": "assets/cards/42.png",
+    "pdf": "cartes/42-reflechir.pdf"
+  },
+  {
+    "id": 43,
+    "title": "besoin de repos",
+    "related": [
+      "détente",
+      "récupération"
+    ],
+    "image": "assets/cards/43.png",
+    "pdf": "cartes/43-repos.pdf"
+  },
+  {
+    "id": 44,
+    "title": "besoin de résister",
+    "related": [
+      "faire face",
+      "tenir bon"
+    ],
+    "image": "assets/cards/44.png",
+    "pdf": "cartes/44-resister.pdf"
+  },
+  {
+    "id": 45,
+    "title": "besoin de respect",
+    "related": [
+      "courtoisie",
+      "politesse"
+    ],
+    "image": "assets/cards/45.png",
+    "pdf": "cartes/45-respect.pdf"
+  },
+  {
+    "id": 46,
+    "title": "besoin de rêver",
+    "related": [
+      "évasion",
+      "folie"
+    ],
+    "image": "assets/cards/46.png",
+    "pdf": "cartes/46-rever.pdf"
+  },
+  {
+    "id": 47,
+    "title": "besoin de sécurité",
+    "related": [
+      "assurance",
+      "fiabilité"
+    ],
+    "image": "assets/cards/47.png",
+    "pdf": "cartes/47-securite.pdf"
+  },
+  {
+    "id": 48,
+    "title": "besoin de sens",
+    "related": [
+      "but",
+      "direction"
+    ],
+    "image": "assets/cards/48.png",
+    "pdf": "cartes/48-sens.pdf"
+  },
+  {
+    "id": 49,
+    "title": "besoin de sérénité",
+    "related": [
+      "calme",
+      "solitude"
+    ],
+    "image": "assets/cards/49.png",
+    "pdf": "cartes/49-serenite.pdf"
+  },
+  {
+    "id": 50,
+    "title": "besoin de soins",
+    "related": [
+      "assistance",
+      "secours"
+    ],
+    "image": "assets/cards/50.png",
+    "pdf": "cartes/50-soins.pdf"
+  },
+  {
+    "id": 51,
+    "title": "besoin de partir",
+    "related": [
+      "abandonner",
+      "quitter"
+    ],
+    "image": "assets/cards/51.png",
+    "pdf": "cartes/51-partir.pdf"
+  },
+  {
+    "id": 52,
+    "title": "besoin de souplesse",
+    "related": [
+      "adaptation",
+      "flexibilité"
+    ],
+    "image": "assets/cards/52.png",
+    "pdf": "cartes/52-souplesse.pdf"
+  },
+  {
+    "id": 53,
+    "title": "besoin d’aide",
+    "related": [
+      "collaboration",
+      "coopération"
+    ],
+    "image": "assets/cards/53.png",
+    "pdf": "cartes/53-aide.pdf"
+  },
+  {
+    "id": 54,
+    "title": "besoin de spiritualité",
+    "related": [
+      "élévation",
+      "recueillement"
+    ],
+    "image": "assets/cards/54.png",
+    "pdf": "cartes/54-spiritualite.pdf"
+  },
+  {
+    "id": 55,
+    "title": "besoin de stabilité",
+    "related": [
+      "équilibre",
+      "solidité"
+    ],
+    "image": "assets/cards/55.png",
+    "pdf": "cartes/55-stabilite.pdf"
+  },
+  {
+    "id": 56,
+    "title": "besoin de victoire",
+    "related": [
+      "accomplir",
+      "réussir"
+    ],
+    "image": "assets/cards/56.png",
+    "pdf": "cartes/56-victoire.pdf"
+  },
+  {
+    "id": 57,
+    "title": "besoin d’écoute",
+    "related": [
+      "attention",
+      "compréhension"
+    ],
+    "image": "assets/cards/57.png",
+    "pdf": "cartes/57-ecoute.pdf"
+  },
+  {
+    "id": 58,
+    "title": "besoin d’honnêteté",
+    "related": [
+      "droiture",
+      "intégrité"
+    ],
+    "image": "assets/cards/58.png",
+    "pdf": "cartes/58-honnetete.pdf"
+  },
+  {
+    "id": 59,
+    "title": "besoin de nourriture",
+    "related": [
+      "réserves",
+      "ressources"
+    ],
+    "image": "assets/cards/59.png",
+    "pdf": "cartes/59-nourriture.pdf"
+  }
+]

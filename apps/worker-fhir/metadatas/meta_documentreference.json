@@ -1,0 +1,15 @@
+{
+    "name": "documentreference",
+    "template": "documentreference.json",
+    "constants": 
+      {
+        "code_system": "https://mental-health.lan/CodeSystem/document-type",
+        "code_code": "ai-analysis",
+        "code_display": "Synthèse générée par IA",
+        "author_reference": "Practitioner/19cd7fa0-9065-4a1a-9db5-8a223eaa85c0",
+        "display": "Garth Crow",
+
+        "tag_system": "http://phylcero.fr/fhir/StructureDefinition/mental-health-group",
+        "tag_code": "mental-health"
+      }
+  }

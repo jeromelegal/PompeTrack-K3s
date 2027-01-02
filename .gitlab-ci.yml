@@ -1,4 +1,4 @@
-stages: [build]
+stages: [test, build]
 
 variables:
   DOCKER_HOST: tcp://docker:2375
@@ -21,6 +21,20 @@ default:
     - docker push "$CI_REGISTRY_IMAGE/$APP_NAME:$CI_COMMIT_SHORT_SHA"
     - docker push "$CI_REGISTRY_IMAGE/$APP_NAME:latest"
 
+test_ingestion:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/ingestion
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/ingestion/**
+        - .gitlab-ci.yml
+
 build_ingestion:
   extends: .build_app
   variables:
@@ -29,6 +43,20 @@ build_ingestion:
   rules:
     - changes:
         - apps/ingestion/**
+
+test_streamlit:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/streamlit
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/streamlit/**
+        - .gitlab-ci.yml
 
 build_streamlit:
   extends: .build_app
@@ -42,6 +70,34 @@ build_streamlit:
   rules:
     - changes:
         - apps/streamlit/**
+
+test_worker_fhir:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-fhir
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-fhir/**
+        - .gitlab-ci.yml
+
+test_worker_sqlite:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-sqlite
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-sqlite/**
+        - .gitlab-ci.yml
 
 build_worker_fhir:
   extends: .build_app
@@ -61,6 +117,20 @@ build_worker_sqlite:
     - changes:
         - apps/worker-sqlite/**
 
+test_worker_stream:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-stream
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-stream/**
+        - .gitlab-ci.yml
+
 build_worker_stream:
   extends: .build_app
   variables:
@@ -69,6 +139,20 @@ build_worker_stream:
   rules:
     - changes:
         - apps/worker-stream/**
+
+test_medplum_provider:
+  stage: test
+  image: node:24-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/medplum-provider
+    - npm install --no-audit --no-fund
+    - npm test
+  rules:
+    - changes:
+        - apps/medplum-provider/**
+        - .gitlab-ci.yml
 
 build_medplum_provider:
   extends: .build_app
@@ -97,6 +181,29 @@ build_pg_pompetrack:
     - changes:
         - apps/pgsql-pompetrack-core/**
 
+build_minio_mc:
+  extends: .build_app
+  variables:
+    APP_NAME: minio-mc
+    APP_PATH: apps/minio-mc
+  rules:
+    - changes:
+        - apps/minio-mc/**
+
+test_agent_backend:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/agent-backend
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/agent-backend/**
+        - .gitlab-ci.yml
+
 build_agent_backend:
   extends: .build_app
   variables:
@@ -106,6 +213,20 @@ build_agent_backend:
     - changes:
         - apps/agent-backend/**
 
+test_streamlit_agent_llm:
+  stage: test
+  image: python:3.12-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/streamlit-agent-llm
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/streamlit-agent-llm/**
+        - .gitlab-ci.yml
+
 build_streamlit_agent_llm:
   extends: .build_app
   variables:
@@ -114,3 +235,73 @@ build_streamlit_agent_llm:
   rules:
     - changes:
         - apps/streamlit-agent-llm/**
+
+test_mental_health:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/mental-health
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/mental-health/**
+        - .gitlab-ci.yml
+
+build_mental_health:
+  extends: .build_app
+  variables:
+    APP_NAME: mental-health
+    APP_PATH: apps/mental-health
+  rules:
+    - changes:
+        - apps/mental-health/**
+
+test_worker_wmedf:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-wmedf
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-wmedf/**
+        - .gitlab-ci.yml
+
+build_worker_wmedf:
+  extends: .build_app 
+  variables:
+    APP_NAME: worker-wmedf
+    APP_PATH: apps/worker-wmedf
+  rules:
+    - changes:
+      - apps/worker-wmedf/**
+
+test_worker_wmedf_fhir:
+  stage: test
+  image: python:3.11-slim
+  services: []
+  before_script: []
+  script:
+    - cd apps/worker-wmedf-fhir
+    - python -m pip install --no-cache-dir -r requirements-test.txt
+    - python -m pytest
+  rules:
+    - changes:
+        - apps/worker-wmedf-fhir/**
+        - .gitlab-ci.yml
+
+build_worker_wmedf_fhir:
+  extends: .build_app 
+  variables:
+    APP_NAME: worker-wmedf-fhir
+    APP_PATH: apps/worker-wmedf-fhir
+  rules:
+    - changes:
+      - apps/worker-wmedf-fhir/**
+      

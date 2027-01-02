@@ -1,0 +1,24 @@
+{
+  "authored": "createdAt",
+  "questionnaire": "questionnaire_url",
+  "patient_id": "patient_id",
+  "status": "status",
+  "lastUpdated": "lastupdated",
+  "item": [
+    {
+      "answer[0]": "answer[0]",
+      "needs": [
+        {
+          "needs[0]": {
+            "need_code": "title",
+            "need_level": "level",
+            "need_answer": "reason"
+          }
+        }
+      ]
+    }
+  ],
+  "documentreference": "analysis",
+  "tag_system": "tag_system",
+  "tag_code": "tag_code"
+}

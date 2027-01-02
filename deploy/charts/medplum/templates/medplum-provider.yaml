@@ -37,6 +37,12 @@ spec:
                 secretKeyRef:
                   name: provider-medplum-client
                   key: MEDPLUM_CLIENT_ID
+            - name: AGENT_BACKEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: provider-agent-backend
+                  key: secret_key
+                  optional: true
           readinessProbe:
             httpGet:
               path: /

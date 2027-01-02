@@ -8,6 +8,12 @@ airflow:
   config:
     core:
       executor: LocalExecutor
+      parallelism: 4
+      max_active_tasks_per_dag: 4
+      max_active_runs_per_dag: 1
+
+    dag_processor:
+      parsing_processes: 1
 
     api:
       base_url: "http://airflow.lan"
@@ -95,6 +101,8 @@ airflow:
       value: http://ingestion.pompetrack-core.svc.cluster.local
     - name: AIRFLOW_CONN_WORKER_FHIR
       value: http://worker-fhir.pompetrack-core.svc.cluster.local
+    - name: AIRFLOW_CONN_WORKER_WMEDF_FHIR
+      value: http://worker-wmedf-fhir.pompetrack-core.svc.cluster.local:8000
     - name: AIRFLOW_CONN_WORKER_SQLITE
       value: http://worker-sqlite.pompetrack-core.svc.cluster.local
 

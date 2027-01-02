@@ -10,6 +10,18 @@ Ce document donne une vue globale Mermaid du cluster. Les details par couche son
 
 ## Vue Globale
 
+# Architecture Cluster PompeTrack K3s
+
+Ce document donne une vue globale Mermaid du cluster. Les details par couche sont separes dans:
+
+- `docs/Archi_flux_1.md` pour les routes HTTP entrantes;
+- `docs/Archi_flux_2.md` pour les NetworkPolicies;
+- `docs/Archi_flux_3.md` pour Istio;
+- `docs/routage.md` pour le routage detaille;
+- `docs/tips.md` pour les commandes de debug.
+
+## Vue Globale
+
 ```mermaid
 flowchart TB
   user["Utilisateur navigateur"]
@@ -42,6 +54,7 @@ flowchart TB
       worker_fhir["worker-fhir\nFHIR transformation"]
       worker_sqlite["worker-sqlite\nspirometer DB processing"]
       worker_stream["worker-stream\nFHIR query bridge"]
+      mental_health["mental-health\nRepères: journal, GAD-7, PHQ-9"]
       minio["MinIO\nraw + processed buckets"]
       core_pg["PostgreSQL\npompetrack"]
     end
@@ -97,6 +110,7 @@ flowchart TB
   traefik --> med_api
   traefik --> med_provider
   traefik --> streamlit
+  traefik --> mental_health
   traefik --> ingestion
   traefik --> minio
   traefik --> airflow_api
@@ -109,6 +123,8 @@ flowchart TB
 
   ingestion --> minio
   ingestion --> med_api
+  mental_health -->|"analyse facultative"| agent_backend
+  mental_health -->|"envoi explicite"| ingestion
   streamlit --> worker_stream
   streamlit --> med_api
   worker_stream --> med_api

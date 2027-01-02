@@ -95,6 +95,12 @@ def upload_file(
             size = filedata.getbuffer().nbytes if hasattr(filedata, "getbuffer") else None
             return {"ok": True, "bucket": bucket, "object": object_name, "method": "upload_fileobj", "size": size}
 
+        if hasattr(filedata, "read"):
+            if hasattr(filedata, "seek"):
+                filedata.seek(0)
+            s3_client.upload_fileobj(filedata, bucket, object_name, ExtraArgs=extra_args or {})
+            return {"ok": True, "bucket": bucket, "object": object_name, "method": "upload_fileobj"}
+
 
         # fallback -> put_object accepts Metadata parameter directly
         put_kwargs = {"Bucket": bucket, "Key": object_name, "Body": filedata}

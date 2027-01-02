@@ -18,6 +18,10 @@ bearer = HTTPBearer(auto_error=False)
 LIGHT_JWT_SECRET = os.getenv("LIGHT_JWT_SECRET")
 if not LIGHT_JWT_SECRET:
     raise RuntimeError("LIGHT_JWT_SECRET is not set")
+
+LIGHT_JWT_SECRET_YUNOHOST = os.getenv("LIGHT_JWT_SECRET_YUNOHOST")
+if not LIGHT_JWT_SECRET_YUNOHOST:
+    raise RuntimeError("LIGHT_JWT_SECRET_YUNOHOST is not set")
 ###############################################################################
 
 # Function _extract_scopes
@@ -102,40 +106,111 @@ def require_scopes(required: List[str]) -> Callable:
 
     return _dep
 
+
+def require_scopes_any(allowed: List[str]) -> Callable:
+    """Require at least one scope from a set of alternatives."""
+    def _dep(
+        creds: HTTPAuthorizationCredentials = Depends(bearer),
+    ) -> Dict[str, Any]:
+        if creds is None or creds.scheme.lower() != "bearer":
+            raise HTTPException(status_code=401, detail="Missing Bearer token")
+
+        try:
+            payload = verify_token(creds.credentials)
+        except jwt.ExpiredSignatureError:
+            raise HTTPException(status_code=401, detail="Token expired")
+        except jwt.InvalidIssuerError:
+            raise HTTPException(status_code=401, detail="Invalid token issuer")
+        except jwt.InvalidAudienceError:
+            raise HTTPException(status_code=401, detail="Invalid token audience")
+        except (jwt.PyJWTError, ValueError, RuntimeError) as exc:
+            logger.warning("Token verification failed: %s", exc)
+            raise HTTPException(status_code=401, detail="Invalid token")
+        except InsufficientScopeError as exc:
+            raise HTTPException(status_code=403, detail=str(exc))
+
+        token_scopes = set(_extract_scopes(payload))
+        if not token_scopes.intersection(allowed):
+            logger.warning(
+                "Missing alternative scopes: allowed=%s granted=%s device=%s",
+                allowed,
+                sorted(token_scopes),
+                _extract_caller(payload),
+            )
+            raise HTTPException(status_code=403, detail=f"Requires one of scopes: {allowed}")
+
+        return {
+            "device": _extract_caller(payload),
+            "scopes": sorted(token_scopes),
+            "sub": payload.get("sub"),
+            "payload": payload,
+        }
+
+    return _dep
+
 # Function require_scopes_light for specific devices
 def require_scopes_light(required: List[str]) -> Callable:
     """
     Light decorator to require specific scopes in a FastAPI endpoint.
+    Accepts tokens signed with either LIGHT_JWT_SECRET
+    or LIGHT_JWT_SECRET_YUNOHOST.
     """
+
+    secrets = [
+        LIGHT_JWT_SECRET,
+        LIGHT_JWT_SECRET_YUNOHOST,
+    ]
+
     def _dep(
         creds: HTTPAuthorizationCredentials = Depends(bearer),
     ) -> Dict[str, Any]:
 
         # Verify the presence of the token
         if creds is None or creds.scheme.lower() != "bearer":
-            raise HTTPException(status_code=401, detail="Missing Bearer token")
+            raise HTTPException(
+                status_code=401,
+                detail="Missing Bearer token"
+            )
 
         token = creds.credentials
+        payload = None
 
-        # Verify the token signature
-        try:
-            payload = jwt.decode(
-                token,
-                LIGHT_JWT_SECRET,
-                algorithms=["HS256"],
-                options={
-                    "verify_exp": False,
-                },
+        # Try each authorized secret
+        for secret in secrets:
+            try:
+                payload = jwt.decode(
+                    token,
+                    secret,
+                    algorithms=["HS256"],
+                    options={
+                        "verify_exp": False,
+                    },
+                )
+                break
+
+            except jwt.InvalidSignatureError:
+                continue
+
+            except jwt.PyJWTError as exc:
+                logger.warning(
+                    "Light token verification failed: %s", exc
+                )
+                raise HTTPException(
+                    status_code=401,
+                    detail="Invalid token"
+                )
+
+        # No secret matched
+        if payload is None:
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid token signature"
             )
-        except jwt.InvalidSignatureError:
-            raise HTTPException(status_code=401, detail="Invalid token signature")
-        except jwt.PyJWTError as exc:
-            logger.warning("Light token verification failed: %s", exc)
-            raise HTTPException(status_code=401, detail="Invalid token")
 
         # Verify the scopes
         token_scopes = set(payload.get("scopes", []))
         missing = [s for s in required if s not in token_scopes]
+
         if missing:
             logger.warning(
                 "Light - Missing scopes: required=%s granted=%s device=%s",
@@ -143,13 +218,16 @@ def require_scopes_light(required: List[str]) -> Callable:
                 sorted(token_scopes),
                 payload.get("sub", "unknown"),
             )
-            raise HTTPException(status_code=403, detail=f"Missing scopes: {missing}")
+            raise HTTPException(
+                status_code=403,
+                detail=f"Missing scopes: {missing}"
+            )
 
         # Return the enriched context
         return {
             "device": payload.get("sub", "unknown"),
             "scopes": sorted(token_scopes),
-            "sub":    payload.get("sub"),
+            "sub": payload.get("sub"),
             "payload": payload,
         }
 

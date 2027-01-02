@@ -8,6 +8,8 @@ from pipeline_manual import manual_json_pipeline
 from pipeline_spirometer import spirometer_json_pipeline
 from pipeline_strength import strength_json_pipeline
 from pipeline_medication import medication_json_pipeline
+from pipeline_mental_health import mental_health_json_pipeline
+from pipeline_diary import diary_json_pipeline
 from pipeline_logs import transfert_logs_pipeline
 
 app = FastAPI(title="Health Worker Controller")
@@ -86,4 +88,18 @@ def run_worker_medication(
     device: dict = Depends(require_scopes(["airflow:medication"])),
 ):
     return run_pipeline_endpoint("medication", medication_json_pipeline)
+
+# Endpoint running the mental-health questionnaire pipeline
+@app.get("/run/mental-health")
+def run_worker_mental_health(
+    device: dict = Depends(require_scopes(["airflow:mental-health"])),
+):
+    return run_pipeline_endpoint("mental-health", mental_health_json_pipeline)
+
+# Endpoint running the personal diary import pipeline
+@app.get("/run/diary")
+def run_worker_diary(
+    device: dict = Depends(require_scopes(["airflow:diary"])),
+):
+    return run_pipeline_endpoint("diary", diary_json_pipeline)
     
