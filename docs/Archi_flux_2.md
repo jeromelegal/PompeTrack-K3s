@@ -28,6 +28,36 @@ Pour un flux applicatif entre deux namespaces, il faut souvent deux autorisation
 2. ingress du namespace cible depuis la source.
 
 ## Graphe Principal
+# Architecture Flux 2 - NetworkPolicies / Calico
+
+Ce fichier resume les flux L3/L4 autorises par les NetworkPolicies. Le modele general du cluster est `deny-all` par namespace, puis ouverture explicite des flux utiles.
+
+Les details operatoires sont dans `docs/tips.md`; les chemins HTTP entrants sont dans `docs/routage.md`.
+
+## Modele Mental
+
+```mermaid
+flowchart LR
+  client["Pod client"]
+  client_eg["NetworkPolicy egress\nsur le client"]
+  server_ing["NetworkPolicy ingress\nsur le serveur"]
+  server["Pod serveur"]
+
+  client --> client_eg -->|"port autorise"| server_ing --> server
+
+  dns["kube-dns\nkube-system"]
+  istiod["istiod\nistio-system"]
+
+  client -->|"DNS 53/TCP+UDP"| dns
+  client -->|"xDS 15010/15012"| istiod
+```
+
+Pour un flux applicatif entre deux namespaces, il faut souvent deux autorisations:
+
+1. egress du namespace source vers la cible;
+2. ingress du namespace cible depuis la source.
+
+## Graphe Principal
 
 ```mermaid
 flowchart TB
@@ -36,7 +66,19 @@ flowchart TB
   istiod["istiod\nistio-system"]
   internet["Internet / APIs externes"]
   ollama["Ollama externe\nLAN"]
+  traefik["Traefik\nkube-system"]
+  dns["kube-dns\nkube-system"]
+  istiod["istiod\nistio-system"]
+  internet["Internet / APIs externes"]
+  ollama["Ollama externe\nLAN"]
 
+  subgraph medplum["medplum\ndeny-all + allow ciblés"]
+    med_app["medplum-app"]
+    med_api["medplum API"]
+    med_provider["medplum-provider"]
+    med_pg["PostgreSQL"]
+    med_redis["Redis"]
+    med_exporters["Postgres / Redis exporters"]
   subgraph medplum["medplum\ndeny-all + allow ciblés"]
     med_app["medplum-app"]
     med_api["medplum API"]

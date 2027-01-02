@@ -10,6 +10,18 @@ Ce document donne une vue globale Mermaid du cluster. Les details par couche son
 
 ## Vue Globale
 
+# Architecture Cluster PompeTrack K3s
+
+Ce document donne une vue globale Mermaid du cluster. Les details par couche sont separes dans:
+
+- `docs/Archi_flux_1.md` pour les routes HTTP entrantes;
+- `docs/Archi_flux_2.md` pour les NetworkPolicies;
+- `docs/Archi_flux_3.md` pour Istio;
+- `docs/routage.md` pour le routage detaille;
+- `docs/tips.md` pour les commandes de debug.
+
+## Vue Globale
+
 ```mermaid
 flowchart TB
   user["Utilisateur navigateur"]

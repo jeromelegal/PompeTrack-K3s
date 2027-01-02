@@ -5,6 +5,13 @@ Ce fichier montre la couche mesh: injection sidecar, mTLS, exceptions `PERMISSIV
 Les NetworkPolicies restent la couche L3/L4; Istio ajoute une couche identite/service-account et politique applicative.
 
 ## Vue Mesh
+# Architecture Flux 3 - Istio mTLS Et AuthorizationPolicy
+
+Ce fichier montre la couche mesh: injection sidecar, mTLS, exceptions `PERMISSIVE`, `DestinationRule` et `AuthorizationPolicy`.
+
+Les NetworkPolicies restent la couche L3/L4; Istio ajoute une couche identite/service-account et politique applicative.
+
+## Vue Mesh
 
 ```mermaid
 flowchart TB
